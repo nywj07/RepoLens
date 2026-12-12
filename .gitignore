@@ -1,0 +1,57 @@
+# Personal work records and local checkouts
+/worklog/
+/repos/
+/RepoLens-baceup_*/
+/GUIDE_*.md
+
+# Generated experiment data. Keep the shared results directory.
+/results/*
+!/results/.gitkeep
+/.repolens/
+/tmp/
+/logs/
+*.log
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-*
+*.sqlite3-*
+*.db-*
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+/configs/*.local.toml
+/configs/local.toml
+*.key
+*.pem
+
+# Python environments, caches and build output
+.venv/
+venv/
+pyenv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
