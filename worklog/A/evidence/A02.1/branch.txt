@@ -1,0 +1,16 @@
+2026-12-13T20:16:44.4364013+08:00 [exit=0] git merge-base --is-ancestor feat/a-m1 main
+
+2026-12-13T20:16:44.5443663+08:00 [exit=0] git switch feat/a-m1
+Your branch is up to date with 'origin/feat/a-m1'.
+Switched to branch 'feat/a-m1'
+2026-12-13T20:16:44.6537587+08:00 [exit=0] git merge --ff-only main
+Updating ff9c258..99d9075
+Fast-forward
+2026-12-13T20:16:44.7261937+08:00 [exit=0] git status -sb
+## feat/a-m1...origin/feat/a-m1 [ahead 1]
+?? docs/GUIDE_A-v8.md
+?? docs/GUIDE_B-v8.md
+?? docs/GUIDE_C-v8.md
+?? docs/ROADMAP_A-v2.md
+?? docs/ROADMAP_B-v2.md
+?? docs/ROADMAP_C-v2.md

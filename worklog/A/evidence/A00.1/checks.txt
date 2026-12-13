@@ -1,0 +1,65 @@
+A00.1 | 2026-12-13T17:43:50+08:00 | 本地核对，未联机验证 GitHub 权限或邮箱归属
+
+[exit=0] git rev-parse --show-toplevel
+项目根目录与指定目录一致（绝对路径省略）
+
+[exit=0] git branch --show-current
+main
+
+[exit=0] git rev-parse HEAD
+c547b2a2a768a26e0d6e8436d62d99160d5e76f1
+
+[exit=0] git rev-parse refs/remotes/origin/main
+c547b2a2a768a26e0d6e8436d62d99160d5e76f1
+
+[exit=0] git remote get-url origin
+github.com/nywj07/RepoLens（规范化）
+
+[exit=0] git config --get user.name
+作者名已配置，与本次核对值一致
+
+[exit=0] git config --get user.email
+已配置，格式检查通过（不记录地址）
+
+[exit=0] git status --short
+?? docs/GUIDE_A-v8.md
+?? docs/GUIDE_B-v8.md
+?? docs/GUIDE_C-v8.md
+?? docs/ROADMAP_A-v2.md
+?? docs/ROADMAP_B-v2.md
+?? docs/ROADMAP_C-v2.md
+
+[exit=0] git ls-files -- worklog/
+（无输出）
+
+[exit=0] git log --all --format=%H -- worklog/
+（无输出）
+
+[exit=0] git check-ignore -v -- worklog/A/progress.md
+.gitignore:2:/worklog/	worklog/A/progress.md
+
+[exit=0] git check-ignore -v -- worklog/A/run.log
+.gitignore:2:/worklog/	worklog/A/run.log
+
+[exit=0] git check-ignore -v -- worklog/A/evidence/A00.1/checks.txt
+.gitignore:2:/worklog/	worklog/A/evidence/A00.1/checks.txt
+
+写入后复查：
+[exit=0] git status --short
+?? docs/GUIDE_A-v8.md
+?? docs/GUIDE_B-v8.md
+?? docs/GUIDE_C-v8.md
+?? docs/ROADMAP_A-v2.md
+?? docs/ROADMAP_B-v2.md
+?? docs/ROADMAP_C-v2.md
+
+[exit=0] git ls-files -- worklog/
+（无输出）
+
+[exit=0] git status --ignored --short -- worklog/
+!! worklog/
+
+[exit=0] git check-ignore -v -- worklog/A/progress.md worklog/A/run.log worklog/A/evidence/A00.1/checks.txt
+.gitignore:2:/worklog/	worklog/A/progress.md
+.gitignore:2:/worklog/	worklog/A/run.log
+.gitignore:2:/worklog/	worklog/A/evidence/A00.1/checks.txt

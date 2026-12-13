@@ -1,0 +1,160 @@
+2026-12-13T20:04:19.5846065+08:00 [exit=0] tmp\A01.5\clean\Scripts\python.exe -m pip check
+No broken requirements found.
+2026-12-13T20:04:19.7435783+08:00 [exit=0] tmp\A01.5\clean\Scripts\python.exe -I -c import repolens.contracts as c,sys; from pathlib import Path; from importlib.metadata import version; assert sys.prefix != sys.base_prefix and Path(c.__file__).samefile("src/repolens/contracts/__init__.py"); assert not {"sqlite3","git","matplotlib","libcst","pandas","scipy"} & sys.modules.keys(); print(sys.version, version("repolens"), "isolated import OK")
+3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:03:56) [MSC v.1929 64 bit (AMD64)] 0.1.0.dev0 isolated import OK
+2026-12-13T20:04:19.8744543+08:00 [exit=0] tmp\A01.5\clean\Scripts\python.exe -m unittest discover -s tests/unit/contracts -p test_models.py -v
+test_absent_and_required_sides (test_models.ContractTests.test_absent_and_required_sides) ... ok
+test_baseline_and_time (test_models.ContractTests.test_baseline_and_time) ... ok
+test_blob_and_definition_order (test_models.ContractTests.test_blob_and_definition_order) ... ok
+test_delta_event_keys (test_models.ContractTests.test_delta_event_keys) ... ok
+test_file_values (test_models.ContractTests.test_file_values) ... ok
+test_missing_features (test_models.ContractTests.test_missing_features) ... ok
+test_reference_inputs (test_models.ContractTests.test_reference_inputs) ... ok
+test_sorted_immutable_files (test_models.ContractTests.test_sorted_immutable_files) ... ok
+test_unknown_line_counts (test_models.ContractTests.test_unknown_line_counts) ... ok
+test_addition_has_no_old_side (test_models.FileChangeFixtureTests.test_addition_has_no_old_side) ... ok
+test_deletion_has_no_new_side (test_models.FileChangeFixtureTests.test_deletion_has_no_new_side) ... ok
+test_file_metadata (test_models.FileChangeFixtureTests.test_file_metadata) ... ok
+test_revision_chain (test_models.FileChangeFixtureTests.test_revision_chain) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.002s
+
+OK
+2026-12-13T20:04:20.0346699+08:00 [exit=0] tmp\A01.5\clean\Scripts\python.exe -m unittest discover -s tests/unit/contracts -p test_*.py -v
+test_csv_layout_and_key (test_io.ExportTests.test_csv_layout_and_key) ... ok
+test_csv_recount (test_io.ExportTests.test_csv_recount) ... ok
+test_invalid_contributions (test_io.ExportTests.test_invalid_contributions) ... ok
+test_zero_denominators (test_io.ExportTests.test_zero_denominators) ... ok
+test_baseline_has_no_summary (test_io.StorageContractTests.test_baseline_has_no_summary) ... ok
+test_interval_updates (test_io.StorageContractTests.test_interval_updates) ... ok
+test_public_refs_and_extensions (test_io.StorageContractTests.test_public_refs_and_extensions) ... ok
+test_reader_signatures (test_io.StorageContractTests.test_reader_signatures) ... ok
+test_snapshot_alignment (test_io.StorageContractTests.test_snapshot_alignment) ... ok
+test_summary_required_before_storage (test_io.StorageContractTests.test_summary_required_before_storage) ... ok
+test_unknown_is_not_false_or_zero (test_io.StorageContractTests.test_unknown_is_not_false_or_zero) ... ok
+test_chain (test_micro_contract.MicroContractTests.test_chain) ... ok
+test_negative_count_guard_and_followup (test_micro_contract.MicroContractTests.test_negative_count_guard_and_followup) ... ok
+test_reference_counts (test_micro_contract.MicroContractTests.test_reference_counts) ... ok
+test_replay_and_blob_ids (test_micro_contract.MicroContractTests.test_replay_and_blob_ids) ... ok
+test_source_changes (test_micro_contract.MicroContractTests.test_source_changes) ... ok
+test_absent_and_required_sides (test_models.ContractTests.test_absent_and_required_sides) ... ok
+test_baseline_and_time (test_models.ContractTests.test_baseline_and_time) ... ok
+test_blob_and_definition_order (test_models.ContractTests.test_blob_and_definition_order) ... ok
+test_delta_event_keys (test_models.ContractTests.test_delta_event_keys) ... ok
+test_file_values (test_models.ContractTests.test_file_values) ... ok
+test_missing_features (test_models.ContractTests.test_missing_features) ... ok
+test_reference_inputs (test_models.ContractTests.test_reference_inputs) ... ok
+test_sorted_immutable_files (test_models.ContractTests.test_sorted_immutable_files) ... ok
+test_unknown_line_counts (test_models.ContractTests.test_unknown_line_counts) ... ok
+test_addition_has_no_old_side (test_models.FileChangeFixtureTests.test_addition_has_no_old_side) ... ok
+test_deletion_has_no_new_side (test_models.FileChangeFixtureTests.test_deletion_has_no_new_side) ... ok
+test_file_metadata (test_models.FileChangeFixtureTests.test_file_metadata) ... ok
+test_revision_chain (test_models.FileChangeFixtureTests.test_revision_chain) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.005s
+
+OK
+2026-12-13T20:04:20.1758592+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests/unit/contracts -p test_*.py -v
+test_csv_layout_and_key (test_io.ExportTests.test_csv_layout_and_key) ... ok
+test_csv_recount (test_io.ExportTests.test_csv_recount) ... ok
+test_invalid_contributions (test_io.ExportTests.test_invalid_contributions) ... ok
+test_zero_denominators (test_io.ExportTests.test_zero_denominators) ... ok
+test_baseline_has_no_summary (test_io.StorageContractTests.test_baseline_has_no_summary) ... ok
+test_interval_updates (test_io.StorageContractTests.test_interval_updates) ... ok
+test_public_refs_and_extensions (test_io.StorageContractTests.test_public_refs_and_extensions) ... ok
+test_reader_signatures (test_io.StorageContractTests.test_reader_signatures) ... ok
+test_snapshot_alignment (test_io.StorageContractTests.test_snapshot_alignment) ... ok
+test_summary_required_before_storage (test_io.StorageContractTests.test_summary_required_before_storage) ... ok
+test_unknown_is_not_false_or_zero (test_io.StorageContractTests.test_unknown_is_not_false_or_zero) ... ok
+test_chain (test_micro_contract.MicroContractTests.test_chain) ... ok
+test_negative_count_guard_and_followup (test_micro_contract.MicroContractTests.test_negative_count_guard_and_followup) ... ok
+test_reference_counts (test_micro_contract.MicroContractTests.test_reference_counts) ... ok
+test_replay_and_blob_ids (test_micro_contract.MicroContractTests.test_replay_and_blob_ids) ... ok
+test_source_changes (test_micro_contract.MicroContractTests.test_source_changes) ... ok
+test_absent_and_required_sides (test_models.ContractTests.test_absent_and_required_sides) ... ok
+test_baseline_and_time (test_models.ContractTests.test_baseline_and_time) ... ok
+test_blob_and_definition_order (test_models.ContractTests.test_blob_and_definition_order) ... ok
+test_delta_event_keys (test_models.ContractTests.test_delta_event_keys) ... ok
+test_file_values (test_models.ContractTests.test_file_values) ... ok
+test_missing_features (test_models.ContractTests.test_missing_features) ... ok
+test_reference_inputs (test_models.ContractTests.test_reference_inputs) ... ok
+test_sorted_immutable_files (test_models.ContractTests.test_sorted_immutable_files) ... ok
+test_unknown_line_counts (test_models.ContractTests.test_unknown_line_counts) ... ok
+test_addition_has_no_old_side (test_models.FileChangeFixtureTests.test_addition_has_no_old_side) ... ok
+test_deletion_has_no_new_side (test_models.FileChangeFixtureTests.test_deletion_has_no_new_side) ... ok
+test_file_metadata (test_models.FileChangeFixtureTests.test_file_metadata) ... ok
+test_revision_chain (test_models.FileChangeFixtureTests.test_revision_chain) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.005s
+
+OK
+2026-12-13T20:04:34.7885918+08:00 [exit=0] tmp\A01.5\clean\Scripts\python.exe -c from dataclasses import replace
+from repolens.contracts import check_contributions
+from tests.fixtures.contracts import micro_contract, EXPECTED
+from tests.fixtures.contracts.file_changes import add_then_delete
+from repolens.contracts import FileChange, ChangeSet, Revision
+
+for revision, raw in add_then_delete():
+    f = FileChange(**raw)
+    field = 'added' if f.kind == 'A' else 'deleted'
+    row = ChangeSet(Revision(**revision), (replace(f, **{field: None}),)).files[0]
+    missing = 'old' if f.kind == 'A' else 'new'
+    side = tuple(getattr(row, missing + '_' + k) for k in ('path','oid','role'))
+    assert side == (None, None, None)
+    assert getattr(row, field) is None and row.mode_only is False
+    zero = row.deleted if f.kind == 'A' else row.added
+    assert type(zero) is int and zero == 0
+    print(row.kind, missing, side, 'added=',row.added,'deleted=',row.deleted,'mode_only=',row.mode_only)
+empty = check_contributions([])
+miss = check_contributions([dict(run_id='m', seq=1, sync_num=0,sync_den=1,lag3_num=0,lag3_den=1)])
+assert empty.sync_rate is empty.lag3_rate is None and empty.reason
+assert miss == (0.0,0.0,None)
+print('empty',empty,'miss',miss)
+for c, row in zip(micro_contract(), EXPECTED, strict=True):
+    print(c.revision.seq, row)
+A old (None, None, None) added= None deleted= 0 mode_only= False
+D new (None, None, None) added= 0 deleted= None mode_only= False
+empty Rates(sync_rate=None, lag3_rate=None, reason='sync_den=0, lag3_den=0') miss Rates(sync_rate=0.0, lag3_rate=0.0, reason=None)
+0 ExpectedRow(label='B0', identity='F1', name='total', cc=1, structural_change=None, S=None, T=None, lag3_status=None, distance=None, match=None, source=None)
+1 ExpectedRow(label='C1', identity='F1', name='total', cc=1, structural_change=False, S=True, T=False, lag3_status='hit', distance=1, match='C2', source='heuristic')
+2 ExpectedRow(label='C2', identity='F1', name='subtotal', cc=1, structural_change=False, S=True, T=True, lag3_status='not_applicable', distance=None, match=None, source=None)
+3 ExpectedRow(label='C3', identity='F1', name='subtotal', cc=2, structural_change=True, S=True, T=False, lag3_status='censored', distance=None, match=None, source=None)
+4 ExpectedRow(label='C4', identity='F1', name='subtotal', cc=2, structural_change=False, S=False, T=True, lag3_status='not_applicable', distance=None, match=None, source=None)
+2026-12-13T20:14:21.5248778+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests/unit/contracts -p test_*.py -v
+test_csv_layout_and_key (test_io.ExportTests.test_csv_layout_and_key) ... ok
+test_csv_recount (test_io.ExportTests.test_csv_recount) ... ok
+test_invalid_contributions (test_io.ExportTests.test_invalid_contributions) ... ok
+test_zero_denominators (test_io.ExportTests.test_zero_denominators) ... ok
+test_baseline_has_no_summary (test_io.StorageContractTests.test_baseline_has_no_summary) ... ok
+test_interval_updates (test_io.StorageContractTests.test_interval_updates) ... ok
+test_public_refs_and_extensions (test_io.StorageContractTests.test_public_refs_and_extensions) ... ok
+test_reader_signatures (test_io.StorageContractTests.test_reader_signatures) ... ok
+test_snapshot_alignment (test_io.StorageContractTests.test_snapshot_alignment) ... ok
+test_summary_required_before_storage (test_io.StorageContractTests.test_summary_required_before_storage) ... ok
+test_unknown_is_not_false_or_zero (test_io.StorageContractTests.test_unknown_is_not_false_or_zero) ... ok
+test_chain (test_micro_contract.MicroContractTests.test_chain) ... ok
+test_negative_count_guard_and_followup (test_micro_contract.MicroContractTests.test_negative_count_guard_and_followup) ... ok
+test_reference_counts (test_micro_contract.MicroContractTests.test_reference_counts) ... ok
+test_replay_and_blob_ids (test_micro_contract.MicroContractTests.test_replay_and_blob_ids) ... ok
+test_source_changes (test_micro_contract.MicroContractTests.test_source_changes) ... ok
+test_absent_and_required_sides (test_models.ContractTests.test_absent_and_required_sides) ... ok
+test_baseline_and_time (test_models.ContractTests.test_baseline_and_time) ... ok
+test_blob_and_definition_order (test_models.ContractTests.test_blob_and_definition_order) ... ok
+test_delta_event_keys (test_models.ContractTests.test_delta_event_keys) ... ok
+test_file_values (test_models.ContractTests.test_file_values) ... ok
+test_missing_features (test_models.ContractTests.test_missing_features) ... ok
+test_reference_inputs (test_models.ContractTests.test_reference_inputs) ... ok
+test_sorted_immutable_files (test_models.ContractTests.test_sorted_immutable_files) ... ok
+test_unknown_line_counts (test_models.ContractTests.test_unknown_line_counts) ... ok
+test_addition_has_no_old_side (test_models.FileChangeFixtureTests.test_addition_has_no_old_side) ... ok
+test_deletion_has_no_new_side (test_models.FileChangeFixtureTests.test_deletion_has_no_new_side) ... ok
+test_file_metadata (test_models.FileChangeFixtureTests.test_file_metadata) ... ok
+test_revision_chain (test_models.FileChangeFixtureTests.test_revision_chain) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.006s
+
+OK

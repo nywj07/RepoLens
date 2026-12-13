@@ -1,0 +1,18 @@
+2026-12-13T17:52:29+08:00 | A00.2 | 只读 Conda 环境清单（按名称脱敏）
+来源：当前 Conda 根、用户登记文件、配置的 envs_dirs 及已登记的 envs/conda_envs 同级环境目录。
+检查：python.exe -I -B -S --version；importlib.metadata 读取各自 Lib/site-packages，检查六包及其依赖的版本声明；未加载目标包、未改环境。
+base | python --version exit=0 | 3.12.4
+coverage=缺失 | libcst=缺失 | scipy=1.13.1 | pandas=2.2.2 | matplotlib=3.8.4 | psutil=5.9.0
+已装目标库及依赖元数据：检查 16 项；未发现声明冲突
+env-1 | python --version exit=0 | 3.11.18
+coverage=缺失 | libcst=缺失 | scipy=缺失 | pandas=缺失 | matplotlib=缺失 | psutil=缺失
+已装目标库及依赖元数据：检查 0 项；未发现声明冲突
+env-2 | python --version exit=0 | 3.10.20
+coverage=缺失 | libcst=缺失 | scipy=1.15.3 | pandas=2.3.3 | matplotlib=3.10.9 | psutil=7.2.2
+已装目标库及依赖元数据：检查 16 项；未发现声明冲突
+env-3 | python --version exit=0 | 3.12.16
+coverage=缺失 | libcst=缺失 | scipy=1.17.1 | pandas=3.0.5 | matplotlib=3.11.1 | psutil=缺失
+已装目标库及依赖元数据：检查 13 项；未发现声明冲突
+env-4 | python --version exit=0 | 3.11.14
+coverage=缺失 | libcst=缺失 | scipy=缺失 | pandas=缺失 | matplotlib=缺失 | psutil=7.2.2
+已装目标库及依赖元数据：检查 1 项；未发现声明冲突

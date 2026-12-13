@@ -1,0 +1,213 @@
+2026-12-13T20:05:25.0740011+08:00 [exit=0] git ls-remote --symref https://github.com/psf/requests.git HEAD
+ref: refs/heads/main	HEAD
+76dfda3dbbe33933fa68700320ad889a3b97aa6a	HEAD
+2026-12-13T20:05:26.2245736+08:00 [exit=0] git ls-remote --heads origin main feat/a-m1 baceup_A
+c547b2a2a768a26e0d6e8436d62d99160d5e76f1	refs/heads/baceup_A
+c547b2a2a768a26e0d6e8436d62d99160d5e76f1	refs/heads/main
+2026-12-13T20:05:26.3041560+08:00 [exit=0] git -C ../RepoLens-baceup_A status -sb
+## baceup_A...origin/baceup_A
+2026-12-13T20:05:32.2898088+08:00 [exit=4] gh issue list --repo nywj07/RepoLens --search A01 in:title --json number,title
+To get started with GitHub CLI, please run:  gh auth login
+Alternatively, populate the GH_TOKEN environment variable with a GitHub API authentication token.
+2026-12-13T20:06:29.3250119+08:00 [exit=1] gh issue list --repo nywj07/RepoLens --search A01 in:title --json number,title
+Post "https://api.github.com/graphql": dial tcp 20.205.243.168:443: connectex: A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond.
+GitHub REST login=nywj07 id=184110927
+2026-12-13T20:08:18.4713218+08:00 [exit=0] git add -- pyproject.toml requirements.lock .github/workflows/ci.yml README.md
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.github/workflows/ci.yml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pyproject.toml', LF will be replaced by CRLF the next time Git touches it
+2026-12-13T20:08:18.6240088+08:00 [exit=0] git diff --cached --check
+
+2026-12-13T20:08:18.6857581+08:00 [exit=0] git diff --cached --stat
+ .github/workflows/ci.yml | 30 ++++++++++++++++++++++++++++++
+ README.md                | 33 +++++++++++++++++++++++++++++----
+ pyproject.toml           | 24 ++++++++++++++++++++++++
+ requirements.lock        | 19 +++++++++++++++++++
+ 4 files changed, 102 insertions(+), 4 deletions(-)
+2026-12-13T20:08:18.8198126+08:00 [exit=0] git commit -m chore(core): 初始化工程与持续集成
+[feat/a-m1 eb04a31] chore(core): 初始化工程与持续集成
+ 4 files changed, 102 insertions(+), 4 deletions(-)
+ create mode 100644 .github/workflows/ci.yml
+ create mode 100644 pyproject.toml
+ create mode 100644 requirements.lock
+2026-12-13T20:08:18.9123964+08:00 [exit=0] git add -- src/repolens/contracts/__init__.py src/repolens/contracts/models.py src/repolens/contracts/ports.py src/repolens/contracts/cochange.py tests/fixtures/contracts/__init__.py tests/fixtures/contracts/file_changes.py tests/fixtures/contracts/micro.py tests/unit/contracts/test_models.py tests/unit/contracts/test_io.py tests/unit/contracts/test_micro_contract.py docs/A01.md
+warning: in the working copy of 'src/repolens/contracts/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/fixtures/contracts/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/A01.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/repolens/contracts/cochange.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/repolens/contracts/models.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/repolens/contracts/ports.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/fixtures/contracts/file_changes.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/fixtures/contracts/micro.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/unit/contracts/test_io.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/unit/contracts/test_micro_contract.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/unit/contracts/test_models.py', LF will be replaced by CRLF the next time Git touches it
+2026-12-13T20:08:19.0301945+08:00 [exit=0] git diff --cached --check
+
+2026-12-13T20:08:19.0962505+08:00 [exit=0] git diff --cached --stat
+ docs/A01.md                                 |  35 +++
+ src/repolens/contracts/__init__.py          |  20 ++
+ src/repolens/contracts/cochange.py          |  59 +++++
+ src/repolens/contracts/models.py            | 385 ++++++++++++++++++++++++++++
+ src/repolens/contracts/ports.py             |  84 ++++++
+ tests/fixtures/contracts/__init__.py        |   5 +
+ tests/fixtures/contracts/file_changes.py    |  34 +++
+ tests/fixtures/contracts/micro.py           |  95 +++++++
+ tests/unit/contracts/test_io.py             | 141 ++++++++++
+ tests/unit/contracts/test_micro_contract.py | 106 ++++++++
+ tests/unit/contracts/test_models.py         | 142 ++++++++++
+ 11 files changed, 1106 insertions(+)
+2026-12-13T20:08:19.2458284+08:00 [exit=0] git commit -m test(contracts): 固定变更及导出样例
+[feat/a-m1 ff9c258] test(contracts): 固定变更及导出样例
+ 11 files changed, 1106 insertions(+)
+ create mode 100644 docs/A01.md
+ create mode 100644 src/repolens/contracts/cochange.py
+ create mode 100644 src/repolens/contracts/models.py
+ create mode 100644 src/repolens/contracts/ports.py
+ create mode 100644 tests/fixtures/contracts/file_changes.py
+ create mode 100644 tests/fixtures/contracts/micro.py
+ create mode 100644 tests/unit/contracts/test_io.py
+ create mode 100644 tests/unit/contracts/test_micro_contract.py
+ create mode 100644 tests/unit/contracts/test_models.py
+2026-12-13T20:08:19.3711240+08:00 [exit=0] git log --format=%H %an %ae %ce origin/main..HEAD
+ff9c258232129d35050e9c39ef404a71ad8094d3 wj_j <EMAIL> <EMAIL>
+eb04a3133d8472011340a8752cd235a6e8b51d02 wj_j <EMAIL> <EMAIL>
+2026-12-13T20:08:23.1439420+08:00 [exit=0] git push -u origin HEAD:refs/heads/feat/a-m1
+remote:
+remote: Create a pull request for 'feat/a-m1' on GitHub by visiting:
+remote:      https://github.com/nywj07/RepoLens/pull/new/feat/a-m1
+remote:
+branch 'feat/a-m1' set up to track 'origin/feat/a-m1'.
+To https://github.com/nywj07/RepoLens.git
+ * [new branch]      HEAD -> feat/a-m1
+2026-12-13T20:08:24.2771368+08:00 [exit=0] git ls-remote --heads origin feat/a-m1
+ff9c258232129d35050e9c39ef404a71ad8094d3	refs/heads/feat/a-m1
+2026-12-13T20:08:44.6706703+08:00 POST pulls https://github.com/nywj07/RepoLens/pull/1 open merged=False ff9c258232129d35050e9c39ef404a71ad8094d3
+push in_progress  https://github.com/nywj07/RepoLens/actions/runs/49107599434
+pull_request in_progress  https://github.com/nywj07/RepoLens/actions/runs/49107627865
+push in_progress  https://github.com/nywj07/RepoLens/actions/runs/49107599434
+2026-12-13T20:09:01.8246744+08:00 [exit=0] git -C ../RepoLens-baceup_A status --short --branch
+## baceup_A...origin/baceup_A
+2026-12-13T20:09:03.4625351+08:00 [exit=0] git -C ../RepoLens-baceup_A pull --ff-only origin baceup_A
+From https://github.com/nywj07/RepoLens
+ * branch            baceup_A   -> FETCH_HEAD
+Already up to date.
+GET PR #1 main <- feat/a-m1 files=15 merged=False
+2026-12-13T20:09:30.2688901+08:00 [exit=0] git -C ../RepoLens-baceup_A add -f -- worklog/A/progress.md worklog/A/evidence/A01.6/summary.md
+warning: in the working copy of 'worklog/A/evidence/A01.6/summary.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'worklog/A/progress.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-13T20:09:30.3933321+08:00 [exit=0] git -C ../RepoLens-baceup_A diff --cached --check
+
+2026-12-13T20:09:30.4563649+08:00 [exit=0] git -C ../RepoLens-baceup_A diff --cached
+diff --git a/worklog/A/evidence/A01.6/summary.md b/worklog/A/evidence/A01.6/summary.md
+new file mode 100644
+index 0000000..f425bc6
+--- /dev/null
++++ b/worklog/A/evidence/A01.6/summary.md
+@@ -0,0 +1,7 @@
++# A01.6 本地验收摘要
++
++协议包 repolens 0.1.0.dev0，Python 3.12.4。独立导入与 pip check 通过。
++模型测试 13 项通过。全部契约测试共 29 项，在独立环境和项目环境各通过一次，失败、错误、跳过均为 0。
++新增缺旧侧、删除缺新侧。未知增删量为 None，已知零行为 0，否定标志为 False。零分母比率为空，非零分母且未命中时为零。
++微型样例预期为同步率 1/3、结构修改同步率 0/1、Lag-3 为 1/1、右删失一次。真实仓库联调尚未执行。
++复现命令为 `python -m unittest discover -s tests/unit/contracts -p "test_*.py" -v`。
+diff --git a/worklog/A/progress.md b/worklog/A/progress.md
+new file mode 100644
+index 0000000..9685a48
+--- /dev/null
++++ b/worklog/A/progress.md
+@@ -0,0 +1,7 @@
++# A01 进度摘要
++
++2026-12-13，A01.1 至 A01.6 本地契约验收通过，总进度 9/51。
++完成新增与删除样例、公共协议、B0–C4、读写与导出约定、安装和自动检查。
++正式分支 feat/a-m1，提交 ff9c258232129d35050e9c39ef404a71ad8094d3。
++[PR #1](https://github.com/nywj07/RepoLens/pull/1) 已提交，未合并。
++下次从 A02.1 准备源码对照样例开始。
+2026-12-13T20:09:45.7710769+08:00 [exit=0] git -C ../RepoLens-baceup_A commit -m backup(A): 保存 A01 脱敏进度与验收摘要
+[baceup_A c9364f4] backup(A): 保存 A01 脱敏进度与验收摘要
+ 2 files changed, 14 insertions(+)
+ create mode 100644 worklog/A/evidence/A01.6/summary.md
+ create mode 100644 worklog/A/progress.md
+2026-12-13T20:09:48.8837851+08:00 [exit=0] git -C ../RepoLens-baceup_A push origin HEAD:refs/heads/baceup_A
+To https://github.com/nywj07/RepoLens.git
+   c547b2a..c9364f4  HEAD -> baceup_A
+2026-12-13T20:09:48.9897528+08:00 [exit=0] git -C ../RepoLens-baceup_A log -1 --format=%H %an %ae %ce
+c9364f40b69f0a58b885713725b46c5c99199a36 wj_j <EMAIL> <EMAIL>
+2026-12-13T20:09:50.1479092+08:00 [exit=0] git ls-remote --heads origin baceup_A main feat/a-m1
+c9364f40b69f0a58b885713725b46c5c99199a36	refs/heads/baceup_A
+ff9c258232129d35050e9c39ef404a71ad8094d3	refs/heads/feat/a-m1
+c547b2a2a768a26e0d6e8436d62d99160d5e76f1	refs/heads/main
+pull_request in_progress  https://github.com/nywj07/RepoLens/actions/runs/49107627865
+push completed success https://github.com/nywj07/RepoLens/actions/runs/49107599434
+pull_request completed success https://github.com/nywj07/RepoLens/actions/runs/49107627865
+push completed success https://github.com/nywj07/RepoLens/actions/runs/49107599434
+2026-12-13T20:13:41.3390266+08:00 PR1 open feat/a-m1 ff9c258232129d35050e9c39ef404a71ad8094d3 -> main c547b2a2a768a26e0d6e8436d62d99160d5e76f1 mergeable=clean delete=False files=15
+2026-12-13T20:13:41.4545906+08:00 [exit=0] git status -sb
+## feat/a-m1...origin/feat/a-m1
+?? docs/GUIDE_A-v8.md
+?? docs/GUIDE_B-v8.md
+?? docs/GUIDE_C-v8.md
+?? docs/ROADMAP_A-v2.md
+?? docs/ROADMAP_B-v2.md
+?? docs/ROADMAP_C-v2.md
+2026-12-13T20:13:41.5166171+08:00 [exit=0] git branch -vv
+* feat/a-m1 ff9c258 [origin/feat/a-m1] test(contracts): 固定变更及导出样例
+  main      c547b2a [origin/main] chore: 初始化 RepoLens 目录结构、Git 忽略规则与项目文档
+pull_request completed success https://github.com/nywj07/RepoLens/actions/runs/49107627865
+push completed success https://github.com/nywj07/RepoLens/actions/runs/49107599434
+2026-12-13T20:14:03.9178589+08:00 PR1 open feat/a-m1 ff9c258232129d35050e9c39ef404a71ad8094d3 -> main c547b2a2a768a26e0d6e8436d62d99160d5e76f1 mergeable=clean delete=False files=15
+2026-12-13T20:14:06.8735261+08:00 PR #1 merge=True 99d9075a3d8393d8f4af4fcc747d6600a37fecb4
+2026-12-13T20:14:08.5814729+08:00 [exit=0] git fetch origin main
+From https://github.com/nywj07/RepoLens
+ * branch            main       -> FETCH_HEAD
+   c547b2a..99d9075  main       -> origin/main
+2026-12-13T20:14:08.9526989+08:00 [exit=0] git diff --exit-code ff9c258232129d35050e9c39ef404a71ad8094d3 99d9075a3d8393d8f4af4fcc747d6600a37fecb4
+
+2026-12-13T20:14:09.0459508+08:00 [exit=0] git switch main
+Your branch is behind 'origin/main' by 3 commits, and can be fast-forwarded.
+  (use "git pull" to update your local branch)
+Switched to branch 'main'
+2026-12-13T20:14:09.1914561+08:00 [exit=0] git merge --ff-only origin/main
+Updating c547b2a..99d9075
+Fast-forward
+ .github/workflows/ci.yml                    |  30 +++
+ README.md                                   |  33 ++-
+ docs/A01.md                                 |  35 +++
+ pyproject.toml                              |  24 ++
+ requirements.lock                           |  19 ++
+ src/repolens/contracts/__init__.py          |  20 ++
+ src/repolens/contracts/cochange.py          |  59 +++++
+ src/repolens/contracts/models.py            | 385 ++++++++++++++++++++++++++++
+ src/repolens/contracts/ports.py             |  84 ++++++
+ tests/fixtures/contracts/__init__.py        |   5 +
+ tests/fixtures/contracts/file_changes.py    |  34 +++
+ tests/fixtures/contracts/micro.py           |  95 +++++++
+ tests/unit/contracts/test_io.py             | 141 ++++++++++
+ tests/unit/contracts/test_micro_contract.py | 106 ++++++++
+ tests/unit/contracts/test_models.py         | 142 ++++++++++
+ 15 files changed, 1208 insertions(+), 4 deletions(-)
+ create mode 100644 .github/workflows/ci.yml
+ create mode 100644 docs/A01.md
+ create mode 100644 pyproject.toml
+ create mode 100644 requirements.lock
+ create mode 100644 src/repolens/contracts/cochange.py
+ create mode 100644 src/repolens/contracts/models.py
+ create mode 100644 src/repolens/contracts/ports.py
+ create mode 100644 tests/fixtures/contracts/file_changes.py
+ create mode 100644 tests/fixtures/contracts/micro.py
+ create mode 100644 tests/unit/contracts/test_io.py
+ create mode 100644 tests/unit/contracts/test_micro_contract.py
+ create mode 100644 tests/unit/contracts/test_models.py
+2026-12-13T20:14:09.2491390+08:00 [exit=0] git log -4 --oneline
+99d9075 Merge pull request #1 from nywj07/feat/a-m1
+ff9c258 test(contracts): 固定变更及导出样例
+eb04a31 chore(core): 初始化工程与持续集成
+c547b2a chore: 初始化 RepoLens 目录结构、Git 忽略规则与项目文档
+2026-12-13T20:14:10.3590649+08:00 [exit=0] git ls-remote --heads origin main feat/a-m1 baceup_A
+c9364f40b69f0a58b885713725b46c5c99199a36	refs/heads/baceup_A
+ff9c258232129d35050e9c39ef404a71ad8094d3	refs/heads/feat/a-m1
+99d9075a3d8393d8f4af4fcc747d6600a37fecb4	refs/heads/main
+2026-12-13T20:14:56.1447243+08:00 main CI in_progress  https://github.com/nywj07/RepoLens/actions/runs/49108130724
+2026-12-13T20:15:17.7533397+08:00 main CI completed success https://github.com/nywj07/RepoLens/actions/runs/49108130724

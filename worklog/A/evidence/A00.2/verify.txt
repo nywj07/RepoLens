@@ -1,0 +1,40 @@
+2026-12-13T18:20:58+08:00 | A00.2 | worklog/A/evidence/A00.2/verify.txt
+[exit=0] .venv/Scripts/python.exe -I -B -X utf8 -m pip --isolated --disable-pip-version-check check
+No broken requirements found.
+[exit=0] .venv/Scripts/python.exe -I -B -X utf8 -c from pathlib import Path
+import sys,importlib,importlib.metadata as m
+assert sys.prefix!=sys.base_prefix and Path(sys.prefix).samefile('.venv') and sys.version_info[:2]==(3,12)
+print('Python',sys.version.split()[0], 'pip',m.version('pip'),'isolated project .venv')
+for name in 'coverage libcst scipy pandas matplotlib psutil'.split():
+ mod=importlib.import_module(name)
+ assert Path(mod.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
+ print(name,m.version(name),'import OK (.venv)')
+import coverage,libcst,pandas,psutil,matplotlib
+from scipy.stats import spearmanr
+assert coverage.Coverage(branch=True,data_file=None).get_option('run:branch')
+assert libcst.parse_module('def f(): return 1').body[0].name.value=='f'
+assert spearmanr([1,2,3],[3,2,1]).statistic == -1
+assert pandas.Series([1,2]).sum()==3
+assert matplotlib.get_backend().lower()=='agg'
+assert psutil.Process().memory_info().rss>0
+print('6/6 basic checks OK')
+Python 3.12.4 pip 24.0 isolated project .venv
+coverage 7.18.0 import OK (.venv)
+libcst 1.9.0 import OK (.venv)
+scipy 1.18.1 import OK (.venv)
+pandas 3.1.2 import OK (.venv)
+matplotlib 3.11.2 import OK (.venv)
+psutil 7.2.2 import OK (.venv)
+6/6 basic checks OK
+[exit=0] git --version
+git version 2.50.1.windows.1
+[exit=0] git status --short
+?? docs/GUIDE_A-v8.md
+?? docs/GUIDE_B-v8.md
+?? docs/GUIDE_C-v8.md
+?? docs/ROADMAP_A-v2.md
+?? docs/ROADMAP_B-v2.md
+?? docs/ROADMAP_C-v2.md
+[exit=0] git status --ignored --short -- .venv/ worklog/ tmp/
+!! .venv/
+!! worklog/

@@ -1,0 +1,39 @@
+2026-12-13T17:46:45+08:00 | A00.2 | main | c547b2a2a768a26e0d6e8436d62d99160d5e76f1 | 开始。根目录无虚拟环境、依赖锁及 pyproject.toml；使用项目内临时目录 tmp/A00.2。
+[exit=0] git --version
+git version 2.50.1.windows.1
+[exit=0] python --version
+Python 3.12.4
+[exit=0] git check-ignore -v -- worklog/A/evidence/A00.2/environment.txt .venv/pyvenv.cfg tmp/A00.2/
+.gitignore:2:/worklog/	worklog/A/evidence/A00.2/environment.txt
+.gitignore:31:.venv/	.venv/pyvenv.cfg
+.gitignore:11:/tmp/	tmp/A00.2/
+[exit=0] python -I -B -m venv .venv
+
+2026-12-13T17:47:06+08:00 | A00.2 | 上轮检查脚本 exit=1：venv 创建命令 exit=0；启动 .venv/Scripts/python.exe -I -B --version 时 WinError 2，子进程未启动；未执行安装。
+检查 .venv/Scripts 及解释器路径：
+.venv: exists=True, link=False
+.venv/pyvenv.cfg: exists=True, link=False
+.venv/Scripts: exists=True, link=False
+.venv/Scripts/python.exe: exists=True, link=False
+.venv/bin/python: exists=False, link=False
+Scripts: Activate.ps1, activate, activate.bat, deactivate.bat, pip.exe, pip3.12.exe, pip3.exe, python.exe, pythonw.exe
+[exit=0] 绝对路径验证 .venv 解释器版本、隔离状态与环境目录：3.12.4 True True
+2026-12-13T17:47:55+08:00 | A00.2 | 安装请求在命令执行前被权限策略拦截，无进程退出码。待确认来源及依赖：coverage libcst scipy pandas matplotlib psutil。尚未安装，未执行 pip check。
+[exit=0] <PROJECT_ROOT>\.venv\Scripts\python.exe -I -B -X utf8 -m pip --version
+pip 24.0 from <PROJECT_ROOT>\.venv\Lib\site-packages\pip (python 3.12)
+[exit=0] <PROJECT_ROOT>\.venv\Scripts\python.exe -I -B -c from importlib.util import find_spec;print({k:find_spec(k) is not None for k in 'coverage libcst scipy pandas matplotlib psutil'.split()})
+{'coverage': False, 'libcst': False, 'scipy': False, 'pandas': False, 'matplotlib': False, 'psutil': False}
+[exit=0] git status --short
+?? docs/GUIDE_A-v8.md
+?? docs/GUIDE_B-v8.md
+?? docs/GUIDE_C-v8.md
+?? docs/ROADMAP_A-v2.md
+?? docs/ROADMAP_B-v2.md
+?? docs/ROADMAP_C-v2.md
+[exit=0] git status --ignored --short -- .venv/ worklog/
+!! .venv/
+!! worklog/
+A00.2 待授权，未勾选。恢复：核准来源后安装六项依赖、执行 pip check、验证实际导入与版本。未进入 A00.3。
+2026-12-13T17:49:23+08:00 | A00.2 | [exit=0] python -I -B -X utf8（importlib.metadata 版本检查和项目内环境目录检查）。默认 Anaconda Python 3.12.4：scipy 1.13.1、pandas 2.2.2、matplotlib 3.8.4、psutil 5.9.0；未找到 coverage、libcst。仅核对包元数据，未验证导入。项目内仅发现本轮新建的 .venv，未枚举项目外其他环境。待确认复用目标，未安装或删除。
+2026-12-13T18:14:26+08:00 | A00.2 | main | c547b2a2a768a26e0d6e8436d62d99160d5e76f1 | 用户已选方案三，复用 .venv；安装请求再次被权限策略在执行前拒绝，无安装进程退出码。需显式确认 .venv、https://pypi.org/simple 和六项包名。
+[exit=0] .venv/Scripts/python.exe -I -B -X utf8（隔离预检及 importlib.metadata 检查）：Python 3.12.4；目标依赖已安装 0/6，[]。未执行安装、pip check 或实际导入。待从 A00.2 安装环节恢复。

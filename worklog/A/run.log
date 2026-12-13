@@ -1,0 +1,818 @@
+2026-12-13T17:43:50+08:00 | A00.1 | main | c547b2a2a768a26e0d6e8436d62d99160d5e76f1
+[exit=0] git rev-parse --show-toplevel
+[exit=0] git branch --show-current
+[exit=0] git rev-parse HEAD
+[exit=0] git rev-parse refs/remotes/origin/main
+[exit=0] git remote get-url origin
+[exit=0] git config --get user.name
+[exit=0] git config --get user.email
+[exit=0] git status --short
+[exit=0] git ls-files -- worklog/
+[exit=0] git log --all --format=%H -- worklog/
+[exit=0] git check-ignore -v -- worklog/A/progress.md
+[exit=0] git check-ignore -v -- worklog/A/run.log
+[exit=0] git check-ignore -v -- worklog/A/evidence/A00.1/checks.txt
+本地核对通过；未运行单元测试（本步非代码任务）。
+新增：worklog/A/progress.md、worklog/A/run.log、worklog/A/evidence/A00.1/checks.txt
+证据：worklog/A/evidence/A00.1/checks.txt
+下一步：A00.2（待指令）；主线无变更；备份未同步。
+2026-12-13T17:44:06+08:00 | A00.1 | 写入后复查：三份记录均已创建，工作区状态保持原样，个人记录均被忽略且未跟踪。
+[exit=0] git status --short
+[exit=0] git ls-files -- worklog/
+[exit=0] git status --ignored --short -- worklog/
+[exit=0] git check-ignore -v -- worklog/A/progress.md worklog/A/run.log worklog/A/evidence/A00.1/checks.txt
+2026-12-13T17:46:45+08:00 | A00.2 | main | c547b2a2a768a26e0d6e8436d62d99160d5e76f1 | 开始。根目录无虚拟环境、依赖锁及 pyproject.toml；使用项目内临时目录 tmp/A00.2。
+[exit=0] git --version
+git version 2.50.1.windows.1
+[exit=0] python --version
+Python 3.12.4
+[exit=0] git check-ignore -v -- worklog/A/evidence/A00.2/environment.txt .venv/pyvenv.cfg tmp/A00.2/
+.gitignore:2:/worklog/	worklog/A/evidence/A00.2/environment.txt
+.gitignore:31:.venv/	.venv/pyvenv.cfg
+.gitignore:11:/tmp/	tmp/A00.2/
+[exit=0] python -I -B -m venv .venv
+
+2026-12-13T17:47:06+08:00 | A00.2 | 上轮检查脚本 exit=1：venv 创建命令 exit=0；启动 .venv/Scripts/python.exe -I -B --version 时 WinError 2，子进程未启动；未执行安装。
+检查 .venv/Scripts 及解释器路径：
+.venv: exists=True, link=False
+.venv/pyvenv.cfg: exists=True, link=False
+.venv/Scripts: exists=True, link=False
+.venv/Scripts/python.exe: exists=True, link=False
+.venv/bin/python: exists=False, link=False
+Scripts: Activate.ps1, activate, activate.bat, deactivate.bat, pip.exe, pip3.12.exe, pip3.exe, python.exe, pythonw.exe
+[exit=0] 绝对路径验证 .venv 解释器版本、隔离状态与环境目录：3.12.4 True True
+2026-12-13T17:47:55+08:00 | A00.2 | 安装请求在命令执行前被权限策略拦截，无进程退出码。待确认来源及依赖：coverage libcst scipy pandas matplotlib psutil。尚未安装，未执行 pip check。
+[exit=0] <PROJECT_ROOT>\.venv\Scripts\python.exe -I -B -X utf8 -m pip --version
+pip 24.0 from <PROJECT_ROOT>\.venv\Lib\site-packages\pip (python 3.12)
+[exit=0] <PROJECT_ROOT>\.venv\Scripts\python.exe -I -B -c from importlib.util import find_spec;print({k:find_spec(k) is not None for k in 'coverage libcst scipy pandas matplotlib psutil'.split()})
+{'coverage': False, 'libcst': False, 'scipy': False, 'pandas': False, 'matplotlib': False, 'psutil': False}
+[exit=0] git status --short
+?? docs/GUIDE_A-v8.md
+?? docs/GUIDE_B-v8.md
+?? docs/GUIDE_C-v8.md
+?? docs/ROADMAP_A-v2.md
+?? docs/ROADMAP_B-v2.md
+?? docs/ROADMAP_C-v2.md
+[exit=0] git status --ignored --short -- .venv/ worklog/
+!! .venv/
+!! worklog/
+A00.2 待授权，未勾选。恢复：核准来源后安装六项依赖、执行 pip check、验证实际导入与版本。未进入 A00.3。
+2026-12-13T17:49:23+08:00 | A00.2 | [exit=0] python -I -B -X utf8（importlib.metadata 版本检查和项目内环境目录检查）。默认 Anaconda Python 3.12.4：scipy 1.13.1、pandas 2.2.2、matplotlib 3.8.4、psutil 5.9.0；未找到 coverage、libcst。仅核对包元数据，未验证导入。项目内仅发现本轮新建的 .venv，未枚举项目外其他环境。待确认复用目标，未安装或删除。
+2026-12-13T17:52:53+08:00 | A00.2 | main | c547b2a2a768a26e0d6e8436d62d99160d5e76f1 | 授权只读盘点 Conda 环境
+[exit=0] where.exe conda；python -I -B -X utf8 读取 conda 配置、登记信息、环境目录和安装包元数据；5 个 python.exe -I -B -S --version 均退出 0。
+base 3.12.4 4/6，env-3 3.12.16 3/6，env-1 3.11.18 0/6，env-2 3.10.20 4/6，env-4 3.11.14 1/6。未发现可直接复用的完整环境；仅检查声明，未做实际导入或 pip check。未改变环境。
+[exit=0] git status --short；证据 worklog/A/evidence/A00.2/conda-inventory.txt；更新 worklog/A/progress.md、worklog/A/run.log。A00.2 待确认目标与安装来源。
+2026-12-13T18:14:26+08:00 | A00.2 | main | c547b2a2a768a26e0d6e8436d62d99160d5e76f1 | 用户已选方案三，复用 .venv；安装请求再次被权限策略在执行前拒绝，无安装进程退出码。需显式确认 .venv、https://pypi.org/simple 和六项包名。
+[exit=0] .venv/Scripts/python.exe -I -B -X utf8（隔离预检及 importlib.metadata 检查）：Python 3.12.4；目标依赖已安装 0/6，[]。未执行安装、pip check 或实际导入。待从 A00.2 安装环节恢复。
+2026-12-13T18:20:37+08:00 | A00.2 | 明确授权后重试 [exit=0] .venv/Scripts/python.exe -I -B -X utf8 -m pip --isolated --disable-pip-version-check --no-cache-dir install --index-url https://pypi.org/simple --only-binary=:all: --progress-bar off coverage libcst scipy pandas matplotlib psutil | worklog/A/evidence/A00.2/pip-install.txt
+2026-12-13T18:20:58+08:00 | A00.2 | worklog/A/evidence/A00.2/verify.txt
+[exit=0] .venv/Scripts/python.exe -I -B -X utf8 -m pip --isolated --disable-pip-version-check check
+No broken requirements found.
+[exit=0] .venv/Scripts/python.exe -I -B -X utf8 -c <六库导入、位置及基础功能检查，脚本见证据>
+Python 3.12.4 pip 24.0 isolated project .venv
+coverage 7.18.0 import OK (.venv)
+libcst 1.9.0 import OK (.venv)
+scipy 1.18.1 import OK (.venv)
+pandas 3.1.2 import OK (.venv)
+matplotlib 3.11.2 import OK (.venv)
+psutil 7.2.2 import OK (.venv)
+6/6 basic checks OK
+[exit=0] git --version
+git version 2.50.1.windows.1
+[exit=0] git status --short
+?? docs/GUIDE_A-v8.md
+?? docs/GUIDE_B-v8.md
+?? docs/GUIDE_C-v8.md
+?? docs/ROADMAP_A-v2.md
+?? docs/ROADMAP_B-v2.md
+?? docs/ROADMAP_C-v2.md
+[exit=0] git status --ignored --short -- .venv/ worklog/ tmp/
+!! .venv/
+!! worklog/
+2026-12-13T18:21:25+08:00 | A00.2 通过 | 安装成功，pip check 通过；六项导入位置及基础功能 6/6 通过，失败 0，跳过 0。未运行项目业务测试；无 pyproject.toml，未执行可编辑安装。更新 worklog/A/progress.md、run.log，证据 worklog/A/evidence/A00.2/{pip-install,verify}.txt。主线无变更，个人备份未同步；下一步 A00.3 待指令，项目外目录待确认。
+2026-12-13T18:28:19+08:00 | A00.1–A00.2 | [exit=0] Python 对照 docs/GUIDE_A-v8.md 与 worklog/A/progress.md：51 项编号及勾选一致，已同步 2/51。后续每步验收通过后同步更新手册与个人清单。A00.3 未开始。
+2026-12-13T18:31:07+08:00 | A00.3 本地预检 | 读取 v8、progress.md、run.log，首个未完成项 A00.3
+[exit=0] git status -sb
+## main...origin/main
+?? docs/GUIDE_A-v8.md
+?? docs/GUIDE_B-v8.md
+?? docs/GUIDE_C-v8.md
+?? docs/ROADMAP_A-v2.md
+?? docs/ROADMAP_B-v2.md
+?? docs/ROADMAP_C-v2.md
+[exit=0] git branch -avv
+* main                c547b2a [origin/main] chore: 初始化 RepoLens 目录结构、Git 忽略规则与项目文档
+  remotes/origin/main c547b2a chore: 初始化 RepoLens 目录结构、Git 忽略规则与项目文档
+[exit=0] git rev-parse HEAD origin/main
+c547b2a2a768a26e0d6e8436d62d99160d5e76f1
+c547b2a2a768a26e0d6e8436d62d99160d5e76f1
+[exit=0] git config user.name
+wj_j
+[exit=0] git check-ignore -v worklog/A/progress.md worklog/A/run.log worklog/A/evidence/A00.3/checks.txt
+.gitignore:2:/worklog/	worklog/A/progress.md
+.gitignore:2:/worklog/	worklog/A/run.log
+.gitignore:2:/worklog/	worklog/A/evidence/A00.3/checks.txt
+[exit=0] git remote get-url origin 匹配 nywj07/RepoLens，无内嵌凭据。git config user.email 格式通过（脱敏）。
+Test-Path ../RepoLens-baceup_A = False。未联网，未改动分支。
+2026-12-13T18:31:47.9823193+08:00 A00.3 用户已授权 feat/a-m1、同级备份和双清单更新。
+[exit=0] git fetch origin
+
+[exit=0] git rev-parse origin/main
+c547b2a2a768a26e0d6e8436d62d99160d5e76f1
+[exit=2] git ls-remote --exit-code --heads origin refs/heads/baceup_A
+
+[exit=0] git switch --no-track -c feat/a-m1 origin/main
+Switched to a new branch 'feat/a-m1'
+[exit=0] git clone --branch main https://github.com/nywj07/RepoLens.git ../RepoLens-baceup_A
+Cloning into '../RepoLens-baceup_A'...
+[exit=0] git -C ../RepoLens-baceup_A switch --no-track -c baceup_A
+Switched to a new branch 'baceup_A'
+[exit=0] git -C . status -sb
+## feat/a-m1
+?? docs/GUIDE_A-v8.md
+?? docs/GUIDE_B-v8.md
+?? docs/GUIDE_C-v8.md
+?? docs/ROADMAP_A-v2.md
+?? docs/ROADMAP_B-v2.md
+?? docs/ROADMAP_C-v2.md
+[exit=0] git -C . rev-parse HEAD
+c547b2a2a768a26e0d6e8436d62d99160d5e76f1
+. origin and author match (email redacted)
+[exit=0] git -C ../RepoLens-baceup_A status -sb
+## baceup_A
+[exit=0] git -C ../RepoLens-baceup_A rev-parse HEAD
+c547b2a2a768a26e0d6e8436d62d99160d5e76f1
+../RepoLens-baceup_A origin and author match (email redacted)
+2026-12-13T18:32:22.5660056+08:00 | A00.3 pass | 复查 docs/GUIDE_A-v8.md 与 worklog/A/progress.md 已勾选 A00.1–3。git status -sb exit=0。记录见 worklog/A/evidence/A00.3/checks.txt。仓库准备，无业务测试。正式 feat/a-m1 与个人 baceup_A 已就绪，未复制个人记录，均未提交或推送。下一步 A01.1。
+2026-12-13T18:33:25.3835608+08:00 A00.3 补充操作：用户要求在 GitHub 建立备份分支。
+[exit=2] git -C ../RepoLens-baceup_A ls-remote --exit-code --heads origin refs/heads/baceup_A
+
+[exit=0] git -C ../RepoLens-baceup_A push -u origin HEAD:refs/heads/baceup_A
+remote:
+remote: Create a pull request for 'baceup_A' on GitHub by visiting:
+remote:      https://github.com/nywj07/RepoLens/pull/new/baceup_A
+remote:
+branch 'baceup_A' set up to track 'origin/baceup_A'.
+To https://github.com/nywj07/RepoLens.git
+ * [new branch]      HEAD -> baceup_A
+[exit=0] git -C ../RepoLens-baceup_A ls-remote --heads origin refs/heads/baceup_A
+c547b2a2a768a26e0d6e8436d62d99160d5e76f1	refs/heads/baceup_A
+[exit=0] git -C ../RepoLens-baceup_A status -sb
+## baceup_A...origin/baceup_A
+2026-12-13T18:33:42.5212969+08:00 A00.3 GitHub baceup_A SHA 核验通过，已更新 progress.md。只发布主线已有提交，个人记录未上传，下一步 A01.1。
+2026-12-13T18:38:57.7962255+08:00 | A01.1 开始 | git status -sb exit=0，feat/a-m1，保留六份未跟踪文档。已核对 v8 和进度，准备测试输入。
+2026-12-13T18:38:58.0866725+08:00 feat/a-m1 c547b2a2a768a26e0d6e8436d62d99160d5e76f1
+.venv/Scripts/python.exe -B -m unittest discover -s tests/unit/contracts -p test_models.py -v [exit=0]
+test_addition_has_no_old_side (test_models.FileChangeFixtureTests.test_addition_has_no_old_side) ... ok
+test_deletion_has_no_new_side (test_models.FileChangeFixtureTests.test_deletion_has_no_new_side) ... ok
+test_file_metadata (test_models.FileChangeFixtureTests.test_file_metadata) ... ok
+test_revision_chain (test_models.FileChangeFixtureTests.test_revision_chain) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+2026-12-13T18:39:10.2140253+08:00 A01.1 通过 | 新增 tests/fixtures/contracts/file_changes.py、tests/unit/contracts/test_models.py。样例测试 4 通过，失败/错误/跳过均 0。证据 worklog/A/evidence/A01.1/tests.txt。已复查 progress.md、docs/GUIDE_A-v8.md，4/51。未提交推送，个人备份未同步。下一步 A01.2。
+2026-12-13T19:23:56.5993598+08:00 | A01.2 开始，已核对 v8、进度和日志，git status -sb exit=0，feat/a-m1，保留既有 8 个未跟踪文件。
+2026-12-13T19:25:48.6029970+08:00 feat/a-m1 c547b2a2a768a26e0d6e8436d62d99160d5e76f1
+PYTHONPATH=src .venv/Scripts/python.exe -B -m unittest discover -s tests/unit/contracts -p test_models.py -v [exit=0]
+test_absent_and_required_sides (test_models.ContractTests.test_absent_and_required_sides) ... ok
+test_baseline_and_time (test_models.ContractTests.test_baseline_and_time) ... ok
+test_blob_and_definition_order (test_models.ContractTests.test_blob_and_definition_order) ... ok
+test_delta_event_keys (test_models.ContractTests.test_delta_event_keys) ... ok
+test_file_values (test_models.ContractTests.test_file_values) ... ok
+test_missing_features (test_models.ContractTests.test_missing_features) ... ok
+test_reference_inputs (test_models.ContractTests.test_reference_inputs) ... ok
+test_sorted_immutable_files (test_models.ContractTests.test_sorted_immutable_files) ... ok
+test_addition_has_no_old_side (test_models.FileChangeFixtureTests.test_addition_has_no_old_side) ... ok
+test_deletion_has_no_new_side (test_models.FileChangeFixtureTests.test_deletion_has_no_new_side) ... ok
+test_file_metadata (test_models.FileChangeFixtureTests.test_file_metadata) ... ok
+test_revision_chain (test_models.FileChangeFixtureTests.test_revision_chain) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.002s
+
+OK
+[exit=0] .venv/Scripts/python.exe -B -I -S | import repolens.contracts from src, inspect sys.modules
+('BlobInput', 'ChangeKind', 'ChangeSet', 'CstFeature', 'Diagnostic', 'FileChange', 'FileRole', 'FunctionDef', 'FunctionEvent', 'FunctionRef', 'Miner', 'ObjectFormat', 'ParsedBlob', 'Reader', 'Revision', 'RevisionDelta', 'validate_change')
+['repolens', 'repolens.contracts.models', 'repolens.contracts.ports', 'repolens.contracts']
+2026-12-13T19:26:08.3234770+08:00 A01.2 通过 | src/repolens/contracts/{models.py,ports.py,__init__.py}、tests/unit/contracts/test_models.py。按确认保留开放字符串，区间等载荷用泛型待 A01.4 细化。12 通过，失败/错误/跳过均 0。git diff --check exit=0。证据 worklog/A/evidence/A01.2/tests.txt。已复查 progress.md、docs/GUIDE_A-v8.md，5/51。未提交推送，个人备份未同步。下一步 A01.3。
+2026-12-13T19:28:24.8097773+08:00 | A01.3 开始 | git status -sb exit=0，feat/a-m1，已核对 v8、进度及既有文件。git check-ignore exit=0。使用内存夹具，C3 负数处理待确认。
+2026-12-13T19:32:08.7922270+08:00 feat/a-m1 c547b2a2a768a26e0d6e8436d62d99160d5e76f1
+PYTHONPATH=src .venv/Scripts/python.exe -B -m unittest discover -s tests/unit/contracts -p test_models.py -v [exit=1]
+test_models (unittest.loader._FailedTest.test_models) ... ERROR
+
+======================================================================
+ERROR: test_models (unittest.loader._FailedTest.test_models)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_models
+Traceback (most recent call last):
+  File "<PYTHON_HOME>\Lib\unittest\loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PYTHON_HOME>\Lib\unittest\loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "<PROJECT_ROOT>\tests\unit\contracts\test_models.py", line 7, in <module>
+    from repolens.contracts import (
+ModuleNotFoundError: No module named 'repolens'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+2026-12-13T19:32:17.8509652+08:00 A01.3 待确认 | 三个草稿文件，负数样例待定。上轮命令拼接缺换行导致 Add-Content 参数错误、PYTHONPATH 未设置，首次导入失败。补记并重试。
+2026-12-13T19:32:18.1565257+08:00 feat/a-m1 c547b2a2a768a26e0d6e8436d62d99160d5e76f1
+PYTHONPATH=src .venv/Scripts/python.exe -B -m unittest discover -s tests/unit/contracts -p test_models.py -v [exit=0]
+test_absent_and_required_sides (test_models.ContractTests.test_absent_and_required_sides) ... ok
+test_baseline_and_time (test_models.ContractTests.test_baseline_and_time) ... ok
+test_blob_and_definition_order (test_models.ContractTests.test_blob_and_definition_order) ... ok
+test_delta_event_keys (test_models.ContractTests.test_delta_event_keys) ... ok
+test_file_values (test_models.ContractTests.test_file_values) ... ok
+test_missing_features (test_models.ContractTests.test_missing_features) ... ok
+test_reference_inputs (test_models.ContractTests.test_reference_inputs) ... ok
+test_sorted_immutable_files (test_models.ContractTests.test_sorted_immutable_files) ... ok
+test_addition_has_no_old_side (test_models.FileChangeFixtureTests.test_addition_has_no_old_side) ... ok
+test_deletion_has_no_new_side (test_models.FileChangeFixtureTests.test_deletion_has_no_new_side) ... ok
+test_file_metadata (test_models.FileChangeFixtureTests.test_file_metadata) ... ok
+test_revision_chain (test_models.FileChangeFixtureTests.test_revision_chain) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.001s
+
+OK
+2026-12-13T19:42:03.3501513+08:00 A01.3 恢复，用户选择方案一，count < 0 返回 0。
+2026-12-13T19:42:03.6821304+08:00 feat/a-m1 c547b2a2a768a26e0d6e8436d62d99160d5e76f1
+PYTHONPATH=src .venv/Scripts/python.exe -B -m unittest discover -s tests/unit/contracts -p test_*.py -v [exit=0]
+test_chain (test_micro_contract.MicroContractTests.test_chain) ... ok
+test_negative_count_guard_and_followup (test_micro_contract.MicroContractTests.test_negative_count_guard_and_followup) ... ok
+test_reference_counts (test_micro_contract.MicroContractTests.test_reference_counts) ... ok
+test_replay_and_blob_ids (test_micro_contract.MicroContractTests.test_replay_and_blob_ids) ... ok
+test_source_changes (test_micro_contract.MicroContractTests.test_source_changes) ... ok
+test_absent_and_required_sides (test_models.ContractTests.test_absent_and_required_sides) ... ok
+test_baseline_and_time (test_models.ContractTests.test_baseline_and_time) ... ok
+test_blob_and_definition_order (test_models.ContractTests.test_blob_and_definition_order) ... ok
+test_delta_event_keys (test_models.ContractTests.test_delta_event_keys) ... ok
+test_file_values (test_models.ContractTests.test_file_values) ... ok
+test_missing_features (test_models.ContractTests.test_missing_features) ... ok
+test_reference_inputs (test_models.ContractTests.test_reference_inputs) ... ok
+test_sorted_immutable_files (test_models.ContractTests.test_sorted_immutable_files) ... ok
+test_addition_has_no_old_side (test_models.FileChangeFixtureTests.test_addition_has_no_old_side) ... ok
+test_deletion_has_no_new_side (test_models.FileChangeFixtureTests.test_deletion_has_no_new_side) ... ok
+test_file_metadata (test_models.FileChangeFixtureTests.test_file_metadata) ... ok
+test_revision_chain (test_models.FileChangeFixtureTests.test_revision_chain) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.004s
+
+OK
+2026-12-13T19:42:17.5272267+08:00 A01.3 通过 | tests/fixtures/contracts/{micro.py,__init__.py}、tests/unit/contracts/test_micro_contract.py，17 通过（新增 5），失败、错误、跳过均 0。仅内存与静态验证。证据 worklog/A/evidence/A01.3/tests.txt。已核对 progress.md 与 docs/GUIDE_A-v8.md，6/51。未提交推送，个人备份未同步。下一步 A01.4。
+2026-12-13T19:46:50.3767173+08:00 A01.4 开始，feat/a-m1，git status -sb、git check-ignore worklog/A/evidence/A01.4/tests.txt exit=0，已核对 A/B/C 手册及 A01.3 进度。
+2026-12-13T19:49:21.6988349+08:00 feat/a-m1 c547b2a2a768a26e0d6e8436d62d99160d5e76f1
+PYTHONPATH=src .venv/Scripts/python.exe -B -m unittest discover -s tests/unit/contracts -p test_*.py -v [exit=1]
+test_csv_layout_and_key (test_io.ExportTests.test_csv_layout_and_key) ... ok
+test_csv_recount (test_io.ExportTests.test_csv_recount) ... ok
+test_invalid_contributions (test_io.ExportTests.test_invalid_contributions) ... ok
+test_zero_denominators (test_io.ExportTests.test_zero_denominators) ... ok
+test_interval_updates (test_io.StorageContractTests.test_interval_updates) ... ok
+test_public_refs_and_extensions (test_io.StorageContractTests.test_public_refs_and_extensions) ... ok
+test_reader_signatures (test_io.StorageContractTests.test_reader_signatures) ... ok
+test_snapshot_alignment (test_io.StorageContractTests.test_snapshot_alignment) ... ok
+test_unknown_is_not_false_or_zero (test_io.StorageContractTests.test_unknown_is_not_false_or_zero) ... ok
+test_chain (test_micro_contract.MicroContractTests.test_chain) ... ok
+test_negative_count_guard_and_followup (test_micro_contract.MicroContractTests.test_negative_count_guard_and_followup) ... ok
+test_reference_counts (test_micro_contract.MicroContractTests.test_reference_counts) ... ok
+test_replay_and_blob_ids (test_micro_contract.MicroContractTests.test_replay_and_blob_ids) ... ok
+test_source_changes (test_micro_contract.MicroContractTests.test_source_changes) ... ok
+test_absent_and_required_sides (test_models.ContractTests.test_absent_and_required_sides) ... ok
+test_baseline_and_time (test_models.ContractTests.test_baseline_and_time) ... ok
+test_blob_and_definition_order (test_models.ContractTests.test_blob_and_definition_order) ... ok
+test_delta_event_keys (test_models.ContractTests.test_delta_event_keys) ... ok
+test_file_values (test_models.ContractTests.test_file_values) ... ok
+test_missing_features (test_models.ContractTests.test_missing_features) ... ok
+test_reference_inputs (test_models.ContractTests.test_reference_inputs) ... FAIL
+test_sorted_immutable_files (test_models.ContractTests.test_sorted_immutable_files) ... ok
+test_addition_has_no_old_side (test_models.FileChangeFixtureTests.test_addition_has_no_old_side) ... ok
+test_deletion_has_no_new_side (test_models.FileChangeFixtureTests.test_deletion_has_no_new_side) ... ok
+test_file_metadata (test_models.FileChangeFixtureTests.test_file_metadata) ... ok
+test_revision_chain (test_models.FileChangeFixtureTests.test_revision_chain) ... ok
+
+======================================================================
+FAIL: test_reference_inputs (test_models.ContractTests.test_reference_inputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<PROJECT_ROOT>\tests\unit\contracts\test_models.py", line 68, in test_reference_inputs
+    self.assertEqual(vars(result.files[0]), change)
+AssertionError: {'cha[226 chars]: None, 'mode_only': False, 'old_mode': None, 'new_mode': None} != {'cha[226 chars]: None, 'mode_only': False}
+  {'added': 2,
+   'change_no': 1,
+   'deleted': 0,
+   'kind': 'A',
+   'mode_only': False,
+-  'new_mode': None,
+   'new_oid': 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+   'new_path': 'src/pkg/calc.py',
+   'new_role': 'source',
+-  'old_mode': None,
+   'old_oid': None,
+   'old_path': None,
+   'old_role': None,
+   'rename_score': None}
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.006s
+
+FAILED (failures=1)
+2026-12-13T19:49:33.2241460+08:00 A01.4 初测 25 通过、1 失败，test_reference_inputs 缺新增模式字段预期，保留输入并明确两个默认值为 None，复测。
+2026-12-13T19:49:33.5374722+08:00 feat/a-m1 c547b2a2a768a26e0d6e8436d62d99160d5e76f1
+PYTHONPATH=src .venv/Scripts/python.exe -B -m unittest discover -s tests/unit/contracts -p test_*.py -v [exit=0]
+test_csv_layout_and_key (test_io.ExportTests.test_csv_layout_and_key) ... ok
+test_csv_recount (test_io.ExportTests.test_csv_recount) ... ok
+test_invalid_contributions (test_io.ExportTests.test_invalid_contributions) ... ok
+test_zero_denominators (test_io.ExportTests.test_zero_denominators) ... ok
+test_interval_updates (test_io.StorageContractTests.test_interval_updates) ... ok
+test_public_refs_and_extensions (test_io.StorageContractTests.test_public_refs_and_extensions) ... ok
+test_reader_signatures (test_io.StorageContractTests.test_reader_signatures) ... ok
+test_snapshot_alignment (test_io.StorageContractTests.test_snapshot_alignment) ... ok
+test_unknown_is_not_false_or_zero (test_io.StorageContractTests.test_unknown_is_not_false_or_zero) ... ok
+test_chain (test_micro_contract.MicroContractTests.test_chain) ... ok
+test_negative_count_guard_and_followup (test_micro_contract.MicroContractTests.test_negative_count_guard_and_followup) ... ok
+test_reference_counts (test_micro_contract.MicroContractTests.test_reference_counts) ... ok
+test_replay_and_blob_ids (test_micro_contract.MicroContractTests.test_replay_and_blob_ids) ... ok
+test_source_changes (test_micro_contract.MicroContractTests.test_source_changes) ... ok
+test_absent_and_required_sides (test_models.ContractTests.test_absent_and_required_sides) ... ok
+test_baseline_and_time (test_models.ContractTests.test_baseline_and_time) ... ok
+test_blob_and_definition_order (test_models.ContractTests.test_blob_and_definition_order) ... ok
+test_delta_event_keys (test_models.ContractTests.test_delta_event_keys) ... ok
+test_file_values (test_models.ContractTests.test_file_values) ... ok
+test_missing_features (test_models.ContractTests.test_missing_features) ... ok
+test_reference_inputs (test_models.ContractTests.test_reference_inputs) ... ok
+test_sorted_immutable_files (test_models.ContractTests.test_sorted_immutable_files) ... ok
+test_addition_has_no_old_side (test_models.FileChangeFixtureTests.test_addition_has_no_old_side) ... ok
+test_deletion_has_no_new_side (test_models.FileChangeFixtureTests.test_deletion_has_no_new_side) ... ok
+test_file_metadata (test_models.FileChangeFixtureTests.test_file_metadata) ... ok
+test_revision_chain (test_models.FileChangeFixtureTests.test_revision_chain) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.005s
+
+OK
+2026-12-13T19:50:13.4567310+08:00 A01.4 复测 26/26。用户确认由 A 在交付 B 之前验证普通提交必须有摘要，基线不写摘要。补充边界测试。
+2026-12-13T19:50:13.7797668+08:00 feat/a-m1 c547b2a2a768a26e0d6e8436d62d99160d5e76f1
+PYTHONPATH=src .venv/Scripts/python.exe -B -m unittest discover -s tests/unit/contracts -p test_*.py -v [exit=0]
+test_csv_layout_and_key (test_io.ExportTests.test_csv_layout_and_key) ... ok
+test_csv_recount (test_io.ExportTests.test_csv_recount) ... ok
+test_invalid_contributions (test_io.ExportTests.test_invalid_contributions) ... ok
+test_zero_denominators (test_io.ExportTests.test_zero_denominators) ... ok
+test_baseline_has_no_summary (test_io.StorageContractTests.test_baseline_has_no_summary) ... ok
+test_interval_updates (test_io.StorageContractTests.test_interval_updates) ... ok
+test_public_refs_and_extensions (test_io.StorageContractTests.test_public_refs_and_extensions) ... ok
+test_reader_signatures (test_io.StorageContractTests.test_reader_signatures) ... ok
+test_snapshot_alignment (test_io.StorageContractTests.test_snapshot_alignment) ... ok
+test_summary_required_before_storage (test_io.StorageContractTests.test_summary_required_before_storage) ... ok
+test_unknown_is_not_false_or_zero (test_io.StorageContractTests.test_unknown_is_not_false_or_zero) ... ok
+test_chain (test_micro_contract.MicroContractTests.test_chain) ... ok
+test_negative_count_guard_and_followup (test_micro_contract.MicroContractTests.test_negative_count_guard_and_followup) ... ok
+test_reference_counts (test_micro_contract.MicroContractTests.test_reference_counts) ... ok
+test_replay_and_blob_ids (test_micro_contract.MicroContractTests.test_replay_and_blob_ids) ... ok
+test_source_changes (test_micro_contract.MicroContractTests.test_source_changes) ... ok
+test_absent_and_required_sides (test_models.ContractTests.test_absent_and_required_sides) ... ok
+test_baseline_and_time (test_models.ContractTests.test_baseline_and_time) ... ok
+test_blob_and_definition_order (test_models.ContractTests.test_blob_and_definition_order) ... ok
+test_delta_event_keys (test_models.ContractTests.test_delta_event_keys) ... ok
+test_file_values (test_models.ContractTests.test_file_values) ... ok
+test_missing_features (test_models.ContractTests.test_missing_features) ... ok
+test_reference_inputs (test_models.ContractTests.test_reference_inputs) ... ok
+test_sorted_immutable_files (test_models.ContractTests.test_sorted_immutable_files) ... ok
+test_addition_has_no_old_side (test_models.FileChangeFixtureTests.test_addition_has_no_old_side) ... ok
+test_deletion_has_no_new_side (test_models.FileChangeFixtureTests.test_deletion_has_no_new_side) ... ok
+test_file_metadata (test_models.FileChangeFixtureTests.test_file_metadata) ... ok
+test_revision_chain (test_models.FileChangeFixtureTests.test_revision_chain) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.006s
+
+OK
+2026-12-13T19:50:32.1447282+08:00 [exit=0] python -B -I -S isolated import, 25 columns match A/C v8. git diff --check exit=0.
+2026-12-13T19:50:32.1447282+08:00 A01.4 通过 | src/repolens/contracts/{__init__,models,ports,cochange}.py、tests/unit/contracts/{test_io,test_models}.py。28 通过，失败/错误/跳过均 0。仅协议验证。证据 worklog/A/evidence/A01.4/tests.txt。已复查 progress.md 与 docs/GUIDE_A-v8.md，7/51。未提交推送，个人备份未同步。下一步 A01.5。
+2026-12-13T19:59:18.1973294+08:00 A01.5 开始，feat/a-m1。git status -sb、git check-ignore、项目 .venv 的 pip freeze --all 均 exit=0，17 个依赖及 pip 24.0。已核对 v8 与进度。
+2026-12-13T19:59:41.4863532+08:00 [exit=0] .venv\Scripts\python.exe -m venv tmp/A01.5/clean
+2026-12-13T19:59:43.4664300+08:00 [exit=0] tmp\A01.5\clean\Scripts\python.exe -m pip list
+2026-12-13T19:59:44.3221048+08:00 [exit=1] .venv\Scripts\python.exe -m pip download --only-binary=:all: --dest tmp/A01.5/wheels --index-url https://pypi.org/simple --retries 1 -r requirements.lock
+2026-12-13T20:00:39.4410001+08:00 [exit=0] .venv\Scripts\python.exe -m pip download --only-binary=:all: --dest tmp/A01.5/wheels --index-url https://pypi.org/simple --retries 1 -r requirements.lock
+2026-12-13T20:01:35.9775573+08:00 [exit=0] tmp\A01.5\clean\Scripts\python.exe -m pip install --no-index --find-links tmp/A01.5/wheels --only-binary=:all: -r requirements.lock
+2026-12-13T20:01:39.3926244+08:00 [exit=0] tmp\A01.5\clean\Scripts\python.exe -m pip install --no-index --no-build-isolation -c requirements.lock -e .[dev]
+2026-12-13T20:01:40.1014644+08:00 [exit=0] tmp\A01.5\clean\Scripts\python.exe -m pip check
+2026-12-13T20:01:40.2144117+08:00 [exit=0] tmp\A01.5\clean\Scripts\python.exe -I -c import repolens.contracts as c; print(c.__file__)
+2026-12-13T20:01:56.4504567+08:00 [exit=1] tmp\A01.5\clean\Scripts\python.exe -I -c from pathlib import Path
+from importlib.metadata import version
+import sys, yaml, repolens.contracts as c
+assert Path(c.__file__).samefile('src/repolens/contracts/__init__.py')
+pins = [line.split('==') for line in Path('requirements.lock').read_text().splitlines() if not line.startswith('#')]
+assert len(pins)==18 and all(version(name)==v for name,v in pins)
+ci = yaml.load(Path('.github/workflows/ci.yml').read_text(), Loader=yaml.BaseLoader)
+assert 'pull_request' in ci['on'] and ci['jobs']['contracts']['runs-on']=='windows-latest'
+print(sys.version, '18/18 pinned versions OK; import path OK; workflow YAML parsed')
+2026-12-13T20:02:13.6620673+08:00 A01.5 首次下载 WinError 10013 后授权重试成功。CI YAML 首次解析失败，--only-binary=:all: 末尾冒号触发 YAML 映射解析，已改为块标量。
+2026-12-13T20:02:14.0053543+08:00 [exit=0] tmp\A01.5\clean\Scripts\python.exe -I -c from pathlib import Path
+from importlib.metadata import version
+import sys, yaml, repolens.contracts as c
+assert Path(c.__file__).samefile('src/repolens/contracts/__init__.py')
+pins = [line.split('==') for line in Path('requirements.lock').read_text().splitlines() if not line.startswith('#')]
+assert len(pins)==18 and all(version(name)==v for name,v in pins)
+ci = yaml.load(Path('.github/workflows/ci.yml').read_text(), Loader=yaml.BaseLoader)
+assert 'pull_request' in ci['on'] and ci['jobs']['contracts']['runs-on']=='windows-latest'
+print(sys.version, '18/18 pinned versions OK; import path OK; workflow YAML parsed')
+2026-12-13T20:02:14.1625575+08:00 [exit=0] tmp\A01.5\clean\Scripts\python.exe -m unittest tests.unit.contracts.test_models tests.unit.contracts.test_micro_contract tests.unit.contracts.test_io -v
+2026-12-13T20:02:14.3321019+08:00 [exit=0] tmp\A01.5\clean\Scripts\python.exe -m unittest discover -s tests/unit/contracts -p test_*.py -v
+2026-12-13T20:02:17.6622515+08:00 [exit=0] .venv\Scripts\python.exe -m pip install --no-index --find-links tmp/A01.5/wheels --only-binary=:all: -r requirements.lock
+2026-12-13T20:02:20.5993365+08:00 [exit=0] .venv\Scripts\python.exe -m pip install --no-index --no-build-isolation -c requirements.lock -e .[dev]
+2026-12-13T20:02:21.3839716+08:00 [exit=0] .venv\Scripts\python.exe -m pip check
+2026-12-13T20:02:21.4772996+08:00 [exit=0] .venv\Scripts\python.exe -I -c import repolens.contracts as c; print(c.__file__)
+2026-12-13T20:02:21.7179448+08:00 [exit=0] .venv\Scripts\python.exe -I -c from pathlib import Path
+from importlib.metadata import version
+import sys, yaml, repolens.contracts as c
+assert Path(c.__file__).samefile('src/repolens/contracts/__init__.py')
+pins = [line.split('==') for line in Path('requirements.lock').read_text().splitlines() if not line.startswith('#')]
+assert len(pins)==18 and all(version(name)==v for name,v in pins)
+ci = yaml.load(Path('.github/workflows/ci.yml').read_text(), Loader=yaml.BaseLoader)
+assert 'pull_request' in ci['on'] and ci['jobs']['contracts']['runs-on']=='windows-latest'
+print(sys.version, '18/18 pinned versions OK; import path OK; workflow YAML parsed')
+2026-12-13T20:02:37.6432200+08:00 A01.5 通过 | 新建 pyproject.toml、requirements.lock、.github/workflows/ci.yml，更新 README.md。tmp/A01.5/clean 与 .venv 可编辑安装，版本18/18、pip check、隔离导入路径一致。CI、README 命令各28通过，失败/错误/跳过0，远端未运行。git diff --check exit=0。证据 worklog/A/evidence/A01.5/tests.txt。progress.md 与 docs/GUIDE_A-v8.md 已同步，8/51。未提交推送或备份，下一步 A01.6。
+2026-12-13T20:04:02.7997069+08:00 A01.6 开始。git status -sb / git check-ignore exit=0，feat/a-m1。已核对手册及进度。正式交付、备份和 Requests 引用待确认。
+2026-12-13T20:04:19.5846065+08:00 [exit=0] tmp\A01.5\clean\Scripts\python.exe -m pip check
+2026-12-13T20:04:19.7435783+08:00 [exit=0] tmp\A01.5\clean\Scripts\python.exe -I -c import repolens.contracts as c,sys; from pathlib import Path; from importlib.metadata import version; assert sys.prefix != sys.base_prefix and Path(c.__file__).samefile("src/repolens/contracts/__init__.py"); assert not {"sqlite3","git","matplotlib","libcst","pandas","scipy"} & sys.modules.keys(); print(sys.version, version("repolens"), "isolated import OK")
+2026-12-13T20:04:19.8744543+08:00 [exit=0] tmp\A01.5\clean\Scripts\python.exe -m unittest discover -s tests/unit/contracts -p test_models.py -v
+2026-12-13T20:04:20.0346699+08:00 [exit=0] tmp\A01.5\clean\Scripts\python.exe -m unittest discover -s tests/unit/contracts -p test_*.py -v
+2026-12-13T20:04:20.1758592+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests/unit/contracts -p test_*.py -v
+2026-12-13T20:04:34.7885918+08:00 [exit=0] tmp\A01.5\clean\Scripts\python.exe -c from dataclasses import replace
+from repolens.contracts import check_contributions
+from tests.fixtures.contracts import micro_contract, EXPECTED
+from tests.fixtures.contracts.file_changes import add_then_delete
+from repolens.contracts import FileChange, ChangeSet, Revision
+
+for revision, raw in add_then_delete():
+    f = FileChange(**raw)
+    field = 'added' if f.kind == 'A' else 'deleted'
+    row = ChangeSet(Revision(**revision), (replace(f, **{field: None}),)).files[0]
+    missing = 'old' if f.kind == 'A' else 'new'
+    side = tuple(getattr(row, missing + '_' + k) for k in ('path','oid','role'))
+    assert side == (None, None, None)
+    assert getattr(row, field) is None and row.mode_only is False
+    zero = row.deleted if f.kind == 'A' else row.added
+    assert type(zero) is int and zero == 0
+    print(row.kind, missing, side, 'added=',row.added,'deleted=',row.deleted,'mode_only=',row.mode_only)
+empty = check_contributions([])
+miss = check_contributions([dict(run_id='m', seq=1, sync_num=0,sync_den=1,lag3_num=0,lag3_den=1)])
+assert empty.sync_rate is empty.lag3_rate is None and empty.reason
+assert miss == (0.0,0.0,None)
+print('empty',empty,'miss',miss)
+for c, row in zip(micro_contract(), EXPECTED, strict=True):
+    print(c.revision.seq, row)
+2026-12-13T20:05:25.0740011+08:00 [exit=0] git ls-remote --symref https://github.com/psf/requests.git HEAD
+ref: refs/heads/main	HEAD
+76dfda3dbbe33933fa68700320ad889a3b97aa6a	HEAD
+2026-12-13T20:05:26.2245736+08:00 [exit=0] git ls-remote --heads origin main feat/a-m1 baceup_A
+c547b2a2a768a26e0d6e8436d62d99160d5e76f1	refs/heads/baceup_A
+c547b2a2a768a26e0d6e8436d62d99160d5e76f1	refs/heads/main
+2026-12-13T20:05:26.3041560+08:00 [exit=0] git -C ../RepoLens-baceup_A status -sb
+## baceup_A...origin/baceup_A
+2026-12-13T20:05:32.2898088+08:00 [exit=4] gh issue list --repo nywj07/RepoLens --search A01 in:title --json number,title
+To get started with GitHub CLI, please run:  gh auth login
+Alternatively, populate the GH_TOKEN environment variable with a GitHub API authentication token.
+2026-12-13T20:06:29.3250119+08:00 [exit=1] gh issue list --repo nywj07/RepoLens --search A01 in:title --json number,title
+Post "https://api.github.com/graphql": dial tcp 20.205.243.168:443: connectex: A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond.
+GitHub REST login=nywj07 id=184110927
+2026-12-13T20:08:18.4713218+08:00 [exit=0] git add -- pyproject.toml requirements.lock .github/workflows/ci.yml README.md
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.github/workflows/ci.yml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pyproject.toml', LF will be replaced by CRLF the next time Git touches it
+2026-12-13T20:08:18.6240088+08:00 [exit=0] git diff --cached --check
+
+2026-12-13T20:08:18.6857581+08:00 [exit=0] git diff --cached --stat
+ .github/workflows/ci.yml | 30 ++++++++++++++++++++++++++++++
+ README.md                | 33 +++++++++++++++++++++++++++++----
+ pyproject.toml           | 24 ++++++++++++++++++++++++
+ requirements.lock        | 19 +++++++++++++++++++
+ 4 files changed, 102 insertions(+), 4 deletions(-)
+2026-12-13T20:08:18.8198126+08:00 [exit=0] git commit -m chore(core): 初始化工程与持续集成
+[feat/a-m1 eb04a31] chore(core): 初始化工程与持续集成
+ 4 files changed, 102 insertions(+), 4 deletions(-)
+ create mode 100644 .github/workflows/ci.yml
+ create mode 100644 pyproject.toml
+ create mode 100644 requirements.lock
+2026-12-13T20:08:18.9123964+08:00 [exit=0] git add -- src/repolens/contracts/__init__.py src/repolens/contracts/models.py src/repolens/contracts/ports.py src/repolens/contracts/cochange.py tests/fixtures/contracts/__init__.py tests/fixtures/contracts/file_changes.py tests/fixtures/contracts/micro.py tests/unit/contracts/test_models.py tests/unit/contracts/test_io.py tests/unit/contracts/test_micro_contract.py docs/A01.md
+warning: in the working copy of 'src/repolens/contracts/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/fixtures/contracts/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/A01.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/repolens/contracts/cochange.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/repolens/contracts/models.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/repolens/contracts/ports.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/fixtures/contracts/file_changes.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/fixtures/contracts/micro.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/unit/contracts/test_io.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/unit/contracts/test_micro_contract.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/unit/contracts/test_models.py', LF will be replaced by CRLF the next time Git touches it
+2026-12-13T20:08:19.0301945+08:00 [exit=0] git diff --cached --check
+
+2026-12-13T20:08:19.0962505+08:00 [exit=0] git diff --cached --stat
+ docs/A01.md                                 |  35 +++
+ src/repolens/contracts/__init__.py          |  20 ++
+ src/repolens/contracts/cochange.py          |  59 +++++
+ src/repolens/contracts/models.py            | 385 ++++++++++++++++++++++++++++
+ src/repolens/contracts/ports.py             |  84 ++++++
+ tests/fixtures/contracts/__init__.py        |   5 +
+ tests/fixtures/contracts/file_changes.py    |  34 +++
+ tests/fixtures/contracts/micro.py           |  95 +++++++
+ tests/unit/contracts/test_io.py             | 141 ++++++++++
+ tests/unit/contracts/test_micro_contract.py | 106 ++++++++
+ tests/unit/contracts/test_models.py         | 142 ++++++++++
+ 11 files changed, 1106 insertions(+)
+2026-12-13T20:08:19.2458284+08:00 [exit=0] git commit -m test(contracts): 固定变更及导出样例
+[feat/a-m1 ff9c258] test(contracts): 固定变更及导出样例
+ 11 files changed, 1106 insertions(+)
+ create mode 100644 docs/A01.md
+ create mode 100644 src/repolens/contracts/cochange.py
+ create mode 100644 src/repolens/contracts/models.py
+ create mode 100644 src/repolens/contracts/ports.py
+ create mode 100644 tests/fixtures/contracts/file_changes.py
+ create mode 100644 tests/fixtures/contracts/micro.py
+ create mode 100644 tests/unit/contracts/test_io.py
+ create mode 100644 tests/unit/contracts/test_micro_contract.py
+ create mode 100644 tests/unit/contracts/test_models.py
+2026-12-13T20:08:19.3711240+08:00 [exit=0] git log --format=%H %an %ae %ce origin/main..HEAD
+ff9c258232129d35050e9c39ef404a71ad8094d3 wj_j <EMAIL> <EMAIL>
+eb04a3133d8472011340a8752cd235a6e8b51d02 wj_j <EMAIL> <EMAIL>
+2026-12-13T20:08:23.1439420+08:00 [exit=0] git push -u origin HEAD:refs/heads/feat/a-m1
+remote:
+remote: Create a pull request for 'feat/a-m1' on GitHub by visiting:
+remote:      https://github.com/nywj07/RepoLens/pull/new/feat/a-m1
+remote:
+branch 'feat/a-m1' set up to track 'origin/feat/a-m1'.
+To https://github.com/nywj07/RepoLens.git
+ * [new branch]      HEAD -> feat/a-m1
+2026-12-13T20:08:24.2771368+08:00 [exit=0] git ls-remote --heads origin feat/a-m1
+ff9c258232129d35050e9c39ef404a71ad8094d3	refs/heads/feat/a-m1
+2026-12-13T20:08:44.6706703+08:00 POST pulls https://github.com/nywj07/RepoLens/pull/1 open merged=False ff9c258232129d35050e9c39ef404a71ad8094d3
+push in_progress  https://github.com/nywj07/RepoLens/actions/runs/49107599434
+pull_request in_progress  https://github.com/nywj07/RepoLens/actions/runs/49107627865
+push in_progress  https://github.com/nywj07/RepoLens/actions/runs/49107599434
+2026-12-13T20:09:01.8246744+08:00 [exit=0] git -C ../RepoLens-baceup_A status --short --branch
+## baceup_A...origin/baceup_A
+2026-12-13T20:09:03.4625351+08:00 [exit=0] git -C ../RepoLens-baceup_A pull --ff-only origin baceup_A
+From https://github.com/nywj07/RepoLens
+ * branch            baceup_A   -> FETCH_HEAD
+Already up to date.
+GET PR #1 main <- feat/a-m1 files=15 merged=False
+2026-12-13T20:09:30.2688901+08:00 [exit=0] git -C ../RepoLens-baceup_A add -f -- worklog/A/progress.md worklog/A/evidence/A01.6/summary.md
+warning: in the working copy of 'worklog/A/evidence/A01.6/summary.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'worklog/A/progress.md', LF will be replaced by CRLF the next time Git touches it
+2026-12-13T20:09:30.3933321+08:00 [exit=0] git -C ../RepoLens-baceup_A diff --cached --check
+
+2026-12-13T20:09:30.4563649+08:00 [exit=0] git -C ../RepoLens-baceup_A diff --cached
+diff --git a/worklog/A/evidence/A01.6/summary.md b/worklog/A/evidence/A01.6/summary.md
+new file mode 100644
+index 0000000..f425bc6
+--- /dev/null
++++ b/worklog/A/evidence/A01.6/summary.md
+@@ -0,0 +1,7 @@
++# A01.6 本地验收摘要
++
++协议包 repolens 0.1.0.dev0，Python 3.12.4。独立导入与 pip check 通过。
++模型测试 13 项通过。全部契约测试共 29 项，在独立环境和项目环境各通过一次，失败、错误、跳过均为 0。
++新增缺旧侧、删除缺新侧。未知增删量为 None，已知零行为 0，否定标志为 False。零分母比率为空，非零分母且未命中时为零。
++微型样例预期为同步率 1/3、结构修改同步率 0/1、Lag-3 为 1/1、右删失一次。真实仓库联调尚未执行。
++复现命令为 `python -m unittest discover -s tests/unit/contracts -p "test_*.py" -v`。
+diff --git a/worklog/A/progress.md b/worklog/A/progress.md
+new file mode 100644
+index 0000000..9685a48
+--- /dev/null
++++ b/worklog/A/progress.md
+@@ -0,0 +1,7 @@
++# A01 进度摘要
++
++2026-12-13，A01.1 至 A01.6 本地契约验收通过，总进度 9/51。
++完成新增与删除样例、公共协议、B0–C4、读写与导出约定、安装和自动检查。
++正式分支 feat/a-m1，提交 ff9c258232129d35050e9c39ef404a71ad8094d3。
++[PR #1](https://github.com/nywj07/RepoLens/pull/1) 已提交，未合并。
++下次从 A02.1 准备源码对照样例开始。
+2026-12-13T20:09:45.7710769+08:00 [exit=0] git -C ../RepoLens-baceup_A commit -m backup(A): 保存 A01 脱敏进度与验收摘要
+[baceup_A c9364f4] backup(A): 保存 A01 脱敏进度与验收摘要
+ 2 files changed, 14 insertions(+)
+ create mode 100644 worklog/A/evidence/A01.6/summary.md
+ create mode 100644 worklog/A/progress.md
+2026-12-13T20:09:48.8837851+08:00 [exit=0] git -C ../RepoLens-baceup_A push origin HEAD:refs/heads/baceup_A
+To https://github.com/nywj07/RepoLens.git
+   c547b2a..c9364f4  HEAD -> baceup_A
+2026-12-13T20:09:48.9897528+08:00 [exit=0] git -C ../RepoLens-baceup_A log -1 --format=%H %an %ae %ce
+c9364f40b69f0a58b885713725b46c5c99199a36 wj_j <EMAIL> <EMAIL>
+2026-12-13T20:09:50.1479092+08:00 [exit=0] git ls-remote --heads origin baceup_A main feat/a-m1
+c9364f40b69f0a58b885713725b46c5c99199a36	refs/heads/baceup_A
+ff9c258232129d35050e9c39ef404a71ad8094d3	refs/heads/feat/a-m1
+c547b2a2a768a26e0d6e8436d62d99160d5e76f1	refs/heads/main
+pull_request in_progress  https://github.com/nywj07/RepoLens/actions/runs/49107627865
+push completed success https://github.com/nywj07/RepoLens/actions/runs/49107599434
+pull_request completed success https://github.com/nywj07/RepoLens/actions/runs/49107627865
+push completed success https://github.com/nywj07/RepoLens/actions/runs/49107599434
+2026-12-13T20:10:29.8940286+08:00 A01.6 通过，9/51。test_models 13/13，clean 和 .venv 各29通过，失败错误跳过均0。更新 tests/unit/contracts/test_models.py、docs/A01.md、两份清单。GitHub CLI 未登录且 GraphQL 超时，按用户授权使用进程内凭据通过 REST 完成 PR #1，未合并。功能提交 eb04a31、ff9c258，push/PR CI 成功，备份 c9364f4 已核对。完整记录见 evidence/A01.6/{tests,delivery}.txt。下步 A02.1。
+2026-12-13T20:13:41.3390266+08:00 PR1 open feat/a-m1 ff9c258232129d35050e9c39ef404a71ad8094d3 -> main c547b2a2a768a26e0d6e8436d62d99160d5e76f1 mergeable=clean delete=False files=15
+2026-12-13T20:13:41.4545906+08:00 [exit=0] git status -sb
+## feat/a-m1...origin/feat/a-m1
+?? docs/GUIDE_A-v8.md
+?? docs/GUIDE_B-v8.md
+?? docs/GUIDE_C-v8.md
+?? docs/ROADMAP_A-v2.md
+?? docs/ROADMAP_B-v2.md
+?? docs/ROADMAP_C-v2.md
+2026-12-13T20:13:41.5166171+08:00 [exit=0] git branch -vv
+* feat/a-m1 ff9c258 [origin/feat/a-m1] test(contracts): 固定变更及导出样例
+  main      c547b2a [origin/main] chore: 初始化 RepoLens 目录结构、Git 忽略规则与项目文档
+pull_request completed success https://github.com/nywj07/RepoLens/actions/runs/49107627865
+push completed success https://github.com/nywj07/RepoLens/actions/runs/49107599434
+2026-12-13T20:14:03.9178589+08:00 PR1 open feat/a-m1 ff9c258232129d35050e9c39ef404a71ad8094d3 -> main c547b2a2a768a26e0d6e8436d62d99160d5e76f1 mergeable=clean delete=False files=15
+2026-12-13T20:14:06.8735261+08:00 PR #1 merge=True 99d9075a3d8393d8f4af4fcc747d6600a37fecb4
+2026-12-13T20:14:08.5814729+08:00 [exit=0] git fetch origin main
+From https://github.com/nywj07/RepoLens
+ * branch            main       -> FETCH_HEAD
+   c547b2a..99d9075  main       -> origin/main
+2026-12-13T20:14:08.9526989+08:00 [exit=0] git diff --exit-code ff9c258232129d35050e9c39ef404a71ad8094d3 99d9075a3d8393d8f4af4fcc747d6600a37fecb4
+
+2026-12-13T20:14:09.0459508+08:00 [exit=0] git switch main
+Your branch is behind 'origin/main' by 3 commits, and can be fast-forwarded.
+  (use "git pull" to update your local branch)
+Switched to branch 'main'
+2026-12-13T20:14:09.1914561+08:00 [exit=0] git merge --ff-only origin/main
+Updating c547b2a..99d9075
+Fast-forward
+ .github/workflows/ci.yml                    |  30 +++
+ README.md                                   |  33 ++-
+ docs/A01.md                                 |  35 +++
+ pyproject.toml                              |  24 ++
+ requirements.lock                           |  19 ++
+ src/repolens/contracts/__init__.py          |  20 ++
+ src/repolens/contracts/cochange.py          |  59 +++++
+ src/repolens/contracts/models.py            | 385 ++++++++++++++++++++++++++++
+ src/repolens/contracts/ports.py             |  84 ++++++
+ tests/fixtures/contracts/__init__.py        |   5 +
+ tests/fixtures/contracts/file_changes.py    |  34 +++
+ tests/fixtures/contracts/micro.py           |  95 +++++++
+ tests/unit/contracts/test_io.py             | 141 ++++++++++
+ tests/unit/contracts/test_micro_contract.py | 106 ++++++++
+ tests/unit/contracts/test_models.py         | 142 ++++++++++
+ 15 files changed, 1208 insertions(+), 4 deletions(-)
+ create mode 100644 .github/workflows/ci.yml
+ create mode 100644 docs/A01.md
+ create mode 100644 pyproject.toml
+ create mode 100644 requirements.lock
+ create mode 100644 src/repolens/contracts/cochange.py
+ create mode 100644 src/repolens/contracts/models.py
+ create mode 100644 src/repolens/contracts/ports.py
+ create mode 100644 tests/fixtures/contracts/file_changes.py
+ create mode 100644 tests/fixtures/contracts/micro.py
+ create mode 100644 tests/unit/contracts/test_io.py
+ create mode 100644 tests/unit/contracts/test_micro_contract.py
+ create mode 100644 tests/unit/contracts/test_models.py
+2026-12-13T20:14:09.2491390+08:00 [exit=0] git log -4 --oneline
+99d9075 Merge pull request #1 from nywj07/feat/a-m1
+ff9c258 test(contracts): 固定变更及导出样例
+eb04a31 chore(core): 初始化工程与持续集成
+c547b2a chore: 初始化 RepoLens 目录结构、Git 忽略规则与项目文档
+2026-12-13T20:14:10.3590649+08:00 [exit=0] git ls-remote --heads origin main feat/a-m1 baceup_A
+c9364f40b69f0a58b885713725b46c5c99199a36	refs/heads/baceup_A
+ff9c258232129d35050e9c39ef404a71ad8094d3	refs/heads/feat/a-m1
+99d9075a3d8393d8f4af4fcc747d6600a37fecb4	refs/heads/main
+2026-12-13T20:14:21.0913763+08:00 合并后复测 main 99d9075a3d8393d8f4af4fcc747d6600a37fecb4
+2026-12-13T20:14:21.5248778+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests/unit/contracts -p test_*.py -v
+2026-12-13T20:14:56.1447243+08:00 main CI in_progress  https://github.com/nywj07/RepoLens/actions/runs/49108130724
+2026-12-13T20:15:17.7533397+08:00 main CI completed success https://github.com/nywj07/RepoLens/actions/runs/49108130724
+2026-12-13T20:15:29.5502730+08:00 A01 正式交付已核验。PR #1 merge commit 99d9075，本地主线同步，原提交保留，29通过0失败0错误0跳过，主线 CI 49108130724 成功。feat/a-m1、baceup_A 保留，远端备份为合并前快照。更新 progress.md，下一步 A02.1。
+2026-12-13T20:16:38.5107328+08:00 A02.1 开始。git status -sb、branch -vv 与 check-ignore exit=0。main 99d9075，保留六份未跟踪文档。
+2026-12-13T20:16:44.4364013+08:00 [exit=0] git merge-base --is-ancestor feat/a-m1 main
+
+2026-12-13T20:16:44.5443663+08:00 [exit=0] git switch feat/a-m1
+Your branch is up to date with 'origin/feat/a-m1'.
+Switched to branch 'feat/a-m1'
+2026-12-13T20:16:44.6537587+08:00 [exit=0] git merge --ff-only main
+Updating ff9c258..99d9075
+Fast-forward
+2026-12-13T20:16:44.7261937+08:00 [exit=0] git status -sb
+## feat/a-m1...origin/feat/a-m1 [ahead 1]
+?? docs/GUIDE_A-v8.md
+?? docs/GUIDE_B-v8.md
+?? docs/GUIDE_C-v8.md
+?? docs/ROADMAP_A-v2.md
+?? docs/ROADMAP_B-v2.md
+?? docs/ROADMAP_C-v2.md
+2026-12-13T20:17:27.8941081+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests/unit/analysis -p test_parser.py -v
+2026-12-13T20:17:28.1260957+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests -v
+2026-12-13T20:17:43.9321862+08:00 A02.1 通过，10/51。feat/a-m1 快进至 99d9075，新增 tests/fixtures/analysis/{__init__.py,broken.py.txt}、tests/unit/analysis/test_parser.py。仅静态核对输入，6/6，全套35/35，失败错误跳过均0。进度与手册已同步。证据 evidence/A02.1/{branch,tests}.txt。未提交推送或备份。下一步 A02.2。
+2026-12-13T20:27:07.9744642+08:00 A02.2 开始，git status -sb 与 check-ignore exit=0，feat/a-m1。已核对 v8 和模型。
+2026-12-13T20:29:23.1094294+08:00 A02.2 用户确认内部索引过渡，A02.4 输出 ParsedBlob，不改变共享协议。
+2026-12-13T20:29:23.6028187+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests/unit/analysis -p test_parser.py -v
+2026-12-13T20:29:23.9254405+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests -v
+2026-12-13T20:29:44.8708787+08:00 [exit=0] .venv\Scripts\python.exe -c from repolens.analysis.parser import parse_blob
+from tests.fixtures.analysis import as_blob, broken_blob, NESTED
+for blob in (as_blob(b""), broken_blob(), NESTED.before):
+    r=parse_blob(blob)
+    print(r.status, [d.qualified_name for d in r.definitions], [d.code for d in r.diagnostics])
+2026-12-13T20:29:45.0373939+08:00 A02.2 通过，11/51。feat/a-m1 99d9075。新增 src/repolens/analysis/parser.py，更新 tests/unit/analysis/test_parser.py。14/14、43/43，失败错误跳过均0。git diff --exit-code main -- src/repolens/contracts exit=0。证据 evidence/A02.2/tests.txt。同步 progress.md 与手册，未提交推送备份。下一步 A02.3。
+2026-12-13T20:32:44.1809328+08:00 A02.3 开始。已核对手册、清单、解析器。git status -sb 和 check-ignore exit=0。feat/a-m1 99d9075a3d8393d8f4af4fcc747d6600a37fecb4，保留 A02.1–2 的改动。
+2026-12-13T20:34:07.9456454+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests/unit/analysis -p test_*.py -v
+2026-12-13T20:34:08.2714630+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests -v
+2026-12-13T20:34:20.7252943+08:00 [exit=0] .venv\Scripts\python.exe -c from repolens.analysis.parser import parse_blob
+from tests.fixtures.analysis import as_blob
+raw=b"def outer():\n    @(\n        tag\n    )\n    def inner(): pass\n    return inner\n"
+r=parse_blob(as_blob(raw))
+print('outer SLOC expected 2 actual',r.definitions[0].sloc)
+2026-12-13T20:34:41.2800460+08:00 首轮分析23/23、全套52/52。额外构造多行装饰器复现外层 SLOC 3，预期2。按 @ 标记位置修复并添加回归。
+2026-12-13T20:34:41.7039407+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests/unit/analysis -p test_*.py -v
+2026-12-13T20:34:42.0215095+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests -v
+2026-12-13T20:34:42.1389370+08:00 [exit=0] .venv\Scripts\python.exe -c from repolens.analysis.parser import parse_blob
+from tests.fixtures.contracts import micro_contract, micro_blobs
+blobs=micro_blobs()
+for step in micro_contract():
+    for f in step.files:
+        if f.new_role == 'source':
+            result=parse_blob(blobs[f.new_oid])
+    fn, = result.definitions
+    print(step.revision.seq,fn.qualified_name,fn.cc,fn.depth,fn.sloc,fn.params,result.file_sloc)
+2026-12-13T20:34:59.0295478+08:00 A02.3 通过，12/51。新增 src/repolens/analysis/metrics.py、tests/unit/analysis/test_micro_metrics.py，更新 src/repolens/analysis/parser.py。复测分析24/24、全套53/53，失败错误跳过均0。B0–C4 实测 CC 1/1/1/2/2。git diff --exit-code main -- src/repolens/contracts exit=0。证据 evidence/A02.3/tests.txt。同步清单与手册，未提交推送或备份。下一步 A02.4。
+2026-12-13T20:55:36.9580419+08:00 A02.4 开始，git status -sb、check-ignore exit=0。feat/a-m1 99d9075a3d8393d8f4af4fcc747d6600a37fecb4。已核对手册、上步进度和现有测试。
+2026-12-13T20:55:37.2957732+08:00 [exit=0] .venv\Scripts\python.exe -I -c import ast,hashlib
+for name in ("total","__SELF__"):
+    node=ast.parse(f"def {name}(x): return x * 2").body[0]
+    data=ast.dump(node,annotate_fields=True,include_attributes=False,indent=None)
+    print(data, hashlib.sha256(b"fp-v1\0"+data.encode()).hexdigest())
+2026-12-13T20:56:39.6071982+08:00 [exit=0] .venv\Scripts\python.exe -m unittest -v tests.unit.analysis.test_fingerprint.FingerprintTests.test_reference_digests tests.unit.analysis.test_fingerprint.FingerprintTests.test_original_tree_is_unchanged tests.unit.analysis.test_fingerprint.FingerprintTests.test_doc_presence_and_literal_value tests.unit.analysis.test_fingerprint.FingerprintTests.test_positions_and_comments tests.unit.analysis.test_fingerprint.FingerprintTests.test_semantic_changes_are_visible tests.unit.analysis.test_fingerprint.FingerprintTests.test_rename_does_not_rewrite_references_or_strings tests.unit.analysis.test_fingerprint.FingerprintTests.test_nested_async_shell
+2026-12-13T20:56:50.7085360+08:00 [exit=0] .venv\Scripts\python.exe -c import ast
+from repolens.analysis.fingerprint import fingerprints
+from tests.fixtures.analysis import CONSTANT, DOCSTRING, NESTED, RENAME, SPACING
+for label,pair in zip(("spacing","doc","rename","constant","nested"),(SPACING,DOCSTRING,RENAME,CONSTANT,NESTED)):
+    a,b=(ast.parse(blob.raw).body[0] for blob in (pair.before,pair.after))
+    changes=tuple(x!=y for x,y in zip(fingerprints(a), fingerprints(b)))
+    assert changes==(pair.content_changed,pair.structure_changed,pair.doc_changed)
+    print(label, changes)
+2026-12-13T20:57:18.3989343+08:00 A02.4 已确认沿用公共协议，分析内部 IndexedFunction 继承 FunctionDef。独立指纹测试7/7，五对样例已核对。
+2026-12-13T20:57:18.8177282+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests/unit/analysis -p test_*.py -v
+2026-12-13T20:57:19.1344303+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests -v
+2026-12-13T20:57:38.3322706+08:00 [exit=0] .venv\Scripts\python.exe -c from repolens.analysis.parser import parse_blob
+from repolens.contracts import ParsedBlob, FunctionDef
+from tests.fixtures.analysis import as_blob
+result=parse_blob(as_blob(b"class C:\n    async def send(self): return 1"))
+fn,=result.definitions
+assert type(result) is ParsedBlob and isinstance(fn,FunctionDef)
+assert fn.class_name=="C" and fn.is_async
+print(result.parser_key, type(result).__name__, fn.qualified_name, fn.is_async)
+2026-12-13T20:57:38.3593390+08:00 A02.4 通过 13/51。新增 src/repolens/analysis/fingerprint.py、tests/unit/analysis/test_fingerprint.py，更新 src/repolens/analysis/parser.py。分析34/34，全套63/63，失败错误跳过均0。git diff --exit-code main -- src/repolens/contracts exit=0。证据 evidence/A02.4/tests.txt。已核对清单与手册，未提交推送备份。下一步 A02.5。
+2026-12-13T20:58:59.0704421+08:00 A02.5 开始，feat/a-m1 99d9075a3d8393d8f4af4fcc747d6600a37fecb4。git status -sb、check-ignore exit=0。核对手册及 A02.4 进度，保留已有改动。
+2026-12-13T20:59:44.4106734+08:00 A02.5 已确认 track 用关键字参数 classification 传入 S/T，微仓采用 A01 已固定四行分类，A03 接 C。
+2026-12-13T21:02:15.5974277+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests/unit/tracking -p test_*.py -v
+2026-12-13T21:02:15.9737340+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests -v
+2026-12-13T21:02:34.1203097+08:00 [exit=0] .venv\Scripts\python.exe -c from tests.unit.tracking.test_match import replay, micro_blobs, parse_blob
+for label,(delta,state) in zip(('B0','C1','C2','C3','C4'),replay(),strict=True):
+    ref, = [r for r in state.functions if r.path.startswith('src/')]
+    fn, = parse_blob(micro_blobs()[ref.blob_oid]).definitions
+    print(label, state.functions[ref], fn.qualified_name, fn.cc, [(e.match_method,e.flags,e.structural_change) for e in delta.events if (e.new_ref or e.old_ref).path==ref.path], delta.change_facts)
+2026-12-13T21:02:47.9655842+08:00 A02.5 通过 14/51。新增 src/repolens/tracking/match.py、tests/unit/tracking/test_match.py，更新 src/repolens/analysis/parser.py。内存重放 B0–C4 同一 F0.1，C2 改名，只有 C3 结构变化。追踪10/10，全套73/73，失败错误跳过均0。git diff --exit-code main -- src/repolens/contracts exit=0。证据 evidence/A02.5/tests.txt。已核对清单与手册，未提交推送备份。下一步 A02.6。
+2026-12-13T21:24:41.8653642+08:00 A02.6 开始，feat/a-m1 99d9075。git status -sb、check-ignore exit=0。验收及交付分开记录。
+2026-12-13T21:24:52.1018078+08:00 [exit=0] .venv\Scripts\python.exe -m pip check
+2026-12-13T21:24:52.3358637+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests/unit/analysis -p test_parser.py -v
+2026-12-13T21:24:52.6003351+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests/unit/analysis -v
+2026-12-13T21:24:52.7695955+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests/unit/tracking -p test_*.py -v
+2026-12-13T21:24:53.0609900+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests -v
+2026-12-13T21:25:09.4034339+08:00 [exit=0] .venv\Scripts\python.exe -c import sys, subprocess, pathlib, ast
+from tests.unit.tracking.test_match import replay,parse_blob,micro_blobs,as_blob
+from tests.fixtures import analysis as a
+print(sys.version)
+def git(*args):
+    return subprocess.check_output(['git','-c','safe.directory='+pathlib.Path.cwd().as_posix(),*args])
+path='src/repolens/contracts/models.py'
+oid=git('rev-parse','HEAD:'+path).decode().strip()
+raw=git('cat-file','blob',oid)
+blob=as_blob(raw)
+assert blob.blob_oid==oid
+result=parse_blob(blob)
+assert result.status=='ok' and result.definitions
+assert len(result.definitions)==sum(isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)) for n in ast.walk(ast.parse(raw)))
+print(path,oid,len(result.definitions),'verified')
+for name in ('SPACING','DOCSTRING','RENAME','CONSTANT','NESTED'):
+    pair=getattr(a,name)
+    for side in (pair.before,pair.after):
+        fn=parse_blob(side).definitions[0]
+        print(name,fn.qualified_name,fn.content_hash,fn.struct_hash,fn.doc_hash)
+rows=[]
+for label,(d,state) in zip(('B0','C1','C2','C3','C4'),replay(),strict=True):
+    ref,=[r for r in state.functions if r.path.startswith('src/')]
+    fn,=parse_blob(micro_blobs()[ref.blob_oid]).definitions
+    print(label,state.functions[ref],fn.qualified_name,fn.cc,fn.content_hash,fn.struct_hash,d.change_facts)
+    if d.change_facts: rows.append(d.change_facts)
+starts=[i for i,r in enumerate(rows) if r.S and not r.T]
+full=[i for i in starts if i+3<len(rows)]
+hits=[next((k for k in range(1,4) if rows[i+k].T),None) for i in full]
+assert (sum(r.S and r.T for r in rows),sum(r.S for r in rows))==(1,3)
+assert [i for i,r in enumerate(rows,1) if r.structural_change]==[3] and not rows[2].T
+assert hits==[1] and set(starts)-set(full)=={2}
+print('fixture arithmetic only: sync 1/3 structural 0/1 lag3 1/1 C1->C2 censored C3')
+2026-12-13T21:25:26.2306292+08:00 A02.6 本地验收通过。pip check 正常。解析器14/14（包含于分析34/34），追踪10/10，全部73/73，失败、错误、跳过均0。真实 Git blob models.py 14 项定义核对通过。五组指纹及 T04/T06/T08 通过，T06 为夹具验算，未联调。证据 evidence/A02.6/tests.txt。交付待确认。
+2026-12-13T21:25:56.3402423+08:00 A02.6 新增 docs/A02.md，双清单已勾选 15/51。
+2026-12-13T21:32:41.6952496+08:00 A00–A02 补档开始。独立备份仓库干净，ls-remote 沙箱 TLS 失败 exit=128，授权重试及 pull --ff-only origin baceup_A exit=0，远端 c9364f4，backup_A 尚不存在。

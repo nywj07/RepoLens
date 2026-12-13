@@ -1,0 +1,380 @@
+2026-12-13T19:59:41.4863532+08:00 [exit=0] .venv\Scripts\python.exe -m venv tmp/A01.5/clean
+2026-12-13T19:59:43.4664300+08:00 [exit=0] tmp\A01.5\clean\Scripts\python.exe -m pip list
+Package Version
+------- -------
+pip     24.0
+2026-12-13T19:59:44.3221048+08:00 [exit=1] .venv\Scripts\python.exe -m pip download --only-binary=:all: --dest tmp/A01.5/wheels --index-url https://pypi.org/simple --retries 1 -r requirements.lock
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x0000011825E1DD30>: Failed to establish a new connection: [WinError 10013] ��һ�ַ���Ȩ�޲������ķ�ʽ����һ�������׽��ֵĳ��ԡ�')': /simple/setuptools/
+ERROR: Could not find a version that satisfies the requirement setuptools==80.9.0 (from versions: none)
+ERROR: No matching distribution found for setuptools==80.9.0
+2026-12-13T20:00:39.4410001+08:00 [exit=0] .venv\Scripts\python.exe -m pip download --only-binary=:all: --dest tmp/A01.5/wheels --index-url https://pypi.org/simple --retries 1 -r requirements.lock
+Collecting setuptools==80.9.0 (from -r requirements.lock (line 2))
+  Downloading setuptools-80.9.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting contourpy==1.4.0 (from -r requirements.lock (line 3))
+  Downloading contourpy-1.4.0-cp312-cp312-win_amd64.whl.metadata (3.8 kB)
+Collecting coverage==7.18.0 (from -r requirements.lock (line 4))
+  Downloading coverage-7.18.0-cp312-cp312-win_amd64.whl.metadata (8.5 kB)
+Collecting cycler==0.12.1 (from -r requirements.lock (line 5))
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools==4.69.1 (from -r requirements.lock (line 6))
+  Downloading fonttools-4.69.1-cp312-cp312-win_amd64.whl.metadata (150 kB)
+     ------------------------------------ 150.5/150.5 kB 409.0 kB/s eta 0:00:00
+Collecting kiwisolver==1.5.1 (from -r requirements.lock (line 7))
+  Downloading kiwisolver-1.5.1-cp312-cp312-win_amd64.whl.metadata (5.2 kB)
+Collecting libcst==1.9.0 (from -r requirements.lock (line 8))
+  Downloading libcst-1.9.0-cp312-cp312-win_amd64.whl.metadata (15 kB)
+Collecting matplotlib==3.11.2 (from -r requirements.lock (line 9))
+  Downloading matplotlib-3.11.2-cp312-cp312-win_amd64.whl.metadata (80 kB)
+     ---------------------------------------- 80.3/80.3 kB 1.5 MB/s eta 0:00:00
+Collecting numpy==2.5.5 (from -r requirements.lock (line 10))
+  Downloading numpy-2.5.5-cp312-cp312-win_amd64.whl.metadata (6.6 kB)
+Collecting packaging==26.4 (from -r requirements.lock (line 11))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pandas==3.1.2 (from -r requirements.lock (line 12))
+  Downloading pandas-3.1.2-cp312-cp312-win_amd64.whl.metadata (16 kB)
+Collecting pillow==13.0.0 (from -r requirements.lock (line 13))
+  Downloading pillow-13.0.0-cp312-cp312-win_amd64.whl.metadata (9.3 kB)
+Collecting psutil==7.2.2 (from -r requirements.lock (line 14))
+  Downloading psutil-7.2.2-cp37-abi3-win_amd64.whl.metadata (22 kB)
+Collecting pyparsing==3.3.3 (from -r requirements.lock (line 15))
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting python-dateutil==4.0.0 (from -r requirements.lock (line 16))
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting PyYAML==6.0.4 (from -r requirements.lock (line 17))
+  Downloading pyyaml-6.0.4-cp312-cp312-win_amd64.whl.metadata (2.4 kB)
+Collecting scipy==1.18.1 (from -r requirements.lock (line 18))
+  Downloading scipy-1.18.1-cp312-cp312-win_amd64.whl.metadata (61 kB)
+     ---------------------------------------- 61.2/61.2 kB 3.2 MB/s eta 0:00:00
+Collecting tzdata==2026.6 (from -r requirements.lock (line 19))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading setuptools-80.9.0-py3-none-any.whl (1.2 MB)
+   ---------------------------------------- 1.2/1.2 MB 2.5 MB/s eta 0:00:00
+Downloading contourpy-1.4.0-cp312-cp312-win_amd64.whl (234 kB)
+   ---------------------------------------- 234.1/234.1 kB 2.9 MB/s eta 0:00:00
+Downloading coverage-7.18.0-cp312-cp312-win_amd64.whl (233 kB)
+   ---------------------------------------- 233.4/233.4 kB 4.7 MB/s eta 0:00:00
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.69.1-cp312-cp312-win_amd64.whl (3.0 MB)
+   ---------------------------------------- 3.0/3.0 MB 3.0 MB/s eta 0:00:00
+Downloading kiwisolver-1.5.1-cp312-cp312-win_amd64.whl (70 kB)
+   ---------------------------------------- 70.7/70.7 kB 4.0 MB/s eta 0:00:00
+Downloading libcst-1.9.0-cp312-cp312-win_amd64.whl (2.1 MB)
+   ---------------------------------------- 2.1/2.1 MB 4.1 MB/s eta 0:00:00
+Downloading matplotlib-3.11.2-cp312-cp312-win_amd64.whl (9.3 MB)
+   ---------------------------------------- 9.3/9.3 MB 2.6 MB/s eta 0:00:00
+Downloading numpy-2.5.5-cp312-cp312-win_amd64.whl (12.6 MB)
+   ---------------------------------------- 12.6/12.6 MB 5.6 MB/s eta 0:00:00
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+   ---------------------------------------- 140.0/140.0 kB 8.1 MB/s eta 0:00:00
+Downloading pandas-3.1.2-cp312-cp312-win_amd64.whl (10.7 MB)
+   ---------------------------------------- 10.7/10.7 MB 9.0 MB/s eta 0:00:00
+Downloading pillow-13.0.0-cp312-cp312-win_amd64.whl (7.3 MB)
+   ---------------------------------------- 7.3/7.3 MB 5.6 MB/s eta 0:00:00
+Downloading psutil-7.2.2-cp37-abi3-win_amd64.whl (137 kB)
+   ---------------------------------------- 137.7/137.7 kB 8.0 MB/s eta 0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+   ---------------------------------------- 126.4/126.4 kB 3.7 MB/s eta 0:00:00
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+   ---------------------------------------- 92.9/92.9 kB 2.7 MB/s eta 0:00:00
+Downloading pyyaml-6.0.4-cp312-cp312-win_amd64.whl (154 kB)
+   ---------------------------------------- 154.5/154.5 kB ? eta 0:00:00
+Downloading scipy-1.18.1-cp312-cp312-win_amd64.whl (36.7 MB)
+   ---------------------------------------- 36.7/36.7 MB 7.0 MB/s eta 0:00:00
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+   --------------------------------------- 348.2/348.2 kB 21.1 MB/s eta 0:00:00
+Saved <PROJECT_ROOT>\tmp\a01.5\wheels\setuptools-80.9.0-py3-none-any.whl
+Saved <PROJECT_ROOT>\tmp\a01.5\wheels\contourpy-1.4.0-cp312-cp312-win_amd64.whl
+Saved <PROJECT_ROOT>\tmp\a01.5\wheels\coverage-7.18.0-cp312-cp312-win_amd64.whl
+Saved <PROJECT_ROOT>\tmp\a01.5\wheels\cycler-0.12.1-py3-none-any.whl
+Saved <PROJECT_ROOT>\tmp\a01.5\wheels\fonttools-4.69.1-cp312-cp312-win_amd64.whl
+Saved <PROJECT_ROOT>\tmp\a01.5\wheels\kiwisolver-1.5.1-cp312-cp312-win_amd64.whl
+Saved <PROJECT_ROOT>\tmp\a01.5\wheels\libcst-1.9.0-cp312-cp312-win_amd64.whl
+Saved <PROJECT_ROOT>\tmp\a01.5\wheels\matplotlib-3.11.2-cp312-cp312-win_amd64.whl
+Saved <PROJECT_ROOT>\tmp\a01.5\wheels\numpy-2.5.5-cp312-cp312-win_amd64.whl
+Saved <PROJECT_ROOT>\tmp\a01.5\wheels\packaging-26.4-py3-none-any.whl
+Saved <PROJECT_ROOT>\tmp\a01.5\wheels\pandas-3.1.2-cp312-cp312-win_amd64.whl
+Saved <PROJECT_ROOT>\tmp\a01.5\wheels\pillow-13.0.0-cp312-cp312-win_amd64.whl
+Saved <PROJECT_ROOT>\tmp\a01.5\wheels\psutil-7.2.2-cp37-abi3-win_amd64.whl
+Saved <PROJECT_ROOT>\tmp\a01.5\wheels\pyparsing-3.3.3-py3-none-any.whl
+Saved <PROJECT_ROOT>\tmp\a01.5\wheels\python_dateutil-4.0.0-py3-none-any.whl
+Saved <PROJECT_ROOT>\tmp\a01.5\wheels\pyyaml-6.0.4-cp312-cp312-win_amd64.whl
+Saved <PROJECT_ROOT>\tmp\a01.5\wheels\scipy-1.18.1-cp312-cp312-win_amd64.whl
+Saved <PROJECT_ROOT>\tmp\a01.5\wheels\tzdata-2026.6-py2.py3-none-any.whl
+Successfully downloaded setuptools contourpy coverage cycler fonttools kiwisolver libcst matplotlib numpy packaging pandas pillow psutil pyparsing python-dateutil PyYAML scipy tzdata
+2026-12-13T20:01:35.9775573+08:00 [exit=0] tmp\A01.5\clean\Scripts\python.exe -m pip install --no-index --find-links tmp/A01.5/wheels --only-binary=:all: -r requirements.lock
+Looking in links: tmp/A01.5/wheels
+Processing <PROJECT_ROOT>\tmp\a01.5\wheels\setuptools-80.9.0-py3-none-any.whl (from -r requirements.lock (line 2))
+Processing <PROJECT_ROOT>\tmp\a01.5\wheels\contourpy-1.4.0-cp312-cp312-win_amd64.whl (from -r requirements.lock (line 3))
+Processing <PROJECT_ROOT>\tmp\a01.5\wheels\coverage-7.18.0-cp312-cp312-win_amd64.whl (from -r requirements.lock (line 4))
+Processing <PROJECT_ROOT>\tmp\a01.5\wheels\cycler-0.12.1-py3-none-any.whl (from -r requirements.lock (line 5))
+Processing <PROJECT_ROOT>\tmp\a01.5\wheels\fonttools-4.69.1-cp312-cp312-win_amd64.whl (from -r requirements.lock (line 6))
+Processing <PROJECT_ROOT>\tmp\a01.5\wheels\kiwisolver-1.5.1-cp312-cp312-win_amd64.whl (from -r requirements.lock (line 7))
+Processing <PROJECT_ROOT>\tmp\a01.5\wheels\libcst-1.9.0-cp312-cp312-win_amd64.whl (from -r requirements.lock (line 8))
+Processing <PROJECT_ROOT>\tmp\a01.5\wheels\matplotlib-3.11.2-cp312-cp312-win_amd64.whl (from -r requirements.lock (line 9))
+Processing <PROJECT_ROOT>\tmp\a01.5\wheels\numpy-2.5.5-cp312-cp312-win_amd64.whl (from -r requirements.lock (line 10))
+Processing <PROJECT_ROOT>\tmp\a01.5\wheels\packaging-26.4-py3-none-any.whl (from -r requirements.lock (line 11))
+Processing <PROJECT_ROOT>\tmp\a01.5\wheels\pandas-3.1.2-cp312-cp312-win_amd64.whl (from -r requirements.lock (line 12))
+Processing <PROJECT_ROOT>\tmp\a01.5\wheels\pillow-13.0.0-cp312-cp312-win_amd64.whl (from -r requirements.lock (line 13))
+Processing <PROJECT_ROOT>\tmp\a01.5\wheels\psutil-7.2.2-cp37-abi3-win_amd64.whl (from -r requirements.lock (line 14))
+Processing <PROJECT_ROOT>\tmp\a01.5\wheels\pyparsing-3.3.3-py3-none-any.whl (from -r requirements.lock (line 15))
+Processing <PROJECT_ROOT>\tmp\a01.5\wheels\python_dateutil-4.0.0-py3-none-any.whl (from -r requirements.lock (line 16))
+Processing <PROJECT_ROOT>\tmp\a01.5\wheels\pyyaml-6.0.4-cp312-cp312-win_amd64.whl (from -r requirements.lock (line 17))
+Processing <PROJECT_ROOT>\tmp\a01.5\wheels\scipy-1.18.1-cp312-cp312-win_amd64.whl (from -r requirements.lock (line 18))
+Processing <PROJECT_ROOT>\tmp\a01.5\wheels\tzdata-2026.6-py2.py3-none-any.whl (from -r requirements.lock (line 19))
+Installing collected packages: tzdata, setuptools, PyYAML, pyparsing, psutil, pillow, packaging, numpy, kiwisolver, fonttools, cycler, coverage, scipy, python-dateutil, libcst, contourpy, pandas, matplotlib
+Successfully installed PyYAML-6.0.4 contourpy-1.4.0 coverage-7.18.0 cycler-0.12.1 fonttools-4.69.1 kiwisolver-1.5.1 libcst-1.9.0 matplotlib-3.11.2 numpy-2.5.5 packaging-26.4 pandas-3.1.2 pillow-13.0.0 psutil-7.2.2 pyparsing-3.3.3 python-dateutil-4.0.0 scipy-1.18.1 setuptools-80.9.0 tzdata-2026.6
+2026-12-13T20:01:39.3926244+08:00 [exit=0] tmp\A01.5\clean\Scripts\python.exe -m pip install --no-index --no-build-isolation -c requirements.lock -e .[dev]
+Obtaining file:///<PROJECT_ROOT>
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: libcst>=1.9.0 in <PROJECT_ROOT>\tmp\a01.5\clean\lib\site-packages (from repolens==0.1.0.dev0) (1.9.0)
+Requirement already satisfied: matplotlib>=3.11.2 in <PROJECT_ROOT>\tmp\a01.5\clean\lib\site-packages (from repolens==0.1.0.dev0) (3.11.2)
+Requirement already satisfied: pandas>=3.1.2 in <PROJECT_ROOT>\tmp\a01.5\clean\lib\site-packages (from repolens==0.1.0.dev0) (3.1.2)
+Requirement already satisfied: scipy>=1.18.1 in <PROJECT_ROOT>\tmp\a01.5\clean\lib\site-packages (from repolens==0.1.0.dev0) (1.18.1)
+Requirement already satisfied: coverage>=7.18.0 in <PROJECT_ROOT>\tmp\a01.5\clean\lib\site-packages (from repolens==0.1.0.dev0) (7.18.0)
+Requirement already satisfied: psutil>=7.2.2 in <PROJECT_ROOT>\tmp\a01.5\clean\lib\site-packages (from repolens==0.1.0.dev0) (7.2.2)
+Requirement already satisfied: pyyaml>=5.2 in <PROJECT_ROOT>\tmp\a01.5\clean\lib\site-packages (from libcst>=1.9.0->repolens==0.1.0.dev0) (6.0.4)
+Requirement already satisfied: contourpy>=1.0.1 in <PROJECT_ROOT>\tmp\a01.5\clean\lib\site-packages (from matplotlib>=3.11.2->repolens==0.1.0.dev0) (1.4.0)
+Requirement already satisfied: cycler>=0.10 in <PROJECT_ROOT>\tmp\a01.5\clean\lib\site-packages (from matplotlib>=3.11.2->repolens==0.1.0.dev0) (0.12.1)
+Requirement already satisfied: fonttools>=4.28.2 in <PROJECT_ROOT>\tmp\a01.5\clean\lib\site-packages (from matplotlib>=3.11.2->repolens==0.1.0.dev0) (4.69.1)
+Requirement already satisfied: kiwisolver>=1.3.1 in <PROJECT_ROOT>\tmp\a01.5\clean\lib\site-packages (from matplotlib>=3.11.2->repolens==0.1.0.dev0) (1.5.1)
+Requirement already satisfied: numpy>=1.25 in <PROJECT_ROOT>\tmp\a01.5\clean\lib\site-packages (from matplotlib>=3.11.2->repolens==0.1.0.dev0) (2.5.5)
+Requirement already satisfied: packaging>=20.0 in <PROJECT_ROOT>\tmp\a01.5\clean\lib\site-packages (from matplotlib>=3.11.2->repolens==0.1.0.dev0) (26.4)
+Requirement already satisfied: pillow>=9 in <PROJECT_ROOT>\tmp\a01.5\clean\lib\site-packages (from matplotlib>=3.11.2->repolens==0.1.0.dev0) (13.0.0)
+Requirement already satisfied: pyparsing>=3 in <PROJECT_ROOT>\tmp\a01.5\clean\lib\site-packages (from matplotlib>=3.11.2->repolens==0.1.0.dev0) (3.3.3)
+Requirement already satisfied: python-dateutil>=2.7 in <PROJECT_ROOT>\tmp\a01.5\clean\lib\site-packages (from matplotlib>=3.11.2->repolens==0.1.0.dev0) (4.0.0)
+Requirement already satisfied: tzdata in <PROJECT_ROOT>\tmp\a01.5\clean\lib\site-packages (from pandas>=3.1.2->repolens==0.1.0.dev0) (2026.6)
+Checking if build backend supports build_editable: started
+Checking if build backend supports build_editable: finished with status 'done'
+Building wheels for collected packages: repolens
+  Building editable for repolens (pyproject.toml): started
+  Building editable for repolens (pyproject.toml): finished with status 'done'
+  Created wheel for repolens: filename=repolens-0.1.0.dev0-0.editable-py3-none-any.whl size=3662 sha256=a8221c26ad8ed8a0a8508fb6dd6ccb892e46b0f40818140bdd2394e4ce2cb5a1
+  Stored in directory: <project>\tmp\A01.5\pip-ephem-wheel-cache-39jgvzq0\wheels\e8\37\9f\21d7dadc85d89a8a6350dc4894070efa9bac3abec6291316a7
+Successfully built repolens
+Installing collected packages: repolens
+Successfully installed repolens-0.1.0.dev0
+2026-12-13T20:01:40.1014644+08:00 [exit=0] tmp\A01.5\clean\Scripts\python.exe -m pip check
+No broken requirements found.
+2026-12-13T20:01:40.2144117+08:00 [exit=0] tmp\A01.5\clean\Scripts\python.exe -I -c import repolens.contracts as c; print(c.__file__)
+<PROJECT_ROOT>\src\repolens\contracts\__init__.py
+2026-12-13T20:01:56.4504567+08:00 [exit=1] tmp\A01.5\clean\Scripts\python.exe -I -c from pathlib import Path
+from importlib.metadata import version
+import sys, yaml, repolens.contracts as c
+assert Path(c.__file__).samefile('src/repolens/contracts/__init__.py')
+pins = [line.split('==') for line in Path('requirements.lock').read_text().splitlines() if not line.startswith('#')]
+assert len(pins)==18 and all(version(name)==v for name,v in pins)
+ci = yaml.load(Path('.github/workflows/ci.yml').read_text(), Loader=yaml.BaseLoader)
+assert 'pull_request' in ci['on'] and ci['jobs']['contracts']['runs-on']=='windows-latest'
+print(sys.version, '18/18 pinned versions OK; import path OK; workflow YAML parsed')
+Traceback (most recent call last):
+  File "<string>", line 7, in <module>
+  File "<PROJECT_ROOT>\tmp\A01.5\clean\Lib\site-packages\yaml\__init__.py", line 81, in load
+    return loader.get_single_data()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\tmp\A01.5\clean\Lib\site-packages\yaml\constructor.py", line 49, in get_single_data
+    node = self.get_single_node()
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\tmp\A01.5\clean\Lib\site-packages\yaml\composer.py", line 36, in get_single_node
+    document = self.compose_document()
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\tmp\A01.5\clean\Lib\site-packages\yaml\composer.py", line 55, in compose_document
+    node = self.compose_node(None, None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\tmp\A01.5\clean\Lib\site-packages\yaml\composer.py", line 84, in compose_node
+    node = self.compose_mapping_node(anchor)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\tmp\A01.5\clean\Lib\site-packages\yaml\composer.py", line 133, in compose_mapping_node
+    item_value = self.compose_node(node, item_key)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\tmp\A01.5\clean\Lib\site-packages\yaml\composer.py", line 84, in compose_node
+    node = self.compose_mapping_node(anchor)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\tmp\A01.5\clean\Lib\site-packages\yaml\composer.py", line 133, in compose_mapping_node
+    item_value = self.compose_node(node, item_key)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\tmp\A01.5\clean\Lib\site-packages\yaml\composer.py", line 84, in compose_node
+    node = self.compose_mapping_node(anchor)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\tmp\A01.5\clean\Lib\site-packages\yaml\composer.py", line 133, in compose_mapping_node
+    item_value = self.compose_node(node, item_key)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\tmp\A01.5\clean\Lib\site-packages\yaml\composer.py", line 82, in compose_node
+    node = self.compose_sequence_node(anchor)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\tmp\A01.5\clean\Lib\site-packages\yaml\composer.py", line 111, in compose_sequence_node
+    node.value.append(self.compose_node(node, index))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\tmp\A01.5\clean\Lib\site-packages\yaml\composer.py", line 84, in compose_node
+    node = self.compose_mapping_node(anchor)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\tmp\A01.5\clean\Lib\site-packages\yaml\composer.py", line 127, in compose_mapping_node
+    while not self.check_event(MappingEndEvent):
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\tmp\A01.5\clean\Lib\site-packages\yaml\parser.py", line 98, in check_event
+    self.current_event = self.state()
+                         ^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\tmp\A01.5\clean\Lib\site-packages\yaml\parser.py", line 428, in parse_block_mapping_key
+    if self.check_token(KeyToken):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\tmp\A01.5\clean\Lib\site-packages\yaml\scanner.py", line 116, in check_token
+    self.fetch_more_tokens()
+  File "<PROJECT_ROOT>\tmp\A01.5\clean\Lib\site-packages\yaml\scanner.py", line 223, in fetch_more_tokens
+    return self.fetch_value()
+           ^^^^^^^^^^^^^^^^^^
+  File "<PROJECT_ROOT>\tmp\A01.5\clean\Lib\site-packages\yaml\scanner.py", line 577, in fetch_value
+    raise ScannerError(None, None,
+yaml.scanner.ScannerError: mapping values are not allowed here
+  in "<unicode string>", line 23, column 54:
+     ... m pip install --only-binary=:all: -r requirements.lock
+                                         ^
+2026-12-13T20:02:14.0053543+08:00 [exit=0] tmp\A01.5\clean\Scripts\python.exe -I -c from pathlib import Path
+from importlib.metadata import version
+import sys, yaml, repolens.contracts as c
+assert Path(c.__file__).samefile('src/repolens/contracts/__init__.py')
+pins = [line.split('==') for line in Path('requirements.lock').read_text().splitlines() if not line.startswith('#')]
+assert len(pins)==18 and all(version(name)==v for name,v in pins)
+ci = yaml.load(Path('.github/workflows/ci.yml').read_text(), Loader=yaml.BaseLoader)
+assert 'pull_request' in ci['on'] and ci['jobs']['contracts']['runs-on']=='windows-latest'
+print(sys.version, '18/18 pinned versions OK; import path OK; workflow YAML parsed')
+3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:03:56) [MSC v.1929 64 bit (AMD64)] 18/18 pinned versions OK; import path OK; workflow YAML parsed
+2026-12-13T20:02:14.1625575+08:00 [exit=0] tmp\A01.5\clean\Scripts\python.exe -m unittest tests.unit.contracts.test_models tests.unit.contracts.test_micro_contract tests.unit.contracts.test_io -v
+test_absent_and_required_sides (tests.unit.contracts.test_models.ContractTests.test_absent_and_required_sides) ... ok
+test_baseline_and_time (tests.unit.contracts.test_models.ContractTests.test_baseline_and_time) ... ok
+test_blob_and_definition_order (tests.unit.contracts.test_models.ContractTests.test_blob_and_definition_order) ... ok
+test_delta_event_keys (tests.unit.contracts.test_models.ContractTests.test_delta_event_keys) ... ok
+test_file_values (tests.unit.contracts.test_models.ContractTests.test_file_values) ... ok
+test_missing_features (tests.unit.contracts.test_models.ContractTests.test_missing_features) ... ok
+test_reference_inputs (tests.unit.contracts.test_models.ContractTests.test_reference_inputs) ... ok
+test_sorted_immutable_files (tests.unit.contracts.test_models.ContractTests.test_sorted_immutable_files) ... ok
+test_addition_has_no_old_side (tests.unit.contracts.test_models.FileChangeFixtureTests.test_addition_has_no_old_side) ... ok
+test_deletion_has_no_new_side (tests.unit.contracts.test_models.FileChangeFixtureTests.test_deletion_has_no_new_side) ... ok
+test_file_metadata (tests.unit.contracts.test_models.FileChangeFixtureTests.test_file_metadata) ... ok
+test_revision_chain (tests.unit.contracts.test_models.FileChangeFixtureTests.test_revision_chain) ... ok
+test_chain (tests.unit.contracts.test_micro_contract.MicroContractTests.test_chain) ... ok
+test_negative_count_guard_and_followup (tests.unit.contracts.test_micro_contract.MicroContractTests.test_negative_count_guard_and_followup) ... ok
+test_reference_counts (tests.unit.contracts.test_micro_contract.MicroContractTests.test_reference_counts) ... ok
+test_replay_and_blob_ids (tests.unit.contracts.test_micro_contract.MicroContractTests.test_replay_and_blob_ids) ... ok
+test_source_changes (tests.unit.contracts.test_micro_contract.MicroContractTests.test_source_changes) ... ok
+test_csv_layout_and_key (tests.unit.contracts.test_io.ExportTests.test_csv_layout_and_key) ... ok
+test_csv_recount (tests.unit.contracts.test_io.ExportTests.test_csv_recount) ... ok
+test_invalid_contributions (tests.unit.contracts.test_io.ExportTests.test_invalid_contributions) ... ok
+test_zero_denominators (tests.unit.contracts.test_io.ExportTests.test_zero_denominators) ... ok
+test_baseline_has_no_summary (tests.unit.contracts.test_io.StorageContractTests.test_baseline_has_no_summary) ... ok
+test_interval_updates (tests.unit.contracts.test_io.StorageContractTests.test_interval_updates) ... ok
+test_public_refs_and_extensions (tests.unit.contracts.test_io.StorageContractTests.test_public_refs_and_extensions) ... ok
+test_reader_signatures (tests.unit.contracts.test_io.StorageContractTests.test_reader_signatures) ... ok
+test_snapshot_alignment (tests.unit.contracts.test_io.StorageContractTests.test_snapshot_alignment) ... ok
+test_summary_required_before_storage (tests.unit.contracts.test_io.StorageContractTests.test_summary_required_before_storage) ... ok
+test_unknown_is_not_false_or_zero (tests.unit.contracts.test_io.StorageContractTests.test_unknown_is_not_false_or_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.005s
+
+OK
+2026-12-13T20:02:14.3321019+08:00 [exit=0] tmp\A01.5\clean\Scripts\python.exe -m unittest discover -s tests/unit/contracts -p test_*.py -v
+test_csv_layout_and_key (test_io.ExportTests.test_csv_layout_and_key) ... ok
+test_csv_recount (test_io.ExportTests.test_csv_recount) ... ok
+test_invalid_contributions (test_io.ExportTests.test_invalid_contributions) ... ok
+test_zero_denominators (test_io.ExportTests.test_zero_denominators) ... ok
+test_baseline_has_no_summary (test_io.StorageContractTests.test_baseline_has_no_summary) ... ok
+test_interval_updates (test_io.StorageContractTests.test_interval_updates) ... ok
+test_public_refs_and_extensions (test_io.StorageContractTests.test_public_refs_and_extensions) ... ok
+test_reader_signatures (test_io.StorageContractTests.test_reader_signatures) ... ok
+test_snapshot_alignment (test_io.StorageContractTests.test_snapshot_alignment) ... ok
+test_summary_required_before_storage (test_io.StorageContractTests.test_summary_required_before_storage) ... ok
+test_unknown_is_not_false_or_zero (test_io.StorageContractTests.test_unknown_is_not_false_or_zero) ... ok
+test_chain (test_micro_contract.MicroContractTests.test_chain) ... ok
+test_negative_count_guard_and_followup (test_micro_contract.MicroContractTests.test_negative_count_guard_and_followup) ... ok
+test_reference_counts (test_micro_contract.MicroContractTests.test_reference_counts) ... ok
+test_replay_and_blob_ids (test_micro_contract.MicroContractTests.test_replay_and_blob_ids) ... ok
+test_source_changes (test_micro_contract.MicroContractTests.test_source_changes) ... ok
+test_absent_and_required_sides (test_models.ContractTests.test_absent_and_required_sides) ... ok
+test_baseline_and_time (test_models.ContractTests.test_baseline_and_time) ... ok
+test_blob_and_definition_order (test_models.ContractTests.test_blob_and_definition_order) ... ok
+test_delta_event_keys (test_models.ContractTests.test_delta_event_keys) ... ok
+test_file_values (test_models.ContractTests.test_file_values) ... ok
+test_missing_features (test_models.ContractTests.test_missing_features) ... ok
+test_reference_inputs (test_models.ContractTests.test_reference_inputs) ... ok
+test_sorted_immutable_files (test_models.ContractTests.test_sorted_immutable_files) ... ok
+test_addition_has_no_old_side (test_models.FileChangeFixtureTests.test_addition_has_no_old_side) ... ok
+test_deletion_has_no_new_side (test_models.FileChangeFixtureTests.test_deletion_has_no_new_side) ... ok
+test_file_metadata (test_models.FileChangeFixtureTests.test_file_metadata) ... ok
+test_revision_chain (test_models.FileChangeFixtureTests.test_revision_chain) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.005s
+
+OK
+2026-12-13T20:02:17.6622515+08:00 [exit=0] .venv\Scripts\python.exe -m pip install --no-index --find-links tmp/A01.5/wheels --only-binary=:all: -r requirements.lock
+Looking in links: tmp/A01.5/wheels
+Processing <PROJECT_ROOT>\tmp\a01.5\wheels\setuptools-80.9.0-py3-none-any.whl (from -r requirements.lock (line 2))
+Requirement already satisfied: contourpy==1.4.0 in <PROJECT_ROOT>\.venv\lib\site-packages (from -r requirements.lock (line 3)) (1.4.0)
+Requirement already satisfied: coverage==7.18.0 in <PROJECT_ROOT>\.venv\lib\site-packages (from -r requirements.lock (line 4)) (7.18.0)
+Requirement already satisfied: cycler==0.12.1 in <PROJECT_ROOT>\.venv\lib\site-packages (from -r requirements.lock (line 5)) (0.12.1)
+Requirement already satisfied: fonttools==4.69.1 in <PROJECT_ROOT>\.venv\lib\site-packages (from -r requirements.lock (line 6)) (4.69.1)
+Requirement already satisfied: kiwisolver==1.5.1 in <PROJECT_ROOT>\.venv\lib\site-packages (from -r requirements.lock (line 7)) (1.5.1)
+Requirement already satisfied: libcst==1.9.0 in <PROJECT_ROOT>\.venv\lib\site-packages (from -r requirements.lock (line 8)) (1.9.0)
+Requirement already satisfied: matplotlib==3.11.2 in <PROJECT_ROOT>\.venv\lib\site-packages (from -r requirements.lock (line 9)) (3.11.2)
+Requirement already satisfied: numpy==2.5.5 in <PROJECT_ROOT>\.venv\lib\site-packages (from -r requirements.lock (line 10)) (2.5.5)
+Requirement already satisfied: packaging==26.4 in <PROJECT_ROOT>\.venv\lib\site-packages (from -r requirements.lock (line 11)) (26.4)
+Requirement already satisfied: pandas==3.1.2 in <PROJECT_ROOT>\.venv\lib\site-packages (from -r requirements.lock (line 12)) (3.1.2)
+Requirement already satisfied: pillow==13.0.0 in <PROJECT_ROOT>\.venv\lib\site-packages (from -r requirements.lock (line 13)) (13.0.0)
+Requirement already satisfied: psutil==7.2.2 in <PROJECT_ROOT>\.venv\lib\site-packages (from -r requirements.lock (line 14)) (7.2.2)
+Requirement already satisfied: pyparsing==3.3.3 in <PROJECT_ROOT>\.venv\lib\site-packages (from -r requirements.lock (line 15)) (3.3.3)
+Requirement already satisfied: python-dateutil==4.0.0 in <PROJECT_ROOT>\.venv\lib\site-packages (from -r requirements.lock (line 16)) (4.0.0)
+Requirement already satisfied: PyYAML==6.0.4 in <PROJECT_ROOT>\.venv\lib\site-packages (from -r requirements.lock (line 17)) (6.0.4)
+Requirement already satisfied: scipy==1.18.1 in <PROJECT_ROOT>\.venv\lib\site-packages (from -r requirements.lock (line 18)) (1.18.1)
+Requirement already satisfied: tzdata==2026.6 in <PROJECT_ROOT>\.venv\lib\site-packages (from -r requirements.lock (line 19)) (2026.6)
+Installing collected packages: setuptools
+Successfully installed setuptools-80.9.0
+2026-12-13T20:02:20.5993365+08:00 [exit=0] .venv\Scripts\python.exe -m pip install --no-index --no-build-isolation -c requirements.lock -e .[dev]
+Obtaining file:///<PROJECT_ROOT>
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: libcst>=1.9.0 in <PROJECT_ROOT>\.venv\lib\site-packages (from repolens==0.1.0.dev0) (1.9.0)
+Requirement already satisfied: matplotlib>=3.11.2 in <PROJECT_ROOT>\.venv\lib\site-packages (from repolens==0.1.0.dev0) (3.11.2)
+Requirement already satisfied: pandas>=3.1.2 in <PROJECT_ROOT>\.venv\lib\site-packages (from repolens==0.1.0.dev0) (3.1.2)
+Requirement already satisfied: scipy>=1.18.1 in <PROJECT_ROOT>\.venv\lib\site-packages (from repolens==0.1.0.dev0) (1.18.1)
+Requirement already satisfied: coverage>=7.18.0 in <PROJECT_ROOT>\.venv\lib\site-packages (from repolens==0.1.0.dev0) (7.18.0)
+Requirement already satisfied: psutil>=7.2.2 in <PROJECT_ROOT>\.venv\lib\site-packages (from repolens==0.1.0.dev0) (7.2.2)
+Requirement already satisfied: pyyaml>=5.2 in <PROJECT_ROOT>\.venv\lib\site-packages (from libcst>=1.9.0->repolens==0.1.0.dev0) (6.0.4)
+Requirement already satisfied: contourpy>=1.0.1 in <PROJECT_ROOT>\.venv\lib\site-packages (from matplotlib>=3.11.2->repolens==0.1.0.dev0) (1.4.0)
+Requirement already satisfied: cycler>=0.10 in <PROJECT_ROOT>\.venv\lib\site-packages (from matplotlib>=3.11.2->repolens==0.1.0.dev0) (0.12.1)
+Requirement already satisfied: fonttools>=4.28.2 in <PROJECT_ROOT>\.venv\lib\site-packages (from matplotlib>=3.11.2->repolens==0.1.0.dev0) (4.69.1)
+Requirement already satisfied: kiwisolver>=1.3.1 in <PROJECT_ROOT>\.venv\lib\site-packages (from matplotlib>=3.11.2->repolens==0.1.0.dev0) (1.5.1)
+Requirement already satisfied: numpy>=1.25 in <PROJECT_ROOT>\.venv\lib\site-packages (from matplotlib>=3.11.2->repolens==0.1.0.dev0) (2.5.5)
+Requirement already satisfied: packaging>=20.0 in <PROJECT_ROOT>\.venv\lib\site-packages (from matplotlib>=3.11.2->repolens==0.1.0.dev0) (26.4)
+Requirement already satisfied: pillow>=9 in <PROJECT_ROOT>\.venv\lib\site-packages (from matplotlib>=3.11.2->repolens==0.1.0.dev0) (13.0.0)
+Requirement already satisfied: pyparsing>=3 in <PROJECT_ROOT>\.venv\lib\site-packages (from matplotlib>=3.11.2->repolens==0.1.0.dev0) (3.3.3)
+Requirement already satisfied: python-dateutil>=2.7 in <PROJECT_ROOT>\.venv\lib\site-packages (from matplotlib>=3.11.2->repolens==0.1.0.dev0) (4.0.0)
+Requirement already satisfied: tzdata in <PROJECT_ROOT>\.venv\lib\site-packages (from pandas>=3.1.2->repolens==0.1.0.dev0) (2026.6)
+Checking if build backend supports build_editable: started
+Checking if build backend supports build_editable: finished with status 'done'
+Building wheels for collected packages: repolens
+  Building editable for repolens (pyproject.toml): started
+  Building editable for repolens (pyproject.toml): finished with status 'done'
+  Created wheel for repolens: filename=repolens-0.1.0.dev0-0.editable-py3-none-any.whl size=3662 sha256=39e1b245b07f45432cc52e65bdbe88ada33567581ce731747b362fb35e580c81
+  Stored in directory: <project>\tmp\A01.5\pip-ephem-wheel-cache-gximpyvl\wheels\e8\37\9f\21d7dadc85d89a8a6350dc4894070efa9bac3abec6291316a7
+Successfully built repolens
+Installing collected packages: repolens
+Successfully installed repolens-0.1.0.dev0
+2026-12-13T20:02:21.3839716+08:00 [exit=0] .venv\Scripts\python.exe -m pip check
+No broken requirements found.
+2026-12-13T20:02:21.4772996+08:00 [exit=0] .venv\Scripts\python.exe -I -c import repolens.contracts as c; print(c.__file__)
+<PROJECT_ROOT>\src\repolens\contracts\__init__.py
+2026-12-13T20:02:21.7179448+08:00 [exit=0] .venv\Scripts\python.exe -I -c from pathlib import Path
+from importlib.metadata import version
+import sys, yaml, repolens.contracts as c
+assert Path(c.__file__).samefile('src/repolens/contracts/__init__.py')
+pins = [line.split('==') for line in Path('requirements.lock').read_text().splitlines() if not line.startswith('#')]
+assert len(pins)==18 and all(version(name)==v for name,v in pins)
+ci = yaml.load(Path('.github/workflows/ci.yml').read_text(), Loader=yaml.BaseLoader)
+assert 'pull_request' in ci['on'] and ci['jobs']['contracts']['runs-on']=='windows-latest'
+print(sys.version, '18/18 pinned versions OK; import path OK; workflow YAML parsed')
+3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:03:56) [MSC v.1929 64 bit (AMD64)] 18/18 pinned versions OK; import path OK; workflow YAML parsed
+2026-12-13T20:02:37.6432200+08:00 A01.5 通过 | 新建 pyproject.toml、requirements.lock、.github/workflows/ci.yml，更新 README.md。tmp/A01.5/clean 与 .venv 可编辑安装，版本18/18、pip check、隔离导入路径一致。CI、README 命令各28通过，失败/错误/跳过0，远端未运行。git diff --check exit=0。证据 worklog/A/evidence/A01.5/tests.txt。progress.md 与 docs/GUIDE_A-v8.md 已同步，8/51。未提交推送或备份，下一步 A01.6。

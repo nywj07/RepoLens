@@ -1,0 +1,208 @@
+2026-12-13T21:24:52.1018078+08:00 [exit=0] .venv\Scripts\python.exe -m pip check
+No broken requirements found.
+2026-12-13T21:24:52.3358637+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests/unit/analysis -p test_parser.py -v
+test_class_in_function_and_local_in_method (test_parser.ByteParserTests.test_class_in_function_and_local_in_method) ... ok
+test_decorated_async_method (test_parser.ByteParserTests.test_decorated_async_method) ... ok
+test_encoding_cookie_and_bom (test_parser.ByteParserTests.test_encoding_cookie_and_bom) ... ok
+test_encoding_failures (test_parser.ByteParserTests.test_encoding_failures) ... ok
+test_repeated_scopes (test_parser.ByteParserTests.test_repeated_scopes) ... ok
+test_size_boundary_and_cache (test_parser.ByteParserTests.test_size_boundary_and_cache) ... ok
+test_static_only (test_parser.ByteParserTests.test_static_only) ... ok
+test_valid_empty_is_not_failure (test_parser.ByteParserTests.test_valid_empty_is_not_failure) ... ok
+test_invalid_source_has_syntax_error_on_first_line (test_parser.SourceFixtureTests.test_invalid_source_has_syntax_error_on_first_line) ... ok
+test_only_docstring_changes (test_parser.SourceFixtureTests.test_only_docstring_changes) ... ok
+test_only_function_name_changes (test_parser.SourceFixtureTests.test_only_function_name_changes) ... ok
+test_only_inner_implementation_changes (test_parser.SourceFixtureTests.test_only_inner_implementation_changes) ... ok
+test_only_numeric_constant_changes (test_parser.SourceFixtureTests.test_only_numeric_constant_changes) ... ok
+test_only_spaces_change (test_parser.SourceFixtureTests.test_only_spaces_change) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.037s
+
+OK
+2026-12-13T21:24:52.6003351+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests/unit/analysis -v
+test_doc_presence_and_literal_value (test_fingerprint.FingerprintTests.test_doc_presence_and_literal_value) ... ok
+test_five_pairs (test_fingerprint.FingerprintTests.test_five_pairs) ... ok
+test_location_and_occurrence_not_hashed (test_fingerprint.FingerprintTests.test_location_and_occurrence_not_hashed) ... ok
+test_nested_async_shell (test_fingerprint.FingerprintTests.test_nested_async_shell) ... ok
+test_original_tree_is_unchanged (test_fingerprint.FingerprintTests.test_original_tree_is_unchanged) ... ok
+test_positions_and_comments (test_fingerprint.FingerprintTests.test_positions_and_comments) ... ok
+test_public_result_and_cache (test_fingerprint.FingerprintTests.test_public_result_and_cache) ... ok
+test_reference_digests (test_fingerprint.FingerprintTests.test_reference_digests) ... ok
+test_rename_does_not_rewrite_references_or_strings (test_fingerprint.FingerprintTests.test_rename_does_not_rewrite_references_or_strings) ... ok
+test_semantic_changes_are_visible (test_fingerprint.FingerprintTests.test_semantic_changes_are_visible) ... ok
+test_branch_chain_and_nested_else (test_micro_metrics.MicroMetricTests.test_branch_chain_and_nested_else) ... ok
+test_class_body_excluded_from_outer (test_micro_metrics.MicroMetricTests.test_class_body_excluded_from_outer) ... ok
+test_docstrings_and_real_code (test_micro_metrics.MicroMetricTests.test_docstrings_and_real_code) ... ok
+test_micro_history (test_micro_metrics.MicroMetricTests.test_micro_history) ... ok
+test_multiline_decorator_belongs_to_neither_function (test_micro_metrics.MicroMetricTests.test_multiline_decorator_belongs_to_neither_function) ... ok
+test_nested_scopes_and_decorators (test_micro_metrics.MicroMetricTests.test_nested_scopes_and_decorators) ... ok
+test_only_if_in_micro_version (test_micro_metrics.MicroMetricTests.test_only_if_in_micro_version) ... ok
+test_receivers_and_argument_kinds (test_micro_metrics.MicroMetricTests.test_receivers_and_argument_kinds) ... ok
+test_unicode_and_shared_lines (test_micro_metrics.MicroMetricTests.test_unicode_and_shared_lines) ... ok
+test_unknown_file_size_vs_zero (test_micro_metrics.MicroMetricTests.test_unknown_file_size_vs_zero) ... ok
+test_class_in_function_and_local_in_method (test_parser.ByteParserTests.test_class_in_function_and_local_in_method) ... ok
+test_decorated_async_method (test_parser.ByteParserTests.test_decorated_async_method) ... ok
+test_encoding_cookie_and_bom (test_parser.ByteParserTests.test_encoding_cookie_and_bom) ... ok
+test_encoding_failures (test_parser.ByteParserTests.test_encoding_failures) ... ok
+test_repeated_scopes (test_parser.ByteParserTests.test_repeated_scopes) ... ok
+test_size_boundary_and_cache (test_parser.ByteParserTests.test_size_boundary_and_cache) ... ok
+test_static_only (test_parser.ByteParserTests.test_static_only) ... ok
+test_valid_empty_is_not_failure (test_parser.ByteParserTests.test_valid_empty_is_not_failure) ... ok
+test_invalid_source_has_syntax_error_on_first_line (test_parser.SourceFixtureTests.test_invalid_source_has_syntax_error_on_first_line) ... ok
+test_only_docstring_changes (test_parser.SourceFixtureTests.test_only_docstring_changes) ... ok
+test_only_function_name_changes (test_parser.SourceFixtureTests.test_only_function_name_changes) ... ok
+test_only_inner_implementation_changes (test_parser.SourceFixtureTests.test_only_inner_implementation_changes) ... ok
+test_only_numeric_constant_changes (test_parser.SourceFixtureTests.test_only_numeric_constant_changes) ... ok
+test_only_spaces_change (test_parser.SourceFixtureTests.test_only_spaces_change) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.051s
+
+OK
+2026-12-13T21:24:52.7695955+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests/unit/tracking -p test_*.py -v
+test_doc_change_is_separate (test_match.TrackingTests.test_doc_change_is_separate) ... ok
+test_duplicate_names_do_not_match_by_order (test_match.TrackingTests.test_duplicate_names_do_not_match_by_order) ... ok
+test_event_evidence_and_unmodified_file (test_match.TrackingTests.test_event_evidence_and_unmodified_file) ... ok
+test_five_versions (test_match.TrackingTests.test_five_versions) ... ok
+test_nonunique_hash_in_both_directions (test_match.TrackingTests.test_nonunique_hash_in_both_directions) ... ok
+test_parse_gap_and_recovery (test_match.TrackingTests.test_parse_gap_and_recovery) ... ok
+test_requires_caller_classification_and_parsed_inputs (test_match.TrackingTests.test_requires_caller_classification_and_parsed_inputs) ... ok
+test_same_name_precedes_hash (test_match.TrackingTests.test_same_name_precedes_hash) ... ok
+test_stub_is_not_a_unique_rename (test_match.TrackingTests.test_stub_is_not_a_unique_rename) ... ok
+test_valid_empty_file_is_not_a_gap (test_match.TrackingTests.test_valid_empty_file_is_not_a_gap) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.021s
+
+OK
+2026-12-13T21:24:53.0609900+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests -v
+test_doc_presence_and_literal_value (unit.analysis.test_fingerprint.FingerprintTests.test_doc_presence_and_literal_value) ... ok
+test_five_pairs (unit.analysis.test_fingerprint.FingerprintTests.test_five_pairs) ... ok
+test_location_and_occurrence_not_hashed (unit.analysis.test_fingerprint.FingerprintTests.test_location_and_occurrence_not_hashed) ... ok
+test_nested_async_shell (unit.analysis.test_fingerprint.FingerprintTests.test_nested_async_shell) ... ok
+test_original_tree_is_unchanged (unit.analysis.test_fingerprint.FingerprintTests.test_original_tree_is_unchanged) ... ok
+test_positions_and_comments (unit.analysis.test_fingerprint.FingerprintTests.test_positions_and_comments) ... ok
+test_public_result_and_cache (unit.analysis.test_fingerprint.FingerprintTests.test_public_result_and_cache) ... ok
+test_reference_digests (unit.analysis.test_fingerprint.FingerprintTests.test_reference_digests) ... ok
+test_rename_does_not_rewrite_references_or_strings (unit.analysis.test_fingerprint.FingerprintTests.test_rename_does_not_rewrite_references_or_strings) ... ok
+test_semantic_changes_are_visible (unit.analysis.test_fingerprint.FingerprintTests.test_semantic_changes_are_visible) ... ok
+test_branch_chain_and_nested_else (unit.analysis.test_micro_metrics.MicroMetricTests.test_branch_chain_and_nested_else) ... ok
+test_class_body_excluded_from_outer (unit.analysis.test_micro_metrics.MicroMetricTests.test_class_body_excluded_from_outer) ... ok
+test_docstrings_and_real_code (unit.analysis.test_micro_metrics.MicroMetricTests.test_docstrings_and_real_code) ... ok
+test_micro_history (unit.analysis.test_micro_metrics.MicroMetricTests.test_micro_history) ... ok
+test_multiline_decorator_belongs_to_neither_function (unit.analysis.test_micro_metrics.MicroMetricTests.test_multiline_decorator_belongs_to_neither_function) ... ok
+test_nested_scopes_and_decorators (unit.analysis.test_micro_metrics.MicroMetricTests.test_nested_scopes_and_decorators) ... ok
+test_only_if_in_micro_version (unit.analysis.test_micro_metrics.MicroMetricTests.test_only_if_in_micro_version) ... ok
+test_receivers_and_argument_kinds (unit.analysis.test_micro_metrics.MicroMetricTests.test_receivers_and_argument_kinds) ... ok
+test_unicode_and_shared_lines (unit.analysis.test_micro_metrics.MicroMetricTests.test_unicode_and_shared_lines) ... ok
+test_unknown_file_size_vs_zero (unit.analysis.test_micro_metrics.MicroMetricTests.test_unknown_file_size_vs_zero) ... ok
+test_class_in_function_and_local_in_method (unit.analysis.test_parser.ByteParserTests.test_class_in_function_and_local_in_method) ... ok
+test_decorated_async_method (unit.analysis.test_parser.ByteParserTests.test_decorated_async_method) ... ok
+test_encoding_cookie_and_bom (unit.analysis.test_parser.ByteParserTests.test_encoding_cookie_and_bom) ... ok
+test_encoding_failures (unit.analysis.test_parser.ByteParserTests.test_encoding_failures) ... ok
+test_repeated_scopes (unit.analysis.test_parser.ByteParserTests.test_repeated_scopes) ... ok
+test_size_boundary_and_cache (unit.analysis.test_parser.ByteParserTests.test_size_boundary_and_cache) ... ok
+test_static_only (unit.analysis.test_parser.ByteParserTests.test_static_only) ... ok
+test_valid_empty_is_not_failure (unit.analysis.test_parser.ByteParserTests.test_valid_empty_is_not_failure) ... ok
+test_invalid_source_has_syntax_error_on_first_line (unit.analysis.test_parser.SourceFixtureTests.test_invalid_source_has_syntax_error_on_first_line) ... ok
+test_only_docstring_changes (unit.analysis.test_parser.SourceFixtureTests.test_only_docstring_changes) ... ok
+test_only_function_name_changes (unit.analysis.test_parser.SourceFixtureTests.test_only_function_name_changes) ... ok
+test_only_inner_implementation_changes (unit.analysis.test_parser.SourceFixtureTests.test_only_inner_implementation_changes) ... ok
+test_only_numeric_constant_changes (unit.analysis.test_parser.SourceFixtureTests.test_only_numeric_constant_changes) ... ok
+test_only_spaces_change (unit.analysis.test_parser.SourceFixtureTests.test_only_spaces_change) ... ok
+test_csv_layout_and_key (unit.contracts.test_io.ExportTests.test_csv_layout_and_key) ... ok
+test_csv_recount (unit.contracts.test_io.ExportTests.test_csv_recount) ... ok
+test_invalid_contributions (unit.contracts.test_io.ExportTests.test_invalid_contributions) ... ok
+test_zero_denominators (unit.contracts.test_io.ExportTests.test_zero_denominators) ... ok
+test_baseline_has_no_summary (unit.contracts.test_io.StorageContractTests.test_baseline_has_no_summary) ... ok
+test_interval_updates (unit.contracts.test_io.StorageContractTests.test_interval_updates) ... ok
+test_public_refs_and_extensions (unit.contracts.test_io.StorageContractTests.test_public_refs_and_extensions) ... ok
+test_reader_signatures (unit.contracts.test_io.StorageContractTests.test_reader_signatures) ... ok
+test_snapshot_alignment (unit.contracts.test_io.StorageContractTests.test_snapshot_alignment) ... ok
+test_summary_required_before_storage (unit.contracts.test_io.StorageContractTests.test_summary_required_before_storage) ... ok
+test_unknown_is_not_false_or_zero (unit.contracts.test_io.StorageContractTests.test_unknown_is_not_false_or_zero) ... ok
+test_chain (unit.contracts.test_micro_contract.MicroContractTests.test_chain) ... ok
+test_negative_count_guard_and_followup (unit.contracts.test_micro_contract.MicroContractTests.test_negative_count_guard_and_followup) ... ok
+test_reference_counts (unit.contracts.test_micro_contract.MicroContractTests.test_reference_counts) ... ok
+test_replay_and_blob_ids (unit.contracts.test_micro_contract.MicroContractTests.test_replay_and_blob_ids) ... ok
+test_source_changes (unit.contracts.test_micro_contract.MicroContractTests.test_source_changes) ... ok
+test_absent_and_required_sides (unit.contracts.test_models.ContractTests.test_absent_and_required_sides) ... ok
+test_baseline_and_time (unit.contracts.test_models.ContractTests.test_baseline_and_time) ... ok
+test_blob_and_definition_order (unit.contracts.test_models.ContractTests.test_blob_and_definition_order) ... ok
+test_delta_event_keys (unit.contracts.test_models.ContractTests.test_delta_event_keys) ... ok
+test_file_values (unit.contracts.test_models.ContractTests.test_file_values) ... ok
+test_missing_features (unit.contracts.test_models.ContractTests.test_missing_features) ... ok
+test_reference_inputs (unit.contracts.test_models.ContractTests.test_reference_inputs) ... ok
+test_sorted_immutable_files (unit.contracts.test_models.ContractTests.test_sorted_immutable_files) ... ok
+test_unknown_line_counts (unit.contracts.test_models.ContractTests.test_unknown_line_counts) ... ok
+test_addition_has_no_old_side (unit.contracts.test_models.FileChangeFixtureTests.test_addition_has_no_old_side) ... ok
+test_deletion_has_no_new_side (unit.contracts.test_models.FileChangeFixtureTests.test_deletion_has_no_new_side) ... ok
+test_file_metadata (unit.contracts.test_models.FileChangeFixtureTests.test_file_metadata) ... ok
+test_revision_chain (unit.contracts.test_models.FileChangeFixtureTests.test_revision_chain) ... ok
+test_doc_change_is_separate (unit.tracking.test_match.TrackingTests.test_doc_change_is_separate) ... ok
+test_duplicate_names_do_not_match_by_order (unit.tracking.test_match.TrackingTests.test_duplicate_names_do_not_match_by_order) ... ok
+test_event_evidence_and_unmodified_file (unit.tracking.test_match.TrackingTests.test_event_evidence_and_unmodified_file) ... ok
+test_five_versions (unit.tracking.test_match.TrackingTests.test_five_versions) ... ok
+test_nonunique_hash_in_both_directions (unit.tracking.test_match.TrackingTests.test_nonunique_hash_in_both_directions) ... ok
+test_parse_gap_and_recovery (unit.tracking.test_match.TrackingTests.test_parse_gap_and_recovery) ... ok
+test_requires_caller_classification_and_parsed_inputs (unit.tracking.test_match.TrackingTests.test_requires_caller_classification_and_parsed_inputs) ... ok
+test_same_name_precedes_hash (unit.tracking.test_match.TrackingTests.test_same_name_precedes_hash) ... ok
+test_stub_is_not_a_unique_rename (unit.tracking.test_match.TrackingTests.test_stub_is_not_a_unique_rename) ... ok
+test_valid_empty_file_is_not_a_gap (unit.tracking.test_match.TrackingTests.test_valid_empty_file_is_not_a_gap) ... ok
+
+----------------------------------------------------------------------
+Ran 73 tests in 0.082s
+
+OK
+2026-12-13T21:25:09.4034339+08:00 [exit=0] .venv\Scripts\python.exe -c import sys, subprocess, pathlib, ast
+from tests.unit.tracking.test_match import replay,parse_blob,micro_blobs,as_blob
+from tests.fixtures import analysis as a
+print(sys.version)
+def git(*args):
+    return subprocess.check_output(['git','-c','safe.directory='+pathlib.Path.cwd().as_posix(),*args])
+path='src/repolens/contracts/models.py'
+oid=git('rev-parse','HEAD:'+path).decode().strip()
+raw=git('cat-file','blob',oid)
+blob=as_blob(raw)
+assert blob.blob_oid==oid
+result=parse_blob(blob)
+assert result.status=='ok' and result.definitions
+assert len(result.definitions)==sum(isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)) for n in ast.walk(ast.parse(raw)))
+print(path,oid,len(result.definitions),'verified')
+for name in ('SPACING','DOCSTRING','RENAME','CONSTANT','NESTED'):
+    pair=getattr(a,name)
+    for side in (pair.before,pair.after):
+        fn=parse_blob(side).definitions[0]
+        print(name,fn.qualified_name,fn.content_hash,fn.struct_hash,fn.doc_hash)
+rows=[]
+for label,(d,state) in zip(('B0','C1','C2','C3','C4'),replay(),strict=True):
+    ref,=[r for r in state.functions if r.path.startswith('src/')]
+    fn,=parse_blob(micro_blobs()[ref.blob_oid]).definitions
+    print(label,state.functions[ref],fn.qualified_name,fn.cc,fn.content_hash,fn.struct_hash,d.change_facts)
+    if d.change_facts: rows.append(d.change_facts)
+starts=[i for i,r in enumerate(rows) if r.S and not r.T]
+full=[i for i in starts if i+3<len(rows)]
+hits=[next((k for k in range(1,4) if rows[i+k].T),None) for i in full]
+assert (sum(r.S and r.T for r in rows),sum(r.S for r in rows))==(1,3)
+assert [i for i,r in enumerate(rows,1) if r.structural_change]==[3] and not rows[2].T
+assert hits==[1] and set(starts)-set(full)=={2}
+print('fixture arithmetic only: sync 1/3 structural 0/1 lag3 1/1 C1->C2 censored C3')
+3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:03:56) [MSC v.1929 64 bit (AMD64)]
+src/repolens/contracts/models.py 92bbe3385015bee8cca12057d0e124d556b7b0d0 14 verified
+SPACING area ce069cdcae45430a09788b6d71d758559abab237f87077531b84f3b0d313854f 9cc1d3090db0b71ddece8a7be7f8c449c11ee6cc27ec6c74a53bdd92a7c22f22 None
+SPACING area ce069cdcae45430a09788b6d71d758559abab237f87077531b84f3b0d313854f 9cc1d3090db0b71ddece8a7be7f8c449c11ee6cc27ec6c74a53bdd92a7c22f22 None
+DOCSTRING echo 6ec7fa297f700a6d706e97182e62df128d90c43edcc4e3d1b711327f781798df cd32ccc7ed798d6d5501c49b9e145e0cced870b3ac68ae6f824f6b40b01bd238 668c85f288d5c13fe6a4efba0d5d95776123309698e8d45de0ab15dd327f2a84
+DOCSTRING echo 6ec7fa297f700a6d706e97182e62df128d90c43edcc4e3d1b711327f781798df cd32ccc7ed798d6d5501c49b9e145e0cced870b3ac68ae6f824f6b40b01bd238 9bdae3efff2ca3bcdad71c385ae2ab250bc0a859f3ebd3b4895f47cd35fadaa0
+RENAME total ec34424f8a060e00c34a67ad131b12a0ed0802216285f6c480392b3c47848b56 378c1ce1fb76891cfaa75e56964864d9c8fa2994d2fc69e6293c5e7312234504 None
+RENAME subtotal f98da953fdef332b4b3247ef25a0298480e4804c91fe08a7b450f3b69d1f8c9d 378c1ce1fb76891cfaa75e56964864d9c8fa2994d2fc69e6293c5e7312234504 None
+CONSTANT scale 0ef1ec3ded36e77c9259052a0ca54e96c33371fa45bfdf019a0f8d065d83303d 8c9dfef1cb4a9c0bd260356ac335864c0823fb6c0cf9ae18270a33479ef978ba None
+CONSTANT scale b804c0191fe6217d1bb0670805a47f38faf3c4cd8beb841b0a773bcdc05e6d91 7239993e6b9dbd9727f7eae60f9dbb6ab0e7478d8f0954b82dadf4ce6abb9db4 None
+NESTED outer dbbc435b83f49b57846cf80077bcd5c40f1fb81db1aa6ee81041ce8c0e651978 848f0ba26c6721d335e5bc3a92d4e2c805268ecf0d86c3ad003ab77d65ac26db None
+NESTED outer dbbc435b83f49b57846cf80077bcd5c40f1fb81db1aa6ee81041ce8c0e651978 848f0ba26c6721d335e5bc3a92d4e2c805268ecf0d86c3ad003ab77d65ac26db None
+B0 ('F0.1', 0) total 1 ec34424f8a060e00c34a67ad131b12a0ed0802216285f6c480392b3c47848b56 378c1ce1fb76891cfaa75e56964864d9c8fa2994d2fc69e6293c5e7312234504 None
+C1 ('F0.1', 1) total 1 ec34424f8a060e00c34a67ad131b12a0ed0802216285f6c480392b3c47848b56 378c1ce1fb76891cfaa75e56964864d9c8fa2994d2fc69e6293c5e7312234504 ChangeFacts(S=True, T=False, source_churn=2, ast_complete=True, structural_change=False, test_def_changed=False, is_merge=False)
+C2 ('F0.1', 2) subtotal 1 f98da953fdef332b4b3247ef25a0298480e4804c91fe08a7b450f3b69d1f8c9d 378c1ce1fb76891cfaa75e56964864d9c8fa2994d2fc69e6293c5e7312234504 ChangeFacts(S=True, T=True, source_churn=2, ast_complete=True, structural_change=False, test_def_changed=True, is_merge=False)
+C3 ('F0.1', 3) subtotal 2 526245cb78c375bafe7c67bbb0a5573ade5dd417900317fa957c1933669c870d 6997eb11e0b386824c767113935e48cf6edddfc97a70ebd9f9caa35b7aa603b5 ChangeFacts(S=True, T=False, source_churn=2, ast_complete=True, structural_change=True, test_def_changed=False, is_merge=False)
+C4 ('F0.1', 3) subtotal 2 526245cb78c375bafe7c67bbb0a5573ade5dd417900317fa957c1933669c870d 6997eb11e0b386824c767113935e48cf6edddfc97a70ebd9f9caa35b7aa603b5 ChangeFacts(S=False, T=True, source_churn=0, ast_complete=True, structural_change=False, test_def_changed=True, is_merge=False)
+fixture arithmetic only: sync 1/3 structural 0/1 lag3 1/1 C1->C2 censored C3

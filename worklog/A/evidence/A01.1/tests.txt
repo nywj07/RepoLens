@@ -1,0 +1,11 @@
+2026-12-13T18:38:58.0866725+08:00 feat/a-m1 c547b2a2a768a26e0d6e8436d62d99160d5e76f1
+.venv/Scripts/python.exe -B -m unittest discover -s tests/unit/contracts -p test_models.py -v [exit=0]
+test_addition_has_no_old_side (test_models.FileChangeFixtureTests.test_addition_has_no_old_side) ... ok
+test_deletion_has_no_new_side (test_models.FileChangeFixtureTests.test_deletion_has_no_new_side) ... ok
+test_file_metadata (test_models.FileChangeFixtureTests.test_file_metadata) ... ok
+test_revision_chain (test_models.FileChangeFixtureTests.test_revision_chain) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
