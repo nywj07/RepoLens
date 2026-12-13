@@ -24,9 +24,10 @@
 - 2026-12-13T20:57:38.3593390+08:00 · A02.4 通过，fp-v1 双指纹和正式 ParsedBlob，内部子类保留所属类和异步标志。分析 34/34，全套 63/63。[证据](evidence/A02.4/tests.txt)。未提交或备份。
 - 2026-12-13T21:02:47.9655842+08:00 · A02.5 通过，14/51。B0–C4 保持 F0.1，仅 C3 发生结构变化。追踪 10/10，全套 73/73。[证据](evidence/A02.5/tests.txt)。S/T 来自夹具，未提交或备份。
 - 2026-12-13T21:25:56.3402423+08:00 · A02.6 本地验收通过，15/51。分析 34/34，追踪 10/10，全套 73/73。[证据](evidence/A02.6/tests.txt)。PR 和备份待确认。
-- 恢复位置：A02 交付状态确认后进入 A03.1。
+- 2026-12-13T21:35:52.184762+08:00 · A00–A02 补档 [47b7898](https://github.com/nywj07/RepoLens/commit/47b7898) 后改名完成。快照测试 A01 29/29、A02 73/73。总进度 15/51。
+- 恢复位置：A02 正式提交和 PR 待确认，之后进入 A03.1。
 - 正式交付：feat/a-m1 已推送 eb04a31、ff9c258，[PR #1](https://github.com/nywj07/RepoLens/pull/1) 已合并至 main，[99d9075](https://github.com/nywj07/RepoLens/commit/99d9075a3d8393d8f4af4fcc747d6600a37fecb4)。2026-12-13T20:15:29.5502730+08:00 本地 29/29，[主线 CI](https://github.com/nywj07/RepoLens/actions/runs/49108130724) 通过。
-- 个人备份：GitHub 分支 [baceup_A](https://github.com/nywj07/RepoLens/tree/baceup_A) 已核实 [c9364f4](https://github.com/nywj07/RepoLens/commit/c9364f40b69f0a58b885713725b46c5c99199a36)，仅上传脱敏进度与验收摘要。
+- 个人备份：原摘要见 [c9364f4](https://github.com/nywj07/RepoLens/commit/c9364f4)，A00–A02 已补齐至 [backup_A](https://github.com/nywj07/RepoLens/tree/backup_A)，独立目录为同级 RepoLens-backup_A。
 
 ## 子步骤清单
 

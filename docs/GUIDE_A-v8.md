@@ -46,7 +46,7 @@ git ls-files -- worklog/
 | --- | --- | --- |
 | 协议、分析与追踪、RQ2、CLI、集成测试和复现说明 | 正式开发目录 | 功能分支发起 PR，合入 `main` |
 | 验收必需的配置、脱敏样例、运行命令、结果摘要和大文件获取说明 | 正式开发目录 | 随对应功能一起合入 `main` |
-| 进度、日志、草稿、个人手册副本、排错截图、原始对照表、临时脚本和未定稿文件 | `worklog/A/` | 筛选并脱敏后单独备份到 `baceup_A` |
+| 进度、日志、草稿、个人手册副本、排错截图、原始对照表、临时脚本和未定稿文件 | `worklog/A/` | 筛选并脱敏后单独备份到 `backup_A` |
 | 令牌、私钥、含隐私的原件、虚拟环境、缓存、数据库和第三方仓库副本 | 本地隔离目录 | 两边都不上传。确需共享的大型实验包按约定渠道交付，记录版本与校验值 |
 
 在 A01 的工程初始化提交中，将 `/worklog/` 和实际使用的本地临时输出目录加入项目根 `.gitignore`。避免用 `*.csv`、`*.png` 等宽泛规则误排除正式样例。共享规则生效前，在正式仓库的本地排除文件（`git rev-parse --git-path info/exclude`）中按需追加 `/worklog/`，保留已有内容。先执行 `git check-ignore -v -- worklog/A/progress.md`，确认命中后再写入。
@@ -94,13 +94,13 @@ git branch --show-current
 ```powershell
 $project = git rev-parse --show-toplevel
 $url = git remote get-url origin
-$backup = Join-Path (Split-Path -Parent $project) 'RepoLens-baceup_A'
-git ls-remote --exit-code --heads origin refs/heads/baceup_A
+$backup = Join-Path (Split-Path -Parent $project) 'RepoLens-backup_A'
+git ls-remote --exit-code --heads origin refs/heads/backup_A
 ```
 
-- 备份目录已存在时，核对 `git -C $backup remote get-url origin`、`git -C $backup branch --show-current` 和工作区状态。只复用同仓库的 `baceup_A`，不覆盖已有目录。
-- 目录不存在且查询退出码为 0 时，执行 `git clone --branch baceup_A $url $backup` 取回已有备份。
-- 目录不存在且查询退出码为 2 时，先执行 `git clone --branch main $url $backup`。成功后执行 `git -C $backup switch --no-track -c baceup_A`。首次推送在有实际备份内容后进行。
+- 备份目录已存在时，核对 `git -C $backup remote get-url origin`、`git -C $backup branch --show-current` 和工作区状态。只复用同仓库的 `backup_A`，不覆盖已有目录。
+- 目录不存在且查询退出码为 0 时，执行 `git clone --branch backup_A $url $backup` 取回已有备份。
+- 目录不存在且查询退出码为 2 时，先执行 `git clone --branch main $url $backup`。成功后执行 `git -C $backup switch --no-track -c backup_A`。首次推送在有实际备份内容后进行。
 - 其他退出码代表查询失败，保留本地记录并报告。若暂时不能联网或无权写入旁边的目录，标记“备份待同步”，可继续已有本地任务。
 
 **通过标准**　核对两处的目录、分支、远端和提交身份。备份目录暂不可用时保留本地记录，标记待同步。
@@ -112,9 +112,9 @@ git ls-remote --exit-code --heads origin refs/heads/baceup_A
 | 1 · 正式成果 | `git add -- <正式文件>` 后检查 `git diff --cached` 并按卡提交。检查 `git diff --name-status origin/main...HEAD` 和 `git log --oneline origin/main..HEAD -- worklog/` | 代码、配置和测试完整，PR 内容与历史不含个人记录 |
 | 2 · 送入主线 | 从功能分支执行 `git push -u origin HEAD`，创建或更新到 `main` 的 PR。合并前用本次 SHA 交接 | 推送后记待合并。刷新 `origin/main`，核实合并和可运行性后记已入主线 |
 | 3 · 个人备份 | 同步远端后将脱敏记录按相对路径复制到备份目录的 `worklog/A/`。本卡源码、测试、配置和未定稿副本可存入 `snapshot/<卡号>/` | 记录对应正式 SHA、文件清单和未提交状态 |
-| 4 · 核实备份 | 单独提交并推送备份，无变更时跳过 | 远端 `refs/heads/baceup_A` 与备份目录 `HEAD` 的 SHA 一致 |
+| 4 · 核实备份 | 单独提交并推送备份，无变更时跳过 | 远端 `refs/heads/backup_A` 与备份目录 `HEAD` 的 SHA 一致 |
 
-**备份命令**　备份分支已存在于远端时，复制前在干净工作区执行 `git -C $backup pull --ff-only origin baceup_A`。分叉或路径冲突时保留两份并报告，禁止强推。复制前排除凭据、隐私路径和第三方仓库副本。
+**备份命令**　备份分支已存在于远端时，复制前在干净工作区执行 `git -C $backup pull --ff-only origin backup_A`。分叉或路径冲突时保留两份并报告，禁止强推。复制前排除凭据、隐私路径和第三方仓库副本。
 
 ```powershell
 git -C $backup branch --show-current
@@ -124,16 +124,16 @@ git -C $backup diff --cached --name-status
 git -C $backup diff --cached
 ```
 
-仅在 `baceup_A` 内对已检查的具体文件使用 `-f`，用于越过项目对日志的忽略规则。其他证据和快照按同样方式逐文件加入。确认暂存区全部位于 `worklog/A/` 且内容可上传，再按实际卡号执行。
+仅在 `backup_A` 内对已检查的具体文件使用 `-f`，用于越过项目对日志的忽略规则。其他证据和快照按同样方式逐文件加入。确认暂存区仅含已核对的 `worklog/A/`、`snapshot/` 和个人文档等指定备份文件，且内容可上传，再按实际卡号执行。
 
 ```powershell
 git -C $backup commit -m "backup(A): 保存 A01 的进度和验证记录"
-git -C $backup push -u origin HEAD:refs/heads/baceup_A
+git -C $backup push -u origin HEAD:refs/heads/backup_A
 git -C $backup rev-parse HEAD
-git -C $backup ls-remote --heads origin refs/heads/baceup_A
+git -C $backup ls-remote --heads origin refs/heads/backup_A
 ```
 
-**分支限制**　禁止将 `baceup_A` 合回开发分支或 `main`。禁止 `git add .` 和 `git push --all`。仅在备份中找到的正式文件需单独取回、补测并提交。主线不得依赖 `worklog/A/`。
+**分支限制**　禁止将 `backup_A` 合回开发分支或 `main`。禁止 `git add .` 和 `git push --all`。仅在备份中找到的正式文件需单独取回、补测并提交。主线不得依赖 `worklog/A/`。
 
 **命令参数**　调用含 `$item` 的 PowerShell 样例前，从本次任务的项目配置、夹具或冻结样本构造 `$item`。`repo` 为本地仓库根目录，`sha` 为当前样本完整提交哈希，`path` 为 Git 相对路径。按命令所需字段校验，缺值时停在当前编号并记录缺项。只读示例按实际路径运行。
 
@@ -299,7 +299,7 @@ python -m unittest discover -s tests/unit/contracts -p test_models.py -v
 
 **留档与交付**　协议版本、B0–C4 样例、Requests 上游完整 SHA 与 UTC 窗口，供 B、C 一次取用。
 
-**本卡收尾**　功能 PR → `main`，脱敏记录 → `baceup_A`。记录两项状态。
+**本卡收尾**　功能 PR → `main`，脱敏记录 → `backup_A`。记录两项状态。
 
 - `git commit -m "chore(core): 初始化工程与持续集成"`
 - `git commit -m "test(contracts): 固定变更及导出样例"`
@@ -455,7 +455,7 @@ python -m unittest discover -s tests/unit/analysis -p test_parser.py -v
 
 **留档与交付**　解析器、两种哈希和 F1 演化对照。
 
-**本卡收尾**　功能 PR → `main`，脱敏记录 → `baceup_A`。记录两项状态。
+**本卡收尾**　功能 PR → `main`，脱敏记录 → `backup_A`。记录两项状态。
 
 - `git commit -m "feat(analysis): 提取定义与结构指纹"`
 - `git commit -m "feat(tracking): 识别微型仓库改名和逻辑修改"`
@@ -583,12 +583,12 @@ python -m unittest discover -s tests/acceptance -p test_micro_repo.py -v
 
 **留档与交付**　真实 CLI 的退出码、查询结果及三个模块的版本号。
 
-**本卡收尾**　功能 PR → `main`，脱敏记录 → `baceup_A`。记录两项状态。
+**本卡收尾**　功能 PR → `main`，脱敏记录 → `backup_A`。记录两项状态。
 
 - `git commit -m "feat(cli): 串联采集分析与存储"`
 - `git commit -m "test(acceptance): 验证微型仓库全流程"`
 
-**阶段完成条件**　协议样例、真实微仓验收结果已保存。核对功能 PR 和 `baceup_A` 的同步状态。
+**阶段完成条件**　协议样例、真实微仓验收结果已保存。核对功能 PR 和 `backup_A` 的同步状态。
 
 **下一步 → 阶段二（M2） · A04.1　算准函数指标和注解覆盖率**
 
@@ -753,7 +753,7 @@ python -m unittest discover -s tests/unit/analysis -p test_cst_features.py -v
 
 **留档与交付**　固定规则的测试结果、解析版本与特征对齐表。
 
-**本卡收尾**　功能 PR → `main`，脱敏记录 → `baceup_A`。记录两项状态。
+**本卡收尾**　功能 PR → `main`，脱敏记录 → `backup_A`。记录两项状态。
 
 - `git commit -m "feat(analysis): 完成函数度量及四类异味"`
 - `git commit -m "feat(analysis): 补算文档和签名注解特征"`
@@ -887,7 +887,7 @@ python -m unittest discover -s tests/unit/statistics -p test_rq2.py -v
 
 **留档与交付**　匹配事件、季度函数明细和分层统计样例。
 
-**本卡收尾**　功能 PR → `main`，脱敏记录 → `baceup_A`。记录两项状态。
+**本卡收尾**　功能 PR → `main`，脱敏记录 → `backup_A`。记录两项状态。
 
 - `git commit -m "feat(tracking): 输出跨文件身份事件及区间更新"`
 - `git commit -m "feat(rq2): 生成季度样本与分层相关统计"`
@@ -1086,7 +1086,7 @@ python -m coverage report -m
 
 **通过标准**　提供统一版本、实测成本、两份快照和样本对照的摘要。
 
-**本卡收尾**　功能 PR → `main`，脱敏记录 → `baceup_A`。记录两项状态。
+**本卡收尾**　功能 PR → `main`，脱敏记录 → `backup_A`。记录两项状态。
 
 - `git commit -m "feat(app): 集成可恢复分析与实验包"`
 - `git commit -m "docs(checkpoint): 记录 Requests 完整窗口验收"`
@@ -1105,7 +1105,7 @@ python -m coverage report -m
 
 **留档与交付**　Requests 基准包、阶段核验摘要与扩库状态。通过后一次登记 Flask、Click 的完整引用及配置标识。
 
-**阶段完成条件**　Requests 基准包与扩库状态已保存。A06.7 的 M2 摘要为 `pass` 时进入正式扩库。否则记录缺项与恢复条件，暂停正式扩库。核对功能 PR 和 `baceup_A` 的同步状态。
+**阶段完成条件**　Requests 基准包与扩库状态已保存。A06.7 的 M2 摘要为 `pass` 时进入正式扩库。否则记录缺项与恢复条件，暂停正式扩库。核对功能 PR 和 `backup_A` 的同步状态。
 
 **下一步 → 阶段三（M3） · A07.1　依次运行 Flask 和 Click**
 
@@ -1227,7 +1227,7 @@ python -m unittest discover -s tests/acceptance -p test_micro_repo.py -v
 
 **留档与交付**　双库只读结果、配置差异与追溯链。A08 的评分可独立开展。
 
-**本卡收尾**　功能 PR → `main`，脱敏记录 → `baceup_A`。记录两项状态。
+**本卡收尾**　功能 PR → `main`，脱敏记录 → `backup_A`。记录两项状态。
 
 - `git commit -m "feat(app): 校验跨库实验口径与配置复用"`
 - `git commit -m "docs(experiment): 归档三库冻结清单与诊断摘要"`
@@ -1401,7 +1401,7 @@ python -m coverage report -m
 
 **通过标准**　汇总四套材料、缺失项和评分。
 
-**本卡收尾**　功能 PR → `main`，脱敏记录 → `baceup_A`。记录两项状态。
+**本卡收尾**　功能 PR → `main`，脱敏记录 → `backup_A`。记录两项状态。
 
 - `git commit -m "test(tracking): 补充复核发现的边界回归"`
 - `git commit -m "docs(rq2): 汇总脱敏核验结果、错误分析与相关性限制"`
@@ -1422,4 +1422,4 @@ python -m coverage report -m
 
 **留档与交付**　可复现的三库实验包、脱敏的核验结果与自动评分、未决问题清单。原始对照记录单独留档。
 
-**M3 交付核查**　执行 `git fetch origin`，用 `git ls-tree -r --name-only origin/main -- worklog/` 确认无个人记录。对照已合并的 PR 和实际文件清单，在只含远端 `main` 的干净副本安装依赖，执行微型验收和完整测试，核实三人模块及复现材料齐全。检查远端 `baceup_A` 的最新备份和未同步文件。分别报告主线与备份状态、已验证的版本、复现命令和未解决项。待合并、待推送或验证失败时保留对应待办。
+**M3 交付核查**　执行 `git fetch origin`，用 `git ls-tree -r --name-only origin/main -- worklog/` 确认无个人记录。对照已合并的 PR 和实际文件清单，在只含远端 `main` 的干净副本安装依赖，执行微型验收和完整测试，核实三人模块及复现材料齐全。检查远端 `backup_A` 的最新备份和未同步文件。分别报告主线与备份状态、已验证的版本、复现命令和未解决项。待合并、待推送或验证失败时保留对应待办。
