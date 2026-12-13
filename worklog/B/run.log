@@ -1,0 +1,41 @@
+# B 执行日志 run.log
+
+记录按时间追加。格式：时间 | 分支 | 步骤 | 命令 | 退出码/结果 | 结论。
+
+## B00 准备环境
+
+- 2026-12-13 | feat/b-m1 | B00.1/B00.2 | 环境检查 | exit 0 |
+  - python 3.11.4，git 2.49.0.windows.1，sqlite3 3.42.0（内存库可连）。
+  - 已建 `.venv`（含 coverage、python、pip）。当前未安装 pyproject 依赖（pyproject 当时尚未存在）。
+
+## B01 构造五版微型仓库并读取主线
+
+- 2026-12-13 | feat/b-m1 | B01.1–B01.4 | 实现 + 单元测试 | exit 0 |
+  - 新增 `tests/fixtures/git/build.py`、`src/repolens/mining/history.py`、`src/repolens/contracts/__init__.py`（B 侧数据契约）、`tests/unit/mining/test_history.py`。
+  - B01 单元测试 3 项全过（test_history.py）。
+  - 提交 `fbb7d0894a9ca8221fc35de49085fd2c3f5a988b`（test(mining): 构造可重放的微型仓库）。
+- 五版微型仓库实际 SHA（本次复测，2026-12-14）：
+  - B0 67cd4865452a2626ebf8a909eb35629f5b6f1bf5
+  - C1 d86e79a0700397296839cd62a92d33c689b536d1
+  - C2 c7df29305794fa71e0a59797cc1aa79429ab3741
+  - C3 ec02af1785fc3d034f59d9fd98d58c81226c6de6
+  - C4 3613e6a186528486cf37c692890132330af80bb4
+
+## B02 建立 SQLite 迁移和最小写入事务
+
+- 2026-12-13 | feat/b-m1 | B02.1–B02.5 | 实现 + 集成测试 | exit 0 |
+  - 新增 `src/repolens/storage/migrations/001_initial.sql`（14 张表，user_version=1）、`src/repolens/storage/writer.py`（open_run/apply_revision/read_checkpoint）、`tests/integration/storage/test_apply.py`。
+  - B02 集成测试 6 项全过（test_apply.py）。
+  - 提交 `1303bdaeb18fc80fa7811a039fbddeee0d9b7337`（feat(storage): 初始化表与唯一约束）。
+  - 验证要点：空库 14 表、主键重复回滚、外键检查无行、同序同哈希幂等、同序异哈希拒绝、跳号拒绝。
+
+## 推送与合并冲突
+
+- 2026-12-13 | feat/b-m1 | 推送 | git push -u origin feat/b-m1 | exit 0 |
+  - 分支已推送到远端。`feat/b-m1` 与 `main` 在 `src/repolens/contracts/__init__.py` 有合并冲突（因从旧 main 分出，且该文件为 A 负责）。按组长安排暂不处理，等待协调。
+
+## 个人备份
+
+- 2026-12-14 | backup_B | 首次备份 | 建立同级备份仓库 + 补齐 worklog/B | 进行中
+  - 建立 `D:/pppppppp/classes/openingsoftware/RepoLens-backup_B`，从 `origin/main` 建 `backup_B` 分支。
+  - 保存 worklog/B/{progress.md, run.log, evidence/, snapshot/}。
