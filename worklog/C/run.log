@@ -1,0 +1,65 @@
+[2026-12-12 21:17] C-准备 | git 2.56.1.windows.1 / Python 3.12.4
+  branch: (无)  cwd: D:\.aaa_Lesson_Homework\大三上\开源软件基础
+  cmd: git -c http.sslBackend=schannel clone https://github.com/nywj07/RepoLens.git RepoLens
+  exit: 0
+  result: 克隆成功，HEAD c547b2a，分支 main
+  note: 默认 OpenSSL 后端报证书错误，改用 schannel；已在仓库本地写入 http.sslBackend=schannel
+
+[2026-12-12 21:17] C00.1 仓库核对
+  branch: main  sha: c547b2a
+  cmd: git rev-parse --show-toplevel / branch --show-current / remote get-url origin /
+       config --get user.name / user.email / status --short / ls-files -- worklog/ / log --oneline -5
+  exit: 0
+  result: 分支 main；远端正确；工作区干净；worklog 未被跟踪
+  evidence: worklog/C/evidence/C00.1/repo-check.txt
+
+[2026-12-12 21:20] C00.1 完成 — 配置 Git 提交身份
+  cmd: git config user.name "<GitHub用户名>" / git config user.email "<GitHub邮箱>"
+  exit: 0
+  result: 仓库本地身份已生效（file:.git/config）；用户确认已是协作者
+  evidence: worklog/C/evidence/C00.1/repo-check.txt
+
+[2026-12-12 21:22] C00.2 Python 环境与依赖
+  branch: main  sha: c547b2a
+  cmd: python -m venv .venv / .\.venv\Scripts\python.exe -m pip install coverage pandas matplotlib
+  exit: 0
+  test: 未运行测试（仅导入验证）
+  result: Python 3.12.4；coverage 7.18.0、pandas 3.1.2、matplotlib 3.11.2 安装并导入成功
+  evidence: worklog/C/evidence/C00.2/deps-check.txt
+
+[2026-12-12 21:30] C00.3 分支与备份目录
+  branch: feat/c-m1  sha: c547b2a
+  cmd: git switch --no-track -c feat/c-m1 origin/main
+       git ls-remote --exit-code --heads origin refs/heads/baceup_C   (exit 2，不存在)
+       git clone --branch main <url> RepoLens-baceup_C
+       git -C RepoLens-baceup_C switch --no-track -c baceup_C
+  exit: 0
+  result: 正式仓库在 feat/c-m1；备份目录与分支创建成功（旧拼写）
+  note: 备份未推送，等有实际内容后再推
+  evidence: worklog/C/evidence/C00.3/branch-check.txt
+
+[2026-12-14] 维护轮 — 按《维护及约束说明》改名与同步
+  branch: feat/c-m1  sha: 360aa0e（同步前 c547b2a）
+  cmd: mv RepoLens-baceup_C RepoLens-backup_C
+       git -C RepoLens-backup_C branch -m baceup_C backup_C
+       git fetch origin
+       git merge --ff-only origin/main
+       .\.venv\Scripts\python.exe -m pip install -r requirements.lock
+       .\.venv\Scripts\python.exe -m pip install -e .
+       .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+  exit: 0 / 0 / 0 / 0 / 0 / 0
+  test: Ran 73 tests, OK, 0 failed, 0 error, 0 skipped
+  changed: 仓库代码无本地改动；备份目录改为 RepoLens-backup_C，分支改为 backup_C
+  result: 备份命名符合新规范；feat/c-m1 快进到 origin/main 360aa0e；依赖锁安装、可编辑安装、基线测试全部通过
+  evidence: worklog/C/evidence/2026-12-14-maintenance/sync-check.txt
+  next: 脱敏并推送 backup_C；之后进入 C01.1
+
+[2026-12-14] backup_C 首次推送（失败，重试另记）
+  branch: backup_C  sha: 9103d25（amend 前）
+  cmd: GIT_TERMINAL_PROMPT=0 git push -u origin HEAD:refs/heads/backup_C
+       git push -u origin HEAD:refs/heads/backup_C
+  exit: 128
+  test: 不适用（备份推送）
+  result: 失败；could not read Username for 'https://github.com'，会话无 /dev/tty，无法完成交互认证
+  note: 本地提交已生成；需用户在本机终端完成 Git Credential Manager 登录后重试
+  next: 用户认证后重试推送，并核对远端 SHA

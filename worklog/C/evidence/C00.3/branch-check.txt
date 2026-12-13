@@ -1,0 +1,19 @@
+C00.3 分支与备份目录核对（2026-12-12 21:30）
+
+正式仓库：D:\.aaa_Lesson_Homework\大三上\开源软件基础\RepoLens
+  分支: feat/c-m1（从 origin/main 创建，无上游跟踪）
+  HEAD 基点: c547b2a
+  远端: https://github.com/nywj07/RepoLens.git
+  user.name: <GitHub用户名>
+  user.email: <GitHub邮箱>
+  status: clean
+
+备份目录：D:\.aaa_Lesson_Homework\大三上\开源软件基础\RepoLens-baceup_C
+  分支: baceup_C（本地从 main 创建，尚未推送）
+  远端: https://github.com/nywj07/RepoLens.git
+  user.name: <GitHub用户名>
+  user.email: <GitHub邮箱>
+  status: clean
+
+远端 refs/heads/baceup_C 不存在（ls-remote 退出码 2），按手册先 clone main 再本地建分支；
+首次推送等有实际备份内容后再执行。

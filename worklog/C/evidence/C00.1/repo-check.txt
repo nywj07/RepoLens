@@ -1,0 +1,17 @@
+C00.1 仓库核对输出（2026-12-12 21:17）
+
+toplevel: D:/.aaa_Lesson_Homework/大三上/开源软件基础/RepoLens
+branch: main
+remote: https://github.com/nywj07/RepoLens.git
+user.name: userName        <-- 占位值，待用户提供真实身份
+user.email: userEmail      <-- 占位值，待用户提供真实邮箱
+status: (clean)
+tracked worklog: (empty)
+HEAD: c547b2a chore: 初始化 RepoLens 目录结构、Git 忽略规则与项目文档
+author of HEAD: <队友用户名> <<队友邮箱>> 2026-12-12 20:15:48 +0800
+
+.gitignore 已含 /worklog/，无需再写 info/exclude。
+远端分支只有 origin/main，无 baceup_C。
+
+备注：本机 git 直连 GitHub 报 SSL 证书错误，已在仓库本地配置
+http.sslBackend=schannel 后克隆成功（仅影响本机克隆，不影响远端）。

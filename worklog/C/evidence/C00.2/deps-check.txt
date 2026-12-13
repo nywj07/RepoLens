@@ -1,0 +1,13 @@
+C00.2 Python 环境与依赖核对（2026-12-12 21:22）
+
+venv: D:\.aaa_Lesson_Homework\大三上\开源软件基础\RepoLens\.venv
+python: 3.12.4
+coverage: 7.18.0
+pandas: 3.1.2
+matplotlib: 3.11.2
+
+pip 安装命令:
+  python -m venv .venv
+  .\.venv\Scripts\python.exe -m pip install coverage pandas matplotlib
+退出码: 0
+说明: 使用默认 pip 源（实际命中清华镜像）安装成功；仓库暂无 pyproject.toml，未执行 pip install -e .
