@@ -63,3 +63,13 @@
   result: 失败；could not read Username for 'https://github.com'，会话无 /dev/tty，无法完成交互认证
   note: 本地提交已生成；需用户在本机终端完成 Git Credential Manager 登录后重试
   next: 用户认证后重试推送，并核对远端 SHA
+
+[2026-12-14] backup_C 推送成功
+  branch: backup_C  sha: d611fab
+  cmd: git push -u origin HEAD:refs/heads/backup_C
+  exit: 0
+  test: 不适用（备份推送）
+  result: 远端创建 backup_C；本地与远端 SHA 均为 d611fab1cb9af8f12d93521ca4d164cfc2d2dffd
+  note: GCM 浏览器与设备码在本机均失败，最终由用户在本机 cmd 以 PAT 在 Git 提示处完成认证；随后 push --dry-run 无提示通过，凭据已缓存
+  evidence: worklog/C/evidence/2026-12-14-maintenance/backup-push.txt
+  next: C01.1 先建测试文件，固定四行预期计数

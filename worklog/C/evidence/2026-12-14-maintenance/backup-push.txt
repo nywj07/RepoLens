@@ -1,0 +1,24 @@
+2026-12-14 backup_C 首次推送与 SHA 核对
+
+本地分支: backup_C
+本地 HEAD: d611fab1cb9af8f12d93521ca4d164cfc2d2dffd
+远端 refs/heads/backup_C: d611fab1cb9af8f12d93521ca4d164cfc2d2dffd
+结论: 本地与远端一致
+
+推送命令: git push -u origin HEAD:refs/heads/backup_C
+推送退出码: 0
+远端提示: [new branch] HEAD -> backup_C；已设置跟踪 origin/backup_C
+
+认证过程:
+- GCM 浏览器登录：info 后 fatal 已取消一个任务（失败）
+- GCM 设备码 --no-ui：能显示验证码，但流程未生效
+- 最终：用户在本机 cmd 的 Git 用户名/密码提示处使用 PAT 完成认证
+- 之后 git push --dry-run origin HEAD:refs/heads/backup_C 无提示通过（exit 0），凭据已缓存
+
+上传内容（已脱敏，无邮箱/用户名/凭据）:
+- worklog/C/progress.md
+- worklog/C/run.log
+- worklog/C/evidence/C00.1/repo-check.txt
+- worklog/C/evidence/C00.2/deps-check.txt
+- worklog/C/evidence/C00.3/branch-check.txt
+- worklog/C/evidence/2026-12-14-maintenance/sync-check.txt
