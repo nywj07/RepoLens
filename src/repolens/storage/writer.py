@@ -1,7 +1,7 @@
-"""SQLite 写入器：打开运行、逐版本写入变更并推进检查点。
+"""SQLite 写入器：打开运行、逐版写入 RevisionDelta、区间还原与断点恢复。
 
-单写者模型，一次修订一个事务。同序号同哈希重复写入无副作用；
-同序号不同哈希拒绝；异常时回滚并保持检查点在上一序号。
+单写者模型，一次修订一个事务。数据库路径由 RunContext 绑定，调用方
+无需为适配旧实现而修改公共协议。同序号同 SHA 幂等，异哈希拒绝，失败回滚。
 """
 
 from __future__ import annotations
@@ -13,20 +13,25 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-from ..contracts import ChangeSet, FileChange, Revision
+from repolens.contracts import (
+    BlobInput, ChangeFacts, CloseFile, CloseFunction, Diagnostic, FileChange,
+    FunctionEvent, ObjectFormat, OpenFile, OpenFunction, Revision, RevisionDelta,
+    SmellHit,
+)
 
 _MIGRATION = Path(__file__).resolve().parent / "migrations" / "001_initial.sql"
 
 
 @dataclass(frozen=True)
 class RunContext:
-    """一次运行的基本上下文：run_id 与底层数据库路径。"""
+    """一次运行的上下文：run_id、数据库路径与仓库本地路径。"""
     run_id: str
     db_path: Path
+    repo_path: str | None = None
 
 
 class WriteConsistencyError(RuntimeError):
-    """同序号遇到不同哈希或序号跳号时抛出。"""
+    """同序号遇到不同哈希、跳号或未定义摘要时抛出。"""
 
 
 def _connect(db_path: Path) -> sqlite3.Connection:
@@ -36,13 +41,30 @@ def _connect(db_path: Path) -> sqlite3.Connection:
     return conn
 
 
-def _signature_key(change: FileChange) -> str:
-    """用内容 OID 做临时局部键，落库后由 A 换成真实函数局部键。"""
-    return change.new_oid or change.old_oid or "?"
+def _is_migrated(conn: sqlite3.Connection) -> bool:
+    row = conn.execute("PRAGMA user_version").fetchone()
+    return row is not None and row[0] >= 1
+
+
+def open_run(spec: dict) -> RunContext:
+    """建库、执行初始化迁移并登记运行，返回 RunContext。"""
+    db_path = Path(spec["db_path"])
+    run_id = spec["run_id"]
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+
+    conn = _connect(db_path)
+    try:
+        if not _is_migrated(conn):
+            conn.executescript(_MIGRATION.read_text(encoding="utf-8"))
+        _ensure_run(conn, spec)
+    finally:
+        conn.close()
+    return RunContext(run_id=run_id, db_path=db_path,
+                      repo_path=spec.get("repo_path"))
 
 
 def _ensure_run(conn: sqlite3.Connection, spec: dict) -> None:
-    """幂等登记 repositories 与 analysis_runs，返回 run_id。"""
+    """幂等登记 repositories 与 analysis_runs。"""
     cfg_hash = hashlib.sha256(
         json.dumps(spec.get("config", {}), sort_keys=True).encode("utf-8")
     ).hexdigest()
@@ -73,30 +95,9 @@ def _ensure_run(conn: sqlite3.Connection, spec: dict) -> None:
     conn.execute("COMMIT")
 
 
-def open_run(spec: dict) -> RunContext:
-    """建库、执行初始化迁移并登记运行，返回 RunContext。"""
-    db_path = Path(spec["db_path"])
-    run_id = spec["run_id"]
-    db_path.parent.mkdir(parents=True, exist_ok=True)
-
-    conn = _connect(db_path)
-    try:
-        if not _is_migrated(conn):
-            conn.executescript(_MIGRATION.read_text(encoding="utf-8"))
-        _ensure_run(conn, spec)
-    finally:
-        conn.close()
-    return RunContext(run_id=run_id, db_path=db_path)
-
-
-def _is_migrated(conn: sqlite3.Connection) -> bool:
-    row = conn.execute("PRAGMA user_version").fetchone()
-    return row is not None and row[0] >= 1
-
-
-def read_checkpoint(run_id: str, db_path) -> int:
+def read_checkpoint(run_id: str, ctx: RunContext) -> int:
     """返回指定运行最近成功写入的序号，未开始为 -1。"""
-    conn = _connect(Path(db_path))
+    conn = _connect(ctx.db_path)
     try:
         row = conn.execute(
             "SELECT checkpoint_seq FROM analysis_runs WHERE run_id=?", (run_id,)
@@ -106,15 +107,16 @@ def read_checkpoint(run_id: str, db_path) -> int:
         conn.close()
 
 
-def apply_revision(run_id: str, db_path, cs: ChangeSet) -> None:
+def apply_revision(run_id: str, ctx: RunContext, delta: RevisionDelta) -> None:
     """把一次变更写进数据库。一次修订一个事务。
 
-    同序号同哈希重复写入返回（无副作用）；同序号不同哈希抛
-    WriteConsistencyError；新序号必须是 checkpoint+1。基线（seq 0）
-    只写 revisions 与文件，不写 change_summary。
+    按协议消费 RevisionDelta：先关旧区间再开新区间，同一事务内写文件、
+    解析缓存、函数定义、事件、异味、摘要与诊断，最后推进检查点。
     """
-    revision: Revision = cs.revision
-    conn = _connect(Path(db_path))
+    revision: Revision = delta.changes.revision
+    if revision.run_id != run_id:
+        raise WriteConsistencyError("delta run_id 与调用 run_id 不一致")
+    conn = _connect(ctx.db_path)
     try:
         conn.execute("BEGIN IMMEDIATE")
         checkpoint = conn.execute(
@@ -122,7 +124,6 @@ def apply_revision(run_id: str, db_path, cs: ChangeSet) -> None:
         ).fetchone()[0]
         seq = revision.seq
 
-        # 已有同序号记录？优先判定重复写入，避免被跳号检查误伤。
         existing = conn.execute(
             "SELECT sha FROM revisions WHERE run_id=? AND seq=?",
             (run_id, seq),
@@ -133,32 +134,32 @@ def apply_revision(run_id: str, db_path, cs: ChangeSet) -> None:
                 return  # 同序同哈希：无副作用
             conn.execute("ROLLBACK")
             raise WriteConsistencyError(
-                f"同序号 {seq} 哈希不一致：已有 {existing[0]}，"
-                f"本次 {revision.sha}"
+                f"同序号 {seq} 哈希不一致：已有 {existing[0]}，本次 {revision.sha}"
             )
 
-        # 序号必须是 checkpoint+1（首个为 0）。
         expected = checkpoint + 1
         if seq != expected:
             conn.execute("ROLLBACK")
-            raise WriteConsistencyError(
-                f"序号跳号：期望 {expected}，实际 {seq}"
-            )
+            raise WriteConsistencyError(f"序号跳号：期望 {expected}，实际 {seq}")
 
-        # 插入 revisions
-        conn.execute(
-            "INSERT INTO revisions(run_id, seq, sha, first_parent, parent_count, "
-            "committed_at, bucket_time, is_baseline) VALUES(?,?,?,?,?,?,?,?)",
-            (run_id, seq, revision.sha, revision.first_parent,
-             revision.parent_count, revision.committed_at,
-             revision.bucket_time, int(revision.is_baseline)),
-        )
+        _write_revision(conn, run_id, revision)
+        _apply_file_changes(conn, run_id, revision, delta.changes.files)
+        _apply_parsed_blobs(conn, delta.parsed_blobs, _object_format_for(revision))
+        _close_intervals(conn, run_id, seq, delta.close_intervals)
+        _open_intervals(conn, run_id, seq, delta.open_intervals)
+        _write_events(conn, run_id, revision, delta.events)
+        _write_smells(conn, run_id, seq, delta.smell_hits)
+        if revision.is_baseline:
+            if delta.change_facts is not None:
+                conn.execute("ROLLBACK")
+                raise WriteConsistencyError("基线不应携带 change_facts")
+        else:
+            if delta.change_facts is None:
+                conn.execute("ROLLBACK")
+                raise WriteConsistencyError("非基线版本缺少 change_facts")
+            _write_facts(conn, run_id, revision, delta.change_facts)
+        _write_diagnostics(conn, run_id, revision, delta.diagnostics)
 
-        # 文件变更 + 解析缓存 + 文件区间
-        for change in cs.files:
-            _apply_file_change(conn, run_id, seq, change, revision)
-
-        # 推进检查点（必须恰好改一行）
         cur = conn.execute(
             "UPDATE analysis_runs SET checkpoint_seq=? WHERE run_id=? AND "
             "checkpoint_seq=?",
@@ -168,74 +169,234 @@ def apply_revision(run_id: str, db_path, cs: ChangeSet) -> None:
             conn.execute("ROLLBACK")
             raise WriteConsistencyError("检查点推进失败：影响行数不是 1")
         conn.execute("COMMIT")
-    except sqlite3.Error as exc:
+    except (sqlite3.Error, WriteConsistencyError) as exc:
         try:
             conn.execute("ROLLBACK")
         except sqlite3.Error:
             pass
+        if isinstance(exc, WriteConsistencyError):
+            raise
         raise WriteConsistencyError(str(exc)) from exc
     finally:
         conn.close()
 
 
-def _apply_file_change(conn, run_id: int, seq: int, change: FileChange,
-                       revision: Revision) -> None:
-    """写一条 file_changes、解析缓存、file_intervals。"""
+def _object_format_for(revision: Revision) -> str:
+    return "sha256" if len(revision.sha) == 64 else "sha1"
+
+
+def _write_revision(conn, run_id: str, revision: Revision) -> None:
     conn.execute(
-        "INSERT INTO file_changes(run_id, seq, change_no, kind, old_path, new_path, "
-        "old_oid, new_oid, old_role, new_role, old_mode, new_mode, added, deleted, "
-        "rename_score, mode_only) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-        (run_id, seq, change.change_no, change.kind, change.old_path,
-         change.new_path, change.old_oid, change.new_oid, change.old_role,
-         change.new_role, None, None, change.added, change.deleted,
-         change.rename_score, int(change.mode_only)),
+        "INSERT INTO revisions(run_id, seq, sha, first_parent, parent_count, "
+        "committed_at, bucket_time, is_baseline) VALUES(?,?,?,?,?,?,?,?)",
+        (run_id, revision.seq, revision.sha, revision.first_parent,
+         revision.parent_count, int(revision.committed_at.timestamp()),
+         int(revision.bucket_time.timestamp()), int(revision.is_baseline)),
     )
 
-    if revision.is_baseline:
-        # 基线按完整文件树注入，全部视为新增。
-        analysis_id = _blob_id(conn, change.new_oid, spec_parser_key="py")
-        conn.execute(
-            "INSERT INTO file_intervals(run_id, path, start_seq, end_seq, role, "
-            "blob_oid, analysis_id) VALUES(?,?,?,NULL,?,?,?)",
-            (run_id, change.new_path, seq, change.new_role,
-             change.new_oid, analysis_id),
-        )
-        return
 
-    # 增量：先关闭旧文件区间，再为新增侧开新区间。
-    if change.old_path is not None:
+def _apply_file_changes(conn, run_id, revision, files) -> None:
+    for change in files:
         conn.execute(
-            "UPDATE file_intervals SET end_seq=? WHERE run_id=? AND path=? AND "
-            "end_seq IS NULL",
-            (seq, run_id, change.old_path),
-        )
-    if change.new_path is not None and change.kind != "D":
-        new_key = change.new_oid
-        analysis_id = _blob_id(conn, new_key, spec_parser_key="py")
-        conn.execute(
-            "INSERT INTO file_intervals(run_id, path, start_seq, end_seq, role, "
-            "blob_oid, analysis_id) VALUES(?,?,?,NULL,?,?,?)",
-            (run_id, change.new_path, seq, change.new_role, new_key, analysis_id),
+            "INSERT INTO file_changes(run_id, seq, change_no, kind, old_path, new_path, "
+            "old_oid, new_oid, old_role, new_role, old_mode, new_mode, added, deleted, "
+            "rename_score, mode_only) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (run_id, revision.seq, change.change_no, change.kind, change.old_path,
+             change.new_path, change.old_oid, change.new_oid, change.old_role,
+             change.new_role, change.old_mode, change.new_mode, change.added,
+             change.deleted, change.rename_score, int(change.mode_only)),
         )
 
 
-def _blob_id(conn, blob_oid, spec_parser_key: str) -> int:
-    """确保 blob_analysis 行存在并返回 analysis_id。"""
+def _apply_parsed_blobs(conn, blobs, object_format: str = "sha1") -> None:
+    for blob in blobs:
+        _register_blob(conn, object_format, blob, status=blob.status,
+                       file_sloc=blob.file_sloc)
+
+
+def _register_blob(conn, object_format: str, blob, status: str, file_sloc) -> int:
+    """登记 blob_analysis 并写函数定义，返回 analysis_id。"""
+    conn.execute(
+        "INSERT INTO blob_analysis(object_format, blob_oid, parser_key, status, "
+        "file_sloc, analyzer_version) VALUES(?,?,?,?,?,?) "
+        "ON CONFLICT(object_format, blob_oid, parser_key) DO NOTHING",
+        (object_format, blob.blob_oid, blob.parser_key, status,
+         file_sloc, "0.1"),
+    )
     row = conn.execute(
         "SELECT analysis_id FROM blob_analysis WHERE object_format=? AND blob_oid=? "
         "AND parser_key=?",
-        ("sha1", blob_oid, spec_parser_key),
+        (object_format, blob.blob_oid, blob.parser_key),
+    ).fetchone()
+    analysis_id = row[0]
+    for fn in blob.definitions:
+        conn.execute(
+            "INSERT OR IGNORE INTO function_defs(analysis_id, local_key, "
+            "qualified_name, occurrence, start_line, end_line, signature, "
+            "content_hash, struct_hash, cc, depth, sloc, params, test_candidate) "
+            "VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (analysis_id, fn.local_key, fn.qualified_name, fn.occurrence,
+             fn.start_line, fn.end_line, fn.signature, fn.content_hash,
+             fn.struct_hash, fn.cc, fn.depth, fn.sloc, fn.params,
+             int(fn.test_candidate)),
+        )
+    return analysis_id
+
+
+def _close_intervals(conn, run_id, seq, close_intervals) -> None:
+    for item in close_intervals:
+        if isinstance(item, CloseFile):
+            cur = conn.execute(
+                "UPDATE file_intervals SET end_seq=? WHERE run_id=? AND path=? AND "
+                "end_seq IS NULL AND start_seq=?",
+                (seq, run_id, item.path, item.start_seq),
+            )
+            if cur.rowcount != 1:
+                raise WriteConsistencyError(
+                    f"关闭文件区间失败：{item.path}@{item.start_seq}"
+                )
+        elif isinstance(item, CloseFunction):
+            cur = conn.execute(
+                "UPDATE function_intervals SET end_seq=? WHERE run_id=? AND "
+                "lineage_id=? AND start_seq=? AND end_seq IS NULL",
+                (seq, run_id, item.lineage_id, item.start_seq),
+            )
+            if cur.rowcount != 1:
+                raise WriteConsistencyError(
+                    f"关闭函数区间失败：{item.lineage_id}@{item.start_seq}"
+                )
+
+
+def _open_intervals(conn, run_id, seq, open_intervals) -> None:
+    for item in open_intervals:
+        if isinstance(item, OpenFile):
+            analysis_id = _analysis_id(
+                conn, item.blob_oid, item.parser_key or "py"
+            )
+            conn.execute(
+                "INSERT INTO file_intervals(run_id, path, start_seq, end_seq, role, "
+                "blob_oid, analysis_id) VALUES(?,?,?,NULL,?,?,?)",
+                (run_id, item.path, seq, item.role, item.blob_oid, analysis_id),
+            )
+        elif isinstance(item, OpenFunction):
+            analysis_id = _analysis_id(conn, item.ref.blob_oid, item.ref.parser_key)
+            conn.execute(
+                "INSERT INTO function_intervals(run_id, lineage_id, start_seq, "
+                "end_seq, path, role, analysis_id, local_key, match_state) "
+                "VALUES(?,?,?,NULL,?,?,?,?,?)",
+                (run_id, item.lineage_id, seq, item.ref.path, item.role,
+                 analysis_id, item.ref.local_key, item.match_state),
+            )
+
+
+def _analysis_id(conn, blob_oid, parser_key) -> int:
+    row = conn.execute(
+        "SELECT analysis_id FROM blob_analysis WHERE blob_oid=? AND parser_key=?",
+        (blob_oid, parser_key),
     ).fetchone()
     if row:
         return row[0]
     conn.execute(
         "INSERT INTO blob_analysis(object_format, blob_oid, parser_key, status, "
         "analyzer_version) VALUES(?,?,?,?,?)",
-        ("sha1", blob_oid, spec_parser_key, "ok", "0.1"),
+        ("sha1", blob_oid, parser_key, "ok", "0.1"),
     )
-    cur = conn.execute(
-        "SELECT analysis_id FROM blob_analysis WHERE object_format=? AND blob_oid=? "
-        "AND parser_key=?",
-        ("sha1", blob_oid, spec_parser_key),
+    return conn.execute(
+        "SELECT analysis_id FROM blob_analysis WHERE blob_oid=? AND parser_key=?",
+        (blob_oid, parser_key),
+    ).fetchone()[0]
+
+
+def _write_events(conn, run_id, revision, events) -> None:
+    for ev in events:
+        old_id = (_resolution(conn, ev.old_ref) if ev.old_ref else None)
+        new_id = (_resolution(conn, ev.new_ref) if ev.new_ref else None)
+        conn.execute(
+            "INSERT INTO function_events(run_id, seq, event_no, lineage_id, "
+            "old_path, new_path, old_analysis_id, old_local_key, new_analysis_id, "
+            "new_local_key, flags_json, match_method, candidate_count, "
+            "structural_change) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (run_id, revision.seq, ev.event_no, ev.lineage_id,
+             ev.old_ref.path if ev.old_ref else None,
+             ev.new_ref.path if ev.new_ref else None,
+             old_id[0] if old_id else None, old_id[1] if old_id else None,
+             new_id[0] if new_id else None, new_id[1] if new_id else None,
+             json.dumps(list(ev.flags)), ev.match_method,
+             ev.candidate_count, None if ev.structural_change is None
+             else int(ev.structural_change)),
+        )
+
+
+def _resolution(conn, ref):
+    """解析 (analysis_id, local_key)；缺失的函数定义用占位补全，保证外键成立。"""
+    analysis_id = _analysis_id(conn, ref.blob_oid, ref.parser_key)
+    row = conn.execute(
+        "SELECT 1 FROM function_defs WHERE analysis_id=? AND local_key=?",
+        (analysis_id, ref.local_key),
+    ).fetchone()
+    if row is None:
+        conn.execute(
+            "INSERT INTO function_defs(analysis_id, local_key, qualified_name, "
+            "occurrence, start_line, end_line, signature, content_hash, struct_hash, "
+            "cc, depth, sloc, params, test_candidate) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (analysis_id, ref.local_key, ref.local_key, 1, -1, -1, "?",
+             "0" * 64, "0" * 64, 1, 0, 1, 0, 0),
+        )
+    return (analysis_id, ref.local_key)
+
+
+def _write_smells(conn, run_id, seq, smell_hits) -> None:
+    for hit in smell_hits:
+        conn.execute(
+            "INSERT INTO smell_hits(run_id, lineage_id, start_seq, rule_id, "
+            "threshold, observed) VALUES(?,?,?,?,?,?)",
+            (run_id, hit.lineage_id, seq, hit.rule_id, hit.threshold, hit.observed),
+        )
+
+
+def _write_facts(conn, run_id, revision, facts: ChangeFacts) -> None:
+    conn.execute(
+        "INSERT INTO change_summary(run_id, seq, S, T, source_churn, ast_complete, "
+        "structural_change, test_def_changed, is_merge) VALUES(?,?,?,?,?,?,?,?,?)",
+        (run_id, revision.seq, int(facts.S), int(facts.T), facts.source_churn,
+         int(facts.ast_complete),
+         None if facts.structural_change is None else int(facts.structural_change),
+         None if facts.test_def_changed is None else int(facts.test_def_changed),
+         int(facts.is_merge)),
     )
-    return cur.fetchone()[0]
+
+
+def _write_diagnostics(conn, run_id, revision, diagnostics) -> None:
+    for diag in diagnostics:
+        conn.execute(
+            "INSERT INTO diagnostics(run_id, seq, path, stage, code, reason, "
+            "affects_stats) VALUES(?,?,?,?,?,?,?)",
+            (run_id, revision.seq, diag.path, diag.stage, diag.code, diag.reason,
+             int(diag.affects_stats)),
+        )
+
+
+def active_at(run_id: str, ctx: RunContext, seq: int) -> dict:
+    """还原指定序号（左闭右开）的文件行与函数行。"""
+    conn = _connect(ctx.db_path)
+    try:
+        files = conn.execute(
+            "SELECT f.path, f.role, f.blob_oid, a.status, a.file_sloc "
+            "FROM file_intervals f LEFT JOIN blob_analysis a "
+            "ON f.analysis_id=a.analysis_id "
+            "WHERE f.run_id=? AND f.start_seq<=? AND "
+            "(f.end_seq IS NULL OR ?<f.end_seq) ORDER BY f.path",
+            (run_id, seq, seq),
+        ).fetchall()
+        functions = conn.execute(
+            "SELECT i.lineage_id, i.path, d.qualified_name, d.cc, d.sloc "
+            "FROM function_intervals AS i JOIN function_defs AS d "
+            "ON d.analysis_id=i.analysis_id AND d.local_key=i.local_key "
+            "WHERE i.run_id=? AND i.role='source' AND i.start_seq<=? AND "
+            "(i.end_seq IS NULL OR ?<i.end_seq) "
+            "ORDER BY i.path, d.qualified_name, i.lineage_id",
+            (run_id, seq, seq),
+        ).fetchall()
+        return {"files": files, "functions": functions}
+    finally:
+        conn.close()

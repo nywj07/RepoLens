@@ -30,6 +30,7 @@
 # Python environments, caches and build output
 .venv/
 venv/
+.venv312/
 pyenv/
 __pycache__/
 *.py[cod]
