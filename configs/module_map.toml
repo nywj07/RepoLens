@@ -1,0 +1,10 @@
+# C02 demo data only. These paths illustrate the override format and are not
+# evidence about the real Requests layout; replace them after reading the
+# frozen Git trees in C02.5.
+
+[requests.source]
+"requests/legacy_client.py" = "http.client"
+"src/requests/http/client.py" = "http.client"
+
+[requests.test]
+"tests/test_transport.py" = "http.client"
