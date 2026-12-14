@@ -1,0 +1,32 @@
+C03 月末质量与协同明细卡完成记录（2026-12-14）
+
+实现:
+  src/repolens/statistics/monthly.py
+    - monthly(reader, run_id, month, seq)：SLOC、CC 中位数/P90、高复杂度、
+      四类异味、解析率、CST 对齐、文档与注解覆盖
+    - group_rates(rows, keys)：按月份/规模/合并状态复算两个比率
+    - quantile / size_bucket
+  src/repolens/statistics/cochange.py
+    - cochange_rows(reader, spec)：25 列逐次明细，hit 字段与 SHA 回填
+  tests/fixtures/statistics/reader.py        内存 Reader 与函数/文件构造器
+  tests/unit/statistics/test_monthly.py      9 用例
+  tests/unit/statistics/test_groups.py       9 用例
+
+测试:
+  test_monthly.py: Ran 9 tests, OK, exit 0
+  test_groups.py:  Ran 9 tests, OK, exit 0
+  全量: Ran 124 tests, OK, exit 0
+
+关键结果:
+  [1,2,4,9] 中位数 3、P90 7.5
+  两个有效文件 + 一个失败文件 → 解析率 2/3
+  微仓四行: hit/not_applicable/censored/not_applicable，
+  同步率 1/3、Lag-3 1/1；C3 右删失 1 次
+
+提交/推送:
+  ff2c3aa feat(stats): 汇总月末质量与特征覆盖
+  0d88379 feat(stats): 加入同步率对照与样本排除表
+  远端 feat/c-m1 = 0d88379
+
+待输入:
+  本卡按手册使用内存 Reader；真实 Requests 月末快照需 B 的存储输出与 A06.4 基准包。

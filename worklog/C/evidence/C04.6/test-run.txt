@@ -1,0 +1,26 @@
+C04 七表与静态图卡完成记录（2026-12-14）
+
+实现:
+  src/repolens/reporting/tables.py
+    - TABLE_COLUMNS 七张表；export_tables(bundle, out_dir)
+    - 稳定主键排序、None 空单元格、布尔转 0/1、时间 ISO 8601
+  src/repolens/reporting/figures.py
+    - render_figures(bundle, out_dir)：SVG + 300 dpi PNG + 源 CSV
+    - 黑白线型/标记，缺失值断开（NaN）
+  experiments/cochange/requests.csv  合成 micro 样例（README 已注明）
+  tests/unit/reporting/test_tables.py  6 用例
+  tests/unit/reporting/test_figures.py 3 用例
+
+测试:
+  test_tables.py:  Ran 6 tests, OK, exit 0
+  test_figures.py: Ran 3 tests, OK, exit 0
+  全量: Ran 133 tests, OK, exit 0
+
+提交/推送:
+  1d0a5bb feat(reporting): 实现统一表头与稳定导出
+  ea03f1f test(reporting): 核对无界面制图和计数守恒
+  远端 feat/c-m1 = ea03f1f
+
+待输入:
+  C04.5 的 Requests 10 次提交核验需要 A06.4 基准包；当前 requests.csv 是合成样例，
+  不能用它签收 M2。C04.6 的真实导出/抽样结论也保持 pending。

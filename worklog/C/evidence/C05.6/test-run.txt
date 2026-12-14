@@ -1,0 +1,34 @@
+C05 跨项目对照与核验脚手架完成记录（2026-12-14）
+
+实现:
+  src/repolens/statistics/comparison.py
+    - compare(bundles, spec)：共同窗口、有效月份、全期与共同月子集两个口径、
+      两率分子分母、删失/无映射/缺失计数
+    - sample_starts(rows, seed, n)：按 lag3 状态分层、确定性抽样
+  experiments/cochange/audit.py
+    - audit_records / write_audit / CLI；独立核验列留空，等待冻结 Git 树
+  experiments/cochange/audit.csv  合成 micro 样例（3 条含源码行）
+  tests/unit/statistics/test_comparison.py  8 用例
+  tests/unit/statistics/test_audit.py       3 用例
+
+测试:
+  test_comparison.py: Ran 8 tests, OK, exit 0
+  test_audit.py:      Ran 3 tests, OK, exit 0
+  全量: Ran 144 tests, OK, exit 0
+
+覆盖率:
+  .\.venv\Scripts\python.exe -m coverage run --branch --source=src/repolens -m unittest discover -s tests
+  .\.venv\Scripts\python.exe -m coverage report -m
+  TOTAL 1241 statements, 38 missed, 470 branches, 48 partial, 95%
+  目标 80% 已满足（含 A 的 analysis/contracts/tracking）
+
+提交/推送:
+  2ea7e3f feat(stats): 实现跨项目同期对照
+  374d707 docs(rq3): 补充提交抽查脚本与合成样例
+  远端 feat/c-m1 = 374d707
+
+待输入:
+  C05.2 真实 Flask/Click 映射、C05.3 另外 20 次提交核验、C05.4/C05.5 三库对照
+  均需要 A07 的双库结果和冻结 Git 树。audit.csv 的 independent_*/verified 为空，
+  不能报告为通过。
+  验收测试 tests/acceptance/test_micro_repo.py 尚未由 A03 提供，M1 真实联调待输入。

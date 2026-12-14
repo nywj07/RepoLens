@@ -1,0 +1,23 @@
+C02 映射卡完成记录（2026-12-14）
+
+实现:
+  src/repolens/statistics/mapping.py
+    - resolve(repo, role, path, inventory, rules) -> Resolution
+    - pairs_for_step(start, step, inventory, rules) -> (pairs, unresolved)
+    - 显式覆盖 > 共享辅助跳过 > 最长根/完整模块名 > 扁平测试唯一末段
+  configs/module_map.toml  演示覆盖（非真实 Requests 结构）
+  tests/unit/statistics/test_mapping.py  16 用例
+
+测试:
+  .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/statistics -p test_mapping.py -v
+  Ran 16 tests, OK, exit 0
+  全量: Ran 106 tests, OK, exit 0
+
+提交/推送:
+  4aaad41 feat(stats): 支持显式覆盖与唯一路径回退
+  2068c57 test(stats): 固定命中时序和映射来源
+  git push origin feat/c-m1  exit 0；远端 SHA 2068c57
+
+待输入:
+  C02.5 的真实 Requests 路径依据需要 A06.4 的基准包与冻结 SHA；
+  当前 configs/module_map.toml 是演示数据，不能当作真实映射结论。

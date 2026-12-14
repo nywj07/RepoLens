@@ -105,3 +105,60 @@
   push: git push -u origin feat/c-m1  exit 0；远端 SHA c895f14
   evidence: worklog/C/evidence/C01.6/test-run.txt
   next: C02.1（M2）用字典模拟源码全集与父版本
+
+[2026-12-14] C02 映射卡完成
+  branch: feat/c-m1  sha: 2068c57
+  changed: src/repolens/statistics/mapping.py、configs/module_map.toml、
+           tests/unit/statistics/test_mapping.py
+  cmd: .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/statistics -p test_mapping.py -v
+  exit: 0
+  test: Ran 16, passed 16, failed 0, errors 0, skipped 0；全量 106/106
+  commits: 4aaad41 feat(stats): 支持显式覆盖与唯一路径回退
+           2068c57 test(stats): 固定命中时序和映射来源
+  push: feat/c-m1 -> 2068c57  exit 0
+  evidence: worklog/C/evidence/C02.5/test-run.txt
+  pending: 真实 Requests 映射依据待 A06.4
+  next: C03
+
+[2026-12-14] C03 月末质量与协同明细完成
+  branch: feat/c-m1  sha: 0d88379
+  changed: src/repolens/statistics/monthly.py、statistics/cochange.py（cochange_rows）、
+           tests/fixtures/statistics/reader.py、test_monthly.py、test_groups.py
+  cmd: test_monthly.py / test_groups.py
+  exit: 0
+  test: 各 9 项通过；全量 124/124
+  result: 中位数 3、P90 7.5；解析率 2/3；微仓同步率 1/3、Lag-3 1/1、删失 1
+  commits: ff2c3aa feat(stats): 汇总月末质量与特征覆盖
+           0d88379 feat(stats): 加入同步率对照与样本排除表
+  push: feat/c-m1 -> 0d88379  exit 0
+  evidence: worklog/C/evidence/C03.6/test-run.txt
+  pending: 真实 Requests 月末快照待 B/A06.4
+  next: C04
+
+[2026-12-14] C04 七表与静态图完成
+  branch: feat/c-m1  sha: ea03f1f
+  changed: src/repolens/reporting/tables.py、figures.py、
+           experiments/cochange/{README.md,requests.csv}、test_tables.py、test_figures.py
+  cmd: test_tables.py / test_figures.py
+  exit: 0
+  test: 6 + 3 项通过；全量 133/133
+  commits: 1d0a5bb feat(reporting): 实现统一表头与稳定导出
+           ea03f1f test(reporting): 核对无界面制图和计数守恒
+  push: feat/c-m1 -> ea03f1f  exit 0
+  evidence: worklog/C/evidence/C04.6/test-run.txt
+  pending: C04.5 的 Requests 10 条核验待 A06.4；requests.csv 是合成样例
+  next: C05
+
+[2026-12-14] C05 跨项目对照与核验脚手架完成
+  branch: feat/c-m1  sha: 374d707
+  changed: src/repolens/statistics/comparison.py、experiments/cochange/audit.py、
+           experiments/cochange/audit.csv、README、test_comparison.py、test_audit.py
+  cmd: test_comparison.py / test_audit.py；coverage run --branch --source=src/repolens -m unittest discover -s tests
+  exit: 0
+  test: 8 + 3 项通过；全量 144/144；分支覆盖率 95%
+  commits: 2ea7e3f feat(stats): 实现跨项目同期对照
+           374d707 docs(rq3): 补充提交抽查脚本与合成样例
+  push: feat/c-m1 -> 374d707  exit 0
+  evidence: worklog/C/evidence/C05.6/test-run.txt
+  pending: A07 双库结果；audit.csv 的 independent_*/verified 为空；M1 验收测试待 A03
+  next: 等 A06.4 / A07；不启动 Flask/Click 正式扩库

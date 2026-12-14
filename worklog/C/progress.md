@@ -4,46 +4,54 @@
 
 ## 当前状态
 
-- 当前编号：**C01 已完成**（M1 阶段 C 的任务全部完成）
-- 下一步：C02.1 用字典模拟源码全集与父版本（M2 起点）
-- C00.3 及维护轮（备份改名、主线同步、依赖安装）已完成
-- M1 窗口：12/12–12/15（今天 12/14）
+- **C01–C05 的代码与测试全部完成**（C02–C05 按手册先使用内存/合成数据）
+- M1 的 C 任务完成；M2/M3 的正式运行待上游输入
+- 下一步取决于上游：
+  - 等 A06.4 的 Requests 基准包 → 补 C02.5 真实映射依据、C04.5 的 10 条核验、Requests 正式运行
+  - 等 A07 的 Flask/Click 双库结果 → 补 C05.2 真实映射、C05.3 的 20 条核验、C05.4/C05.5 三库对照
+- M2 未签收前，不启动 Flask/Click 正式扩库
 
 ## 已完成
 
 - 2026-12-12 克隆仓库到 `D:\.aaa_Lesson_Homework\大三上\开源软件基础\RepoLens`
 - C00.1 仓库核对：分支、远端、工作区干净；`.gitignore` 已含 `/worklog/`；个人记录未被跟踪
 - C00.1 Git 身份：`<GitHub用户名> / <GitHub邮箱>`（仓库本地配置；上传备份时脱敏）
-- C00.2 Python 3.12.4；`.venv` 建好，coverage/pandas/matplotlib 安装成功
-- C00.3 功能分支 `feat/c-m1` 从 `origin/main` 创建
-- 2026-12-14 备份按新规范改名：目录 `RepoLens-backup_C`，分支 `backup_C`（旧拼写已废弃，未新建平行备份）
-- 2026-12-14 `git fetch` + `git merge --ff-only origin/main`：`feat/c-m1` 从 `c547b2a` 快进到 `360aa0e`
-- 2026-12-14 按 `requirements.lock` 安装依赖，并执行 `pip install -e .`（repolens 0.1.0.dev0）
-- 2026-12-14 基线单元测试：73 项全部通过（contracts/analysis/tracking），exit 0
-- 2026-12-14 C01.1：新增 `statistics/cochange.py` 入口 stub、`tests/fixtures/statistics/micro.csv` 四行投影、`tests/unit/statistics/test_lag.py`；固定同步率 1/3、Lag-3 1/1、删失 1 次的预期
-- 2026-12-14 C01.2：新增 `tests/fixtures/statistics/micro.py`，复用 contracts 的 B0–C4 内存 ChangeSet
-- 2026-12-14 C01.3–C01.5：实现 `classify`、`lag3`、`rate`、`audit`
-- 2026-12-14 C01.6：统计模块 17/17 通过；全量 90/90 通过；commit `d6e392a`、`c895f14`；已推送 `feat/c-m1`
+- C00.2 Python 3.12.4；`.venv` 建好，按 `requirements.lock` 安装依赖并 `pip install -e .`
+- C00.3 功能分支 `feat/c-m1`；备份改名 `RepoLens-backup_C` / `backup_C`
+- 2026-12-14 `feat/c-m1` 从 `c547b2a` 快进到 `360aa0e`（A 的 PR #2）
+- C01：`classify` / `lag3` / `rate` / `audit`、四行 micro 样例；17 用例；`d6e392a`、`c895f14`
+- C02：`mapping.py`（显式覆盖、共享辅助、最长根、唯一末段）、`configs/module_map.toml`；16 用例；`4aaad41`、`2068c57`
+- C03：`monthly.py`（SLOC、CC 中位数/P90、异味、解析率、CST 覆盖）、`cochange_rows` 25 列、`group_rates`；18 用例；`ff2c3aa`、`0d88379`
+- C04：`tables.py` 七表、`figures.py` SVG/PNG/图源、合成 `experiments/cochange/requests.csv`；9 用例；`1d0a5bb`、`ea03f1f`
+- C05：`comparison.py` 同期对照、`sample_starts`、`experiments/cochange/audit.py`、合成 `audit.csv`；11 用例；`2ea7e3f`、`374d707`
+- 全量测试：**144 项全部通过**，exit 0
+- 分支覆盖率：**95%**（1241 statements / 470 branches；目标 80%）
 
 ## 当前可用接口
 
-- `src/repolens/contracts/` 已提供 `models.py`、`ports.py`、`cochange.py`
-- `contracts/cochange.py` 定义 `COCHANGE_COLUMNS`、`COCHANGE_KEY`、`Rates`、`check_contributions`
-- `statistics/cochange.py` 已实现 `classify` / `lag3` / `rate` / `audit`，C01 测试 17/17 通过
+- `src/repolens/contracts/`：`models.py`、`ports.py`、`cochange.py`
+- `statistics/cochange.py`：`classify`、`lag3`、`rate`、`audit`、`cochange_rows`
+- `statistics/mapping.py`：`resolve`、`pairs_for_step`、`load_rules`
+- `statistics/monthly.py`：`monthly`、`group_rates`、`quantile`、`size_bucket`
+- `statistics/comparison.py`：`compare`、`sample_starts`
+- `reporting/tables.py`：`export_tables`；`reporting/figures.py`：`render_figures`
 
-## 未决项
+## 未决项（全部需要上游输入）
 
+- **A06.4 Requests 基准包缺失**：C02.5 的真实映射依据、C04.5 的 10 次提交核验、Requests 正式运行和 M2 签收都无法完成
+- **A07 Flask/Click 双库结果缺失**：C05.2 的真实映射、C05.3 的另外 20 次核验、C05.4/C05.5 三库对照无法完成
+- `tests/acceptance/test_micro_repo.py` 尚未由 A03 提供；M1 真实联调待输入
 - `feat/c-m1` 已推送，尚未创建 PR；等待 A 评审与合并
-- M2 的 C03/C04 需要 B 的 Requests 采集数据，当前未取得
-- 备份分支远端 SHA 见下一节（C01 记录同步后更新）
+- `experiments/cochange/requests.csv`、`audit.csv` 是合成样例，不能作为正式实验结论
 
 ## 正式交付
 
-- 状态：C01 已完成 → 已提交 `d6e392a`、`c895f14` → 已推送 `feat/c-m1` → 待创建 PR / 待合并
+- 状态：C01–C05 已完成 → 已提交并推送 `feat/c-m1`（远端 HEAD `374d707`）→ 待创建 PR / 待合并
 - PR 入口：https://github.com/nywj07/RepoLens/pull/new/feat/c-m1
+- 未创建 PR、未合并：按约束需本人/评审确认
 
 ## 个人备份
 
 - 目录：`D:\.aaa_Lesson_Homework\大三上\开源软件基础\RepoLens-backup_C`
-- 分支：`backup_C`，指向 `818901b`
-- 状态：本地已保存 → 已脱敏 → 已推送 → **远端 SHA 已核实**（`818901b`）
+- 分支：`backup_C`
+- 状态：C01–C05 记录待同步（本轮提交后更新远端 SHA）
