@@ -1,0 +1,37 @@
+C01.2–C01.6 完成记录（2026-12-14）
+
+实现:
+  src/repolens/statistics/cochange.py
+    - classify(changes)  -> (S, T)；跳过 mode_only，检查新旧两侧角色
+    - lag3(s, t, future) -> not_applicable / censored / hit / miss / unmapped
+    - rate(rows, prefix) -> (num, den, rate|None)
+    - audit(rows)        -> 复算 sync 与 lag3，校验键唯一、状态数与命中来源数
+  tests/fixtures/statistics/micro.py    复用 contracts 的 B0–C4 ChangeSet
+  tests/fixtures/statistics/micro.csv   四行固定投影
+  tests/unit/statistics/test_lag.py     17 个用例
+
+测试:
+  .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/statistics -p test_lag.py -v
+  Ran 17 tests, OK, exit 0
+
+  .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+  Ran 90 tests, OK, exit 0
+
+结果:
+  C1 hit / 距离 1 / heuristic
+  C2 not_applicable
+  C3 censored
+  C4 not_applicable
+  文件级同步率 1/3
+  结构修改口径 0/1（C3 是唯一结构变化且未同步）
+  Lag-3 1/1，右删失 1 次
+
+提交:
+  d6e392a feat(stats): 计算同步和三步窗口
+  c895f14 test(stats): 覆盖跨月与末尾删失
+
+推送:
+  git push -u origin feat/c-m1  exit 0
+  远端 refs/heads/feat/c-m1 = c895f14f2568eb711b92b9f40a0e78f3fb048f9b
+  PR 链接（尚未创建）:
+  https://github.com/nywj07/RepoLens/pull/new/feat/c-m1

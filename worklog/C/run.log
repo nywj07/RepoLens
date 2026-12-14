@@ -73,3 +73,35 @@
   note: GCM 浏览器与设备码在本机均失败，最终由用户在本机 cmd 以 PAT 在 Git 提示处完成认证；随后 push --dry-run 无提示通过，凭据已缓存
   evidence: worklog/C/evidence/2026-12-14-maintenance/backup-push.txt
   next: C01.1 先建测试文件，固定四行预期计数
+
+[2026-12-14] C01.1 四行预期与测试骨架
+  branch: feat/c-m1  sha: 360aa0e
+  changed: 新增 src/repolens/statistics/cochange.py（入口 stub）、
+           tests/fixtures/statistics/micro.csv（四行投影）、
+           tests/unit/statistics/test_lag.py（固定预期）
+  cmd: .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/statistics -p test_lag.py -v
+  exit: 1
+  test: Ran 11, passed 2, failed 0, errors 9, skipped 0
+  result: 四行顺序与贡献位用例通过；lag3/rate/audit 未实现，9 个用例按设计报 NotImplementedError
+  evidence: worklog/C/evidence/C01.1/test-run.txt
+  note: 本轮只做 C01.1；未提交，按 C01 卡结束统一提交
+  next: C01.2 把 B0–C4 四次变更装入内存
+
+[2026-12-14] C01.2–C01.6 完成 C01 卡
+  branch: feat/c-m1  sha: 360aa0e → d6e392a → c895f14
+  changed: src/repolens/statistics/cochange.py（实现 classify/lag3/rate/audit）、
+           tests/fixtures/statistics/micro.py（B0–C4 ChangeSet）、
+           tests/fixtures/statistics/micro.csv、tests/unit/statistics/test_lag.py（17 用例）
+  cmd: .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/statistics -p test_lag.py -v
+  exit: 0
+  test: Ran 17, passed 17, failed 0, errors 0, skipped 0
+  cmd: .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+  exit: 0
+  test: Ran 90, passed 90, failed 0, errors 0, skipped 0
+  result: C1 hit/d=1/heuristic；C2 not_applicable；C3 censored；C4 not_applicable；
+          同步率 1/3；结构修改口径 0/1；Lag-3 1/1；右删失 1
+  commits: d6e392a feat(stats): 计算同步和三步窗口
+           c895f14 test(stats): 覆盖跨月与末尾删失
+  push: git push -u origin feat/c-m1  exit 0；远端 SHA c895f14
+  evidence: worklog/C/evidence/C01.6/test-run.txt
+  next: C02.1（M2）用字典模拟源码全集与父版本

@@ -1,0 +1,26 @@
+C01.1 测试骨架与四行预期（2026-12-14）
+
+新增文件:
+  src/repolens/statistics/cochange.py      入口 stub（classify / lag3 / rate / audit）
+  tests/fixtures/statistics/micro.csv      四行固定投影（C1-C4）
+  tests/unit/statistics/test_lag.py        固定预期与 Lag-3 内核用例
+
+命令:
+  .\.venv\Scripts\python.exe -m unittest discover -s tests/unit/statistics -p test_lag.py -v
+
+结果:
+  Ran 11 tests in 0.005s
+  passed: 2（MicroSampleTests：四行顺序、贡献位）
+  failed: 0
+  errors: 9（NotImplementedError: C01.4 / C01.5）
+  skipped: 0
+  exit: 1
+
+说明:
+  本轮只做 C01.1（先固定预期），实现按手册留到：
+    C01.2 内存四行输入
+    C01.3 classify
+    C01.4 lag3
+    C01.5 rate / audit
+    C01.6 运行验收
+  因此 9 个用例当前按预期报 NotImplementedError，不代表实现错误。
