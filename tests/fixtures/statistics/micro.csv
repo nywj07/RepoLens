@@ -1,0 +1,5 @@
+seq,S,T,sync_num,sync_den,lag3_status,lag3_num,lag3_den,lag3_distance,lag3_mapping_source
+1,1,0,0,1,hit,1,1,1,heuristic
+2,1,1,1,1,not_applicable,0,0,,
+3,1,0,0,1,censored,0,0,,
+4,0,1,0,0,not_applicable,0,0,,
