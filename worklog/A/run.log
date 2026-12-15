@@ -1027,3 +1027,7 @@ print('cleanup OK')
 2026-12-16T01:03:05.2384300+08:00 A05.4 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A05.4/all.txt
 - 2026-12-16T01:03:20.5582268+08:00 A05.4 通过 30/51，feat(rq2): 锁定季度期初样本并按主线序号去重。unit 64/64 跳过0 all 171/173 跳过2，失败错误0。[证据](evidence/A05.4/all.txt) feat/a-m2 src/repolens/statistics/rq2.py tests/unit/statistics/test_rq2.py
 2026-12-16T01:03:28.9561437+08:00 A05.4 feat/a-m2 b0139575a27eec0cbd2fc835cd8d4b04f5f3c2b7 push verified
+2026-12-16T01:04:25.4385847+08:00 A05.5 .venv python -B -X utf8 -m unittest discover -s tests/unit/statistics -v exit=0 worklog/A/evidence/A05.5/unit.txt
+2026-12-16T01:04:35.1346098+08:00 A05.5 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A05.5/all.txt
+- 2026-12-16T01:04:52.7723448+08:00 A05.5 通过 31/51，feat(rq2): 分季度和长度层估计 Spearman 并记录排除原因。unit 66/66 跳过0 all 173/175 跳过2，失败错误0。[证据](evidence/A05.5/all.txt) feat/a-m2 src/repolens/statistics/rq2.py tests/unit/statistics/test_rq2.py
+2026-12-16T01:05:00.9132910+08:00 A05.5 feat/a-m2 0793e8d58625b71f4125d4c5aec6d349bf2d2ceb push verified
