@@ -25,3 +25,21 @@ class CrossFileInputs(unittest.TestCase):
         self.assertEqual(len(parsed(COPY)), 2)
         self.assertEqual(len(parsed(DUPLICATE)["a.py"].definitions), 2)
         self.assertEqual(parsed(GAP)["a.py"].status, "error")
+
+    def test_revision_indices(self):
+        from repolens.contracts import FileChange, FunctionRef
+        from repolens.tracking.events import RevisionIndex
+        from repolens.tracking.match import Previous
+        old = parsed(START)["a.py"]
+        new = parsed(MOVE)["b.py"]
+        fn, = old.definitions
+        ref = FunctionRef("a.py", old.blob_oid, old.parser_key, fn.local_key)
+        change = FileChange(1, "R", "a.py", "b.py", old.blob_oid, new.blob_oid,
+                            "source", "source", 1, 1, 80, False)
+        index = RevisionIndex()
+        index.collect(change, old, new, Previous({"a.py": 0}, {ref: ("F1", 0)}))
+        self.assertEqual(index.old.entries[ref].previous, ("F1", 0))
+        self.assertEqual(index.rename_scores, {("a.py", "b.py"): 80})
+        self.assertEqual(index.old.content[fn.content_hash][0].ref, ref)
+        self.assertEqual(index.new.structure[fn.struct_hash][0].ref.path, "b.py")
+        self.assertEqual(index.new.names["b.py", "scale"][0].fn, new.definitions[0])
