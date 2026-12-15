@@ -962,3 +962,9 @@ print('cleanup OK')
 2026-12-15T21:33:47.6246331+08:00 A03.4 2026-12-15T21:33:47.5937189+08:00 A03.4 通过，19/51。CLI 专项 5/5，本地 84 项通过 82 跳过 2，main 71af17b（C 374d707）+ B 5c4fdcd + A 隔离 195/195，失败错误均 0。五版四行、身份、合并及重复执行已核实。[证据](evidence/A03.4/probe.txt) tests/acceptance/test_micro_repo.py，.venv，CLI exit=0，重复调用按预期 exit=1。下一步 A03.5
 2026-12-15T21:34:21.8678840+08:00 A03.4 git add、diff --cached --check、commit、push、ls-remote exit=0 feat/a-m1 8c7460103189b32dc7bcca8de66f8ed2b3380759，未合并。
 2026-12-15T21:34:52.8539915+08:00 A03.4 备份 diff --cached --check 首次发现 combined.py 文件末尾空行，移除后复查。
+2026-12-15T21:35:03.8721793+08:00 A03.4 backup_A diff --cached --check、commit、push、ls-remote exit=0 4df0379ab7fcbd017fbef0a6a71fd1605b93f085 已核对。
+2026-12-15T21:36:39.4770740+08:00 A03.5 开始，忽略及跟踪检查通过，fetch/ls-remote exit=0，feat/a-m1 8c74601 main 71af17b B 5c4fdcd C 374d707 backup_A 4df0379
+2026-12-15T21:36:47.2838167+08:00 A03.5 .venv python -B -X utf8 worklog/A/evidence/A03.5/combined.py discover -s tests/acceptance -p test_micro_repo.py -v exit=0 worklog/A/evidence/A03.5/acceptance.txt
+2026-12-15T21:37:10.8077946+08:00 A03.5 .venv python -B -X utf8 worklog/A/evidence/A03.5/combined.py discover -s tests -v exit=0 worklog/A/evidence/A03.5/all.txt
+2026-12-15T21:37:35.0231199+08:00 A03.5 python -B worklog/A/evidence/A03.5/check.py exit=0
+2026-12-15T21:37:47.0357636+08:00 A03.5 A03.5 微仓验收通过，20/51。main 71af17b + B 5c4fdcd + C（已合入）+ A 8c74601。专项 11/11、全套 195/195，失败错误跳过均0。T02/T06 实跑，五版四行，单一身份，结构变化一次，同步 1/3、结构同步 0/1、Lag-3 1/1，删失 1。T01 月末、T11 中断恢复、T15 跨月、T16 全部边界未作完整端到端签收。功能分支已核对，无正式改动，待 PR。 证据 worklog/A/evidence/A03.5，下一步 A04.1
