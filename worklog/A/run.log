@@ -1048,3 +1048,7 @@ print('cleanup OK')
 2026-12-16T01:14:04.4564611+08:00 A06.1 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A06.1/all.txt
 - 2026-12-16T01:14:20.8448569+08:00 A06.1 通过 33/51，test(app): 隔离试跑和完整实验路径并检查缺失依赖。unit 12/14 跳过2 all 179/181 跳过2，失败错误0。[证据](evidence/A06.1/all.txt) feat/a-m2 src/repolens/app/study.py tests/acceptance/test_requests.py
 2026-12-16T01:14:28.8743976+08:00 A06.1 feat/a-m2 2a706b9f31bfee87f22dba8b664818d9d000722a push verified
+2026-12-16T01:15:58.0726042+08:00 A06.2 .venv python -B -X utf8 -m unittest discover -s tests/acceptance -v exit=0 worklog/A/evidence/A06.2/unit.txt
+2026-12-16T01:16:08.9432262+08:00 A06.2 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A06.2/all.txt
+- 2026-12-16T01:16:25.4133304+08:00 A06.2 通过 34/51，feat(cli): 校验研究配置并串联注册预检运行和导出端口。unit 16/18 跳过2 all 183/185 跳过2，失败错误0。[证据](evidence/A06.2/all.txt) feat/a-m2 src/repolens/app/study.py tests/acceptance/test_requests.py src/repolens/cli.py
+2026-12-16T01:16:33.7527469+08:00 A06.2 feat/a-m2 eb81c5fb261ec69d6b726bd90fd7b0f4e4e539a8 push verified

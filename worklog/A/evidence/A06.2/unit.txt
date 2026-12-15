@@ -1,0 +1,23 @@
+test_miner_order_and_bytes (test_micro_repo.AdapterTests.test_miner_order_and_bytes) ... ok
+test_store_replay_and_reader (test_micro_repo.AdapterTests.test_store_replay_and_reader) ... ok
+test_bad_arguments (test_micro_repo.CliTests.test_bad_arguments) ... ok
+test_help (test_micro_repo.CliTests.test_help) ... ok
+test_missing_configuration_produces_no_results (test_micro_repo.CliTests.test_missing_configuration_produces_no_results) ... ok
+test_real_merge (test_micro_repo.CliTests.test_real_merge) ... skipped 'Real CLI requires B mining/storage and C cochange'
+test_real_micro (test_micro_repo.CliTests.test_real_micro) ... skipped 'Real CLI requires B mining/storage and C cochange'
+test_order (test_micro_repo.PipelineTests.test_order) ... ok
+test_truncated_history_never_calls_statistics_window (test_micro_repo.PipelineTests.test_truncated_history_never_calls_statistics_window) ... ok
+test_window_boundaries (test_micro_repo.PipelineTests.test_window_boundaries) ... ok
+test_wrong_baseline_no_writes (test_micro_repo.PipelineTests.test_wrong_baseline_no_writes) ... ok
+test_block_trials_or_checkpoints (test_requests.CommandTests.test_block_trials_or_checkpoints) ... ok
+test_no_partial_side_effects (test_requests.CommandTests.test_no_partial_side_effects) ... ok
+test_order (test_requests.CommandTests.test_order) ... ok
+test_preflight_rejects_invalid_config (test_requests.CommandTests.test_preflight_rejects_invalid_config) ... ok
+test_identify_missing_ports_before_calling_any (test_requests.StudyInputs.test_identify_missing_ports_before_calling_any) ... ok
+test_invalid_inputs_never_create_files (test_requests.StudyInputs.test_invalid_inputs_never_create_files) ... ok
+test_no_shared_outputs (test_requests.StudyInputs.test_no_shared_outputs) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 2.096s
+
+OK (skipped=2)
