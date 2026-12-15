@@ -1031,3 +1031,13 @@ print('cleanup OK')
 2026-12-16T01:04:35.1346098+08:00 A05.5 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A05.5/all.txt
 - 2026-12-16T01:04:52.7723448+08:00 A05.5 通过 31/51，feat(rq2): 分季度和长度层估计 Spearman 并记录排除原因。unit 66/66 跳过0 all 173/175 跳过2，失败错误0。[证据](evidence/A05.5/all.txt) feat/a-m2 src/repolens/statistics/rq2.py tests/unit/statistics/test_rq2.py
 2026-12-16T01:05:00.9132910+08:00 A05.5 feat/a-m2 0793e8d58625b71f4125d4c5aec6d349bf2d2ceb push verified
+2026-12-16T01:05:46.4969894+08:00 A05.6 unittest discover -s tests/unit/tracking -p test_match.py -v exit=0
+2026-12-16T01:05:50.5087902+08:00 A05.6 unittest discover -s tests/unit/statistics -p test_rq2.py -v exit=0
+2026-12-16T01:06:02.2551572+08:00 A05.6 .venv python -B -X utf8 -m unittest discover -s tests/unit -v exit=0 worklog/A/evidence/A05.6/unit.txt
+2026-12-16T01:06:12.0714971+08:00 A05.6 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A05.6/all.txt
+2026-12-16T01:07:21.1194227+08:00 A05.6 combined.py d4953c6 discover -s tests -v exit=1
+2026-12-16T01:07:58.1206605+08:00 A05.6 218 项失败2，B d4953c6 真实夹具 if + or，cc-v1 应为3，A 内存夹具仅 if 仍为2。保留 real.txt。
+2026-12-16T01:08:56.9696489+08:00 A05.6 combined.py d4953c6 discover -s tests -v exit=0
+2026-12-16T01:09:18.8630744+08:00 A05.6 retry.txt 三方218/218，本地 unittest discover -s tests -v exit=0
+- 2026-12-16T01:09:39.1437268+08:00 A05.6 通过 32/51，test(rq2): 核验季度质量和一对一关系并对齐真实夹具短路计分。unit 167/167 跳过0 all 176/178 跳过2，失败错误0。[证据](evidence/A05.6/all.txt) feat/a-m2 tests/unit/tracking/test_cross_file.py tests/unit/statistics/test_rq2.py tests/acceptance/test_micro_repo.py
+2026-12-16T01:09:47.4221519+08:00 A05.6 feat/a-m2 a927a1d82e04a771765f76f927b884e95a73f9e0 push verified

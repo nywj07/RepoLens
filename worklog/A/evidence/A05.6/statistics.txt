@@ -1,0 +1,11 @@
+test_bad_start_never_borrows_previous_quarter (test_rq2.BoundaryTests.test_bad_start_never_borrows_previous_quarter) ... ok
+test_empty_quarter_reuses_baseline (test_rq2.BoundaryTests.test_empty_quarter_reuses_baseline) ... ok
+test_lock_start_and_count_distinct_changes (test_rq2.CohortTests.test_lock_start_and_count_distinct_changes) ... ok
+test_average_ranks_and_limits (test_rq2.CorrelationTests.test_average_ranks_and_limits) ... ok
+test_strata_and_isolation (test_rq2.CorrelationTests.test_strata_and_isolation) ... ok
+test_hand_count (test_rq2.QuarterInputs.test_hand_count) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.406s
+
+OK
