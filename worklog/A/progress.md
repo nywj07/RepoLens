@@ -9,7 +9,7 @@
 
 - 2026-12-13T17:43:50+08:00 · A00.1 通过：正式项目与个人记录隔离已核实。[证据](evidence/A00.1/checks.txt) · [日志](run.log)
 - 2026-12-13T17:47:55+08:00 · A00.2 待授权：Git 2.50.1.windows.1，项目 .venv 已建立，Python 3.12.4、pip 24.0 可用。相对路径启动失败后，已用完整路径验证隔离。安装请求执行前被拦截，六项依赖均未安装。[证据](evidence/A00.2/environment.txt) · [日志](run.log)
-- 2026-12-13T17:52:29+08:00 · A00.2 已完成授权范围内的 [Conda 只读盘点](evidence/A00.2/conda-inventory.txt)。发现 5 个环境，符合 Python 3.12 的 base 已有 4/6 项、env-3 已有 3/6 项，均不能直接满足手册要求。未安装、卸载或修改环境。
+- 2026-12-13T17:52:29+08:00 · A00.2 已完成授权范围内的 [Conda 只读盘点](evidence/A00.2/conda-inventory.txt)。发现 5 个环境，符合 Python 3.12 的 base 已有 4/6 项、noduleflow 已有 3/6 项，均不能直接满足手册要求。未安装、卸载或修改环境。
 - 2026-12-13T18:14:26+08:00 · A00.2 已选方案三：使用项目 .venv 和官方 PyPI。权限检查在安装前拦截，已核实目标依赖 0/6，未改动 Conda 环境。[证据](evidence/A00.2/environment.txt)
 - 2026-12-13T18:21:25+08:00 · A00.2 通过：明确授权后从官方 PyPI 安装到项目 .venv。Python 3.12.4、pip 24.0、Git 2.50.1.windows.1；pip check 通过，六项库实际导入、位置及基础功能检查 6/6 通过。[安装记录](evidence/A00.2/pip-install.txt) · [版本与验证](evidence/A00.2/verify.txt)
 - 2026-12-13T18:31:07+08:00 · A00.3 本地预检完成，分支与备份授权待确认。[证据](evidence/A00.3/checks.txt)
@@ -36,6 +36,8 @@
 - 2026-12-15T19:10:27.4479234+08:00 A03.3 PR #3 cbd27fe 复核，B 全套102/102，[真实回填](evidence/A03.3/real_b_cbd27fe.txt)通过，[重复回填与异常输入](evidence/A03.3/edge.txt)发现问题。
 - 2026-12-15T20:18:29.7979887+08:00 · A03.1 单独推送至 feat/a-m1 [e8e4266](https://github.com/nywj07/RepoLens/commit/e8e4266)，未合并。[隔离复测 78/78](evidence/A03.1/push-all.txt)。
 - 2026-12-15T20:26:06.1506207+08:00 · A03.2 单独推送至 feat/a-m1 [d2b9f3c](https://github.com/nywj07/RepoLens/commit/d2b9f3c)，未合并。[复测](evidence/A03.2/push-validation.txt)。
+- 2026-12-15T20:31:12.7965680+08:00 · 双分支远端已核实，feat/a-m1 d2b9f3c，backup_A dbed8f3（含 A03.3 待复测快照）。
+- 2026-12-15T20:36:46.8329722+08:00 A03.1、A03.2 [PR #5](https://github.com/nywj07/RepoLens/pull/5) 已合入 main 71af17b，保留 e8e4266、d2b9f3c。隔离复测合并前后均 151/151。[PR CI](https://github.com/nywj07/RepoLens/actions/runs/49540786651)、[主线 CI](https://github.com/nywj07/RepoLens/actions/runs/49541095963) 通过。A03.3 等 B 修正。
 - 恢复位置：A03.3 复测 B 的 reason 幂等、行 run_id 和命中 SHA 距离校验。
 - 正式交付：feat/a-m1 已推送 eb04a31、ff9c258，[PR #1](https://github.com/nywj07/RepoLens/pull/1) 已合并至 main，[99d9075](https://github.com/nywj07/RepoLens/commit/99d9075a3d8393d8f4af4fcc747d6600a37fecb4)。2026-12-13T20:15:29.5502730+08:00 本地 29/29，[主线 CI](https://github.com/nywj07/RepoLens/actions/runs/49108130724) 通过。
 - 个人备份：原摘要见 [c9364f4](https://github.com/nywj07/RepoLens/commit/c9364f4)，A00–A02 已补齐至 [backup_A](https://github.com/nywj07/RepoLens/tree/backup_A)，独立目录为同级 RepoLens-backup_A。
