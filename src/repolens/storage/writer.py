@@ -425,7 +425,11 @@ def save_lag(run_id: str, rows, ctx: RunContext) -> None:
     try:
         conn.execute("BEGIN IMMEDIATE")
         _run_exists(conn, run_id)
-        _validate_rows(rows)
+        if ctx.run_id != run_id:
+            raise WriteConsistencyError(
+                f"RunContext.run_id（{ctx.run_id}）与调用参数 run_id（{run_id}）不一致"
+            )
+        _validate_rows(run_id, rows)
         for row in rows:
             seq = _to_positive_int(row["seq"], "seq")
             sha = row["sha"]
@@ -465,7 +469,7 @@ def _check_sha(sha) -> None:
         raise WriteConsistencyError(f"非法提交 SHA 字符：{sha!r}")
 
 
-def _validate_rows(rows) -> None:
+def _validate_rows(run_id: str, rows) -> None:
     if not isinstance(rows, (list, tuple)) or not rows:
         raise WriteConsistencyError("rows 必须是非空记录列表")
     seen_check = {}
@@ -474,6 +478,15 @@ def _validate_rows(rows) -> None:
             raise WriteConsistencyError(f"行不是记录：{row!r}")
         if "seq" not in row or "sha" not in row:
             raise WriteConsistencyError("行缺少 seq 或 sha 字段")
+        # 每条记录必须携带与目标运行一致的 run_id，禁止跨运行写入。
+        row_run = row.get("run_id")
+        if row_run is None:
+            raise WriteConsistencyError(f"行缺少 run_id：seq={row.get('seq')!r}")
+        if row_run != run_id:
+            raise WriteConsistencyError(
+                f"行 run_id（{row_run!r}）与目标 run_id（{run_id}）不一致，"
+                f"拒绝跨运行写入"
+            )
         seq = _to_positive_int(row["seq"], "seq")
         if seq in seen_check:
             raise WriteConsistencyError(f"重复 seq：{seq}")
@@ -514,8 +527,28 @@ def _validate_lag_fields(status, row) -> None:
                 )
 
 
+def _target_sha_for_hit(conn, run_id: str, seq: int, status: str,
+                        distance, match_sha) -> None:
+    """对 hit 记录核对目标版本 SHA：target_seq = seq + distance。"""
+    target_seq = seq + distance
+    row = conn.execute(
+        "SELECT sha FROM revisions WHERE run_id=? AND seq=?",
+        (run_id, target_seq),
+    ).fetchone()
+    if row is None:
+        raise WriteConsistencyError(
+            f"hit 目标版本不存在：seq {seq} 距离 {distance} 指向 "
+            f"seq {target_seq}，run {run_id} 无此版本"
+        )
+    if row[0] != match_sha:
+        raise WriteConsistencyError(
+            f"hit 命中 SHA 不一致：seq {seq} 距离 {distance} 指向 "
+            f"seq {target_seq} 的 SHA {row[0]}，输入 {match_sha}"
+        )
+
+
 def _backfill_row(conn, run_id: str, seq: int, sha: str, row: dict) -> None:
-    """定位非基线 change_summary，核对 SHA 后写入 lag3 字段与 reason。"""
+    """定位非基线 change_summary，核对 SHA 与目标版本后写入 lag3 字段。"""
     rec = conn.execute(
         "SELECT is_baseline, sha FROM revisions WHERE run_id=? AND seq=?",
         (run_id, seq),
@@ -541,6 +574,9 @@ def _backfill_row(conn, run_id: str, seq: int, sha: str, row: dict) -> None:
         _note_reason(conn, run_id, seq, summary[0], explicit=None)
         return
     _validate_lag_fields(status, row)
+    if status == "hit":
+        _target_sha_for_hit(conn, run_id, seq, status,
+                            row["lag3_distance"], row["lag3_match_sha"])
     values = {
         "lag3_status": status,
         "lag3_distance": row.get("lag3_distance"),
@@ -563,17 +599,37 @@ def _backfill_row(conn, run_id: str, seq: int, sha: str, row: dict) -> None:
     )
 
 
-def _note_reason(conn, run_id, seq, existing_reason, explicit) -> None:
-    """把 Lag-3 标记合并进 reason：保留已有诊断，只追加 [lag3] 一次。"""
-    tag = _REASON_TAG
+def _split_reason(existing_reason) -> list[str]:
+    """把已有 reason 拆成有序片段，去空并去掉末尾重复的 [lag3]。"""
     parts = list(existing_reason.split("+")) if existing_reason else []
     pieces = [p for p in parts if p]
-    if explicit is not None and explicit and explicit not in pieces:
-        # 放最后：C 的 hit 用 "hit+sync_den=0" 之类，追加即可。
-        pieces.append(explicit)
-    if tag not in pieces:
-        pieces.append(tag)
+    # 幂等保护：旧实现可能在末尾重复追加多个 [lag3]，合并为只剩一个。
+    if pieces and pieces[-1] == _REASON_TAG:
+        # 保留最后一个 [lag3]；去掉其前紧邻的重复 [lag3]。
+        cleaned = []
+        for p in pieces:
+            if p == _REASON_TAG and cleaned and cleaned[-1] == _REASON_TAG:
+                continue
+            cleaned.append(p)
+        pieces = cleaned
+    return pieces
+
+
+def _note_reason(conn, run_id, seq, existing_reason, explicit) -> None:
+    """把 Lag-3 标记合并进 reason：保留已有诊断，只追加一次。"""
+    tag = _REASON_TAG
+    pieces = _split_reason(existing_reason)
+
+    def _add_unique(p: str) -> None:
+        if p and p not in pieces:
+            pieces.append(p)
+
+    if explicit is not None and explicit:
+        for p in str(explicit).split("+"):
+            _add_unique(p)
+    _add_unique(tag)  # 天然只出现一次
+    joined = "+".join(pieces)
     conn.execute(
         "UPDATE change_summary SET reason=? WHERE run_id=? AND seq=?",
-        ("+".join(pieces) or None, run_id, seq),
+        (joined or None, run_id, seq),
     )
