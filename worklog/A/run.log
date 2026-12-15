@@ -1003,3 +1003,6 @@ print('cleanup OK')
 2026-12-16T00:49:22.4368405+08:00 A04.6 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A04.6/all.txt
 - 2026-12-16T00:49:36.0983773+08:00 A04.6 通过 26/51，test(analysis): 验证 LibCST 解析失败保留 AST 与未知值。unit 44/44 跳过0 all 163/165 跳过2，失败错误0。[证据](evidence/A04.6/all.txt) feat/a-m2 tests/unit/analysis/test_cst_features.py
 2026-12-16T00:49:42.7008586+08:00 A04.6 feat/a-m2 d2f6496e22ec171902756e6f8129f4b113796db0 push verified
+2026-12-16T00:49:49.4284631+08:00 A04.6 backup_A dc6b32413c67506914fbb23bbf955eaf48417bb7 verified battery=0.5
+2026-12-16T00:51:38.4320186+08:00 A04.6 main 160e177 unittest discover -s tests -v exit=0
+- 2026-12-16T00:52:34.4606687+08:00 PR #8 已合并至 main 160e177ee7f6bb62702c566980db32e015c3915e，PR CI 49594282487、主线 CI 49594561930 成功。本地复测见 worklog/A/evidence/A04.6/main.txt。未合并计数 0。
