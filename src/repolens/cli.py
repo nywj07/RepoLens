@@ -72,6 +72,17 @@ def _run_micro(config: Path, repo_id):
     if spec["start_utc"] >= spec["end_utc"]:
         raise ValueError("invalid study window")
     miner = MinerImpl(RunContext(repo_path=path, object_format=spec["object_format"]))
+    if not hasattr(writer, "save_lag"):
+        raise RuntimeError("storage.save_lag is not connected")
     ctx = writer.open_run(spec)
-    store = SimpleNamespace(apply_revision=partial(writer.apply_revision, ctx=ctx))
+
+    def source_paths_at(run_id, seq):
+        active = writer.active_at(run_id=run_id, ctx=ctx, seq=seq)
+        return tuple(row[0] for row in active["files"] if row[1] == "source")
+
+    store = SimpleNamespace(
+        apply_revision=partial(writer.apply_revision, ctx=ctx),
+        source_paths_at=source_paths_at,
+        save_lag=partial(writer.save_lag, ctx=ctx),
+    )
     return run_pipeline(spec, miner, store, cochange)

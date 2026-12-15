@@ -194,7 +194,22 @@ class PipelineTests(unittest.TestCase):
                 calls.append(("classify", changes.revision.seq))
                 return False, True
 
+            @staticmethod
+            def CochangeSpec(run_id, repo):
+                return run_id
+
+            @staticmethod
+            def cochange_rows(reader, run_id):
+                calls.append(("window", len(reader.changes(run_id))))
+                for row in reader.changes(run_id):
+                    rev = row.changes.revision
+                    yield dict(run_id=run_id, seq=rev.seq, sha=rev.sha,
+                               sync_num=0, sync_den=0, lag3_num=0, lag3_den=0)
+
         class Store(MemoryStore):
+            def save_lag(self, run_id, rows):
+                calls.append(("save", len(rows)))
+
             def apply_revision(self, run_id, delta):
                 calls.append(("write", delta.changes.revision.seq))
                 super().apply_revision(run_id, delta)
@@ -205,7 +220,7 @@ class PipelineTests(unittest.TestCase):
         store = Store()
         self.assertEqual(run_pipeline(spec, MicroMiner(), store, Stats()), "micro")
         self.assertEqual(calls, [("write", 0)] + [
-            (op, seq) for seq in range(1, 5) for op in ("classify", "write")])
+            (op, seq) for seq in range(1, 5) for op in ("classify", "write")] + [("window", 4), ("save", 4)])
         self.assertTrue(all(not row.facts.S and row.facts.T for row in store.changes("micro")))
 
     def test_wrong_baseline_no_writes(self):
@@ -215,3 +230,42 @@ class PipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "baseline"):
             run_pipeline(dict(run_id="micro", baseline_sha="f" * 40), MicroMiner(), store, None)
         self.assertFalse(store.deltas)
+
+    def test_window_boundaries(self):
+        from repolens.app.pipeline import run_pipeline
+
+        rows = micro_contract()
+        spec = dict(run_id="micro", repo_id="micro", baseline_sha=rows[0].revision.sha,
+                    tip=rows[-1].revision.sha, start_utc=1672531200, end_utc=1672790400)
+
+        class Stats:
+            @staticmethod
+            def classify(changes):
+                return True, False
+
+        store = MemoryStore()
+        with self.assertRaisesRegex(ValueError, "outside study window"):
+            run_pipeline(spec, MicroMiner(), store, Stats())
+        self.assertEqual(store.read_checkpoint("micro"), 3)
+        spec["start_utc"] = rows[0].revision.bucket_time.timestamp()
+        store = MemoryStore()
+        with self.assertRaisesRegex(ValueError, "outside study window"):
+            run_pipeline(spec, MicroMiner(), store, Stats())
+        self.assertFalse(store.deltas)
+
+    def test_truncated_history_never_calls_statistics_window(self):
+        from repolens.app.pipeline import run_pipeline
+        from unittest.mock import Mock
+
+        changes = micro_contract()
+        spec = dict(run_id="micro", repo_id="micro", baseline_sha=changes[0].revision.sha,
+                    tip=changes[-1].revision.sha)
+        miner = MicroMiner()
+        miner.iter_changes = lambda spec: iter(changes[:-1])
+        stats = Mock()
+        stats.classify.return_value = (True, False)
+        store = MemoryStore()
+        with self.assertRaisesRegex(ValueError, "incomplete history"):
+            run_pipeline(spec, miner, store, stats)
+        self.assertEqual(store.read_checkpoint("micro"), 3)
+        stats.cochange_rows.assert_not_called()
