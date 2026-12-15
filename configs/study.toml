@@ -1,0 +1,42 @@
+[study]
+id = "python-evolution-2023-2025"
+start_utc = "2023-01-01T00:00:00Z"
+end_utc = "2026-01-01T00:00:00Z"
+history = "first_parent"
+timezone = "UTC"
+snapshot = "month_end"
+
+[analysis]
+metric_version = "cc-v1"
+matching = "exact"
+max_blob_bytes = 2097152
+min_parse_ratio = 0.95
+exclude_dirs = ["vendor", "vendored", "build", ".venv", "__pycache__"]
+
+[analysis.libcst]
+enabled = true
+scope = "month_end_source"
+feature_version = "docs-types-v1"
+features = ["docstring", "signature_annotations"]
+
+[cochange]
+lag_k = 3
+window_policy = "complete_only"
+mapping_strategy = "explicit_then_heuristic"
+mapping_rule_version = "path-v1"
+test_name_prefixes = ["test_"]
+test_name_suffixes = ["_test"]
+allow_unique_basename = true
+shared_test_globs = ["**/conftest.py", "tests/helpers/**"]
+
+[thresholds]
+sloc = 50
+params = 5
+depth = 4
+cc = 10
+
+[[repositories]]
+id = "requests"
+ref = "HEAD"
+source_roots = ["requests/", "src/requests/"]
+test_roots = ["tests/"]

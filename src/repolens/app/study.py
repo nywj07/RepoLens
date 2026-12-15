@@ -67,31 +67,45 @@ def load_config(path):
                 roots.append(parts)
     mapping = cfg["cochange"].get("module_map")
     if mapping is not None:
+        if Path(mapping).is_absolute() or ".." in Path(mapping).parts:
+            raise ValueError("expected relative module map")
         with (path.parent / mapping).open("rb") as stream:
             cfg["effective_map"] = tomllib.load(stream)
+        for rules in cfg["effective_map"].values():
+            if not isinstance(rules, dict) or set(rules) - {"source", "test"}:
+                raise ValueError("invalid mapping sections")
+            if set(rules.get("source", {})) & set(rules.get("test", {})):
+                raise ValueError("conflicting module map paths")
     return cfg
 
 
 def dispatch(args, ports=None):
     if ports is None:
-        ports = {}
+        from .preflight import preflight, register
+        ports = {"register": register, "preflight": lambda *values: preflight(values)}
+        if args.command in ("run", "export"):
+            from importlib.util import find_spec
+            if find_spec("repolens.storage") and find_spec("repolens.storage.study"):
+                from repolens.storage.study import study_ports
+                ports.update(study_ports())
     if args.command == "register":
         run_paths(".", "local", args.repo)
         require_ports(ports, "register")
         return ports["register"](args.repo, args.path.resolve())
     if args.command == "export":
         require_ports(ports, "completed", "export")
-        record = ports["completed"](args.study, args.repo)
-        if not record or record["status"] != "complete" or record.get("limit") is not None:
-            raise ValueError("export requires a completed full run")
-        return ports["export"](record, args.out)
+        from .bundle import export_study
+        return export_study(args.study, args.out, completed=ports["completed"],
+                            export=ports["export"], repo_id=args.repo)
     cfg = load_config(args.config)
     selected = [r for r in cfg["repositories"] if args.repo is None or r["id"] == args.repo]
     if not selected:
         raise ValueError("unknown repository")
     check_only = args.command == "preflight"
-    required = ("preflight",) if check_only else (
-        "preflight", "git", "store", "reader", "statistics", "finish")
+    required = ("preflight",)
+    if not check_only:
+        required += (("git", "open_run", "finish") if "open_run" in ports else
+                     ("git", "store", "reader", "statistics", "finish"))
     require_ports(ports, *required)
     results = []
     for repo in selected:
@@ -102,6 +116,11 @@ def dispatch(args, ports=None):
             results.append(str(spec))
             continue
         stream = ports["git"](spec)
+        if "open_run" in ports:
+            from .bundle import run
+            results.append(run(dict(spec, miner=stream, config=cfg, db_path=paths.database,
+                                    open_run=ports["open_run"], finish=ports["finish"])))
+            continue
         run_id = ports["store"](spec, stream)
         reader = ports["reader"](run_id)
         stats = ports["statistics"](spec, reader)

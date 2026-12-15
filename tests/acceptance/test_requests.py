@@ -68,7 +68,14 @@ test_roots=["tests/"]
             self.ports[name] = lambda *args, key=name: self.calls.append(key) or (
                 {"status":"complete"} if key == "completed" else key)
         self.study = ["--config", str(self.cfg), "--repo", "requests"]
-        self.export = ["export", "--study", "sample", "--repo", "requests", "--out", "out"]
+        self.export = ["export", "--study", "sample", "--repo", "requests", "--out", str(self.root)]
+
+        def export(record, directory):
+            from repolens.contracts import COCHANGE_COLUMNS
+            self.calls.append("export")
+            (directory / "cochange.csv").write_text(",".join(COCHANGE_COLUMNS), encoding="utf-8")
+            return ["cochange.csv"]
+        self.ports["export"] = export
 
     def invoke(self, *args):
         from contextlib import redirect_stderr, redirect_stdout
@@ -103,3 +110,87 @@ test_roots=["tests/"]
             self.cfg.write_text(original.replace(before, after), encoding="utf-8")
             self.assertEqual(self.invoke("run", *self.study)[0], 1)
         self.assertEqual(self.calls, [])
+
+
+class StudyPipeline(TestCase):
+    def test_months_checkpoint_and_lag(self):
+        from dataclasses import replace
+        from datetime import datetime, UTC
+        from tests.acceptance.test_micro_repo import MemoryStore, MicroMiner
+        from tests.fixtures.contracts import micro_contract
+        from repolens.app.bundle import StudyRun
+        from repolens.app.study import load_config
+        from repolens.app.preflight import _digest
+        from repolens.analysis.cst_features import CST_KEY
+        from repolens.analysis.parser import ParserRules
+
+        class Store(MemoryStore):
+            def __init__(self):
+                super().__init__()
+                self.months, self.cache, self.lag = {}, {}, []
+
+            def read_checkpoint(self, run_id):
+                return len(self.deltas)-1
+
+            def revision_sha(self, run_id, seq):
+                return self.deltas[seq].changes.revision.sha
+
+            def save_cst(self, key, features, status):
+                if key in self.cache:
+                    raise AssertionError("duplicate parse")
+                self.cache[key] = (status, features)
+
+            def get_blob(self, key):
+                return self.cache.get(key)
+
+            def snapshot_inputs(self, run_id, seq):
+                snap = super().snapshot_inputs(run_id, seq)
+                defs = [f for _, features in self.cache.values() for f in features]
+                return replace(snap, functions=tuple(
+                    replace(item, cst=next((f for f in defs if f.local_key == item.definition.local_key), None))
+                    for item in snap.functions))
+
+            def save_month(self, run_id, rows):
+                for row in rows:
+                    self.months[row["month"]] = row
+
+            def save_lag(self, run_id, rows):
+                if len(self.months) != 3:
+                    raise AssertionError("premature Lag-3")
+                self.lag = rows
+
+        cfg = load_config(Path(__file__).resolve().parents[2] / "configs/study.toml")
+        chain = [c.revision.sha for c in micro_contract()]
+        spec = dict(run_id=micro_contract()[0].revision.run_id, repo_id="requests",
+                    object_format="sha1", baseline_sha=chain[0], tip=chain[-1],
+                    start_utc=datetime(2023,1,1,tzinfo=UTC).timestamp(),
+                    end_utc=datetime(2023,4,1,tzinfo=UTC).timestamp(),
+                    change_count=4, chain_digest=_digest(chain), config_digest=_digest(cfg),
+                    cst_key=CST_KEY, parser_key=ParserRules().parser_key)
+        store = Store()
+        for replay in range(2):
+            study = StudyRun(spec, cfg, MicroMiner(), store, store)
+            self.assertEqual(study.execute(), spec["run_id"])
+            self.assertEqual(len(store.deltas), 5)
+            self.assertEqual(len(store.cache), 1)
+            self.assertEqual(list(store.months), ["2023-01", "2023-02", "2023-03"])
+            self.assertEqual([r["lag3_status"] for r in store.lag],
+                             ["hit", "not_applicable", "censored", "not_applicable"])
+            data, strata = study.quarterly()
+            self.assertEqual(data[0].modifications, 1)
+            self.assertEqual(len(strata), 5)
+        with self.assertRaisesRegex(ValueError, "frozen"):
+            StudyRun(dict(spec, config_digest="other"), cfg, MicroMiner(), store, store)
+        with self.assertRaisesRegex(ValueError, "history"):
+            StudyRun(dict(spec, chain_digest="other"), cfg, MicroMiner(), store, store).execute()
+
+    def test_exact_export_header(self):
+        from repolens.app.bundle import check_export
+        from repolens.contracts import COCHANGE_COLUMNS
+        root = Path(self.enterContext(TemporaryDirectory()))
+        path = root / "cochange.csv"
+        path.write_text(",".join(COCHANGE_COLUMNS), encoding="utf-8")
+        check_export(root)
+        path.write_text(",".join(reversed(COCHANGE_COLUMNS)), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            check_export(root)
