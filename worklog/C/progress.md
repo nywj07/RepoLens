@@ -27,6 +27,7 @@
 - 全量测试：**144 项全部通过**，exit 0
 - 分支覆盖率：**95%**（1241 statements / 470 branches；目标 80%）
 - 2026-12-15 检查 B 更新：`feat/b-m1` 到 `922e88d`（已合 `main`、适配 contracts）。临时 worktree 合并 C+B：无冲突，**158/158 测试通过**；用 B 的真实 B0–C4 微仓 + `MinerImpl` 跑 C 的 `cochange_rows`，得到 hit/not_applicable/censored/not_applicable、同步率 1/3、Lag-3 1/1，符合预期；发现 `FileChange.added/deleted` 为 None 导致 `source_churn` 为空
+- 2026-12-15 复查 B 再次更新：`feat/b-m1` 到 `cbd27fe`（storage 支持 Lag-3 事务回填）；临时 worktree 合并 C+B：无冲突，**173/173 测试通过**；added/deleted 与 Reader 仍未补，main/A03/A06.4 未变
 
 ## 当前可用接口
 
@@ -57,4 +58,4 @@
 
 - 目录：`D:\.aaa_Lesson_Homework\大三上\开源软件基础\RepoLens-backup_C`
 - 分支：`backup_C`
-- 状态：C01–C05 记录已同步，远端 `backup_C` = `f49e2a8`（本地新增本行后，下一次备份会追上）
+- 状态：已同步，远端 `backup_C` = `f7ae81b`（本地新增本行后，下一次备份会追上）

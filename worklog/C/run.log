@@ -181,3 +181,13 @@
   finding: B 的 FileChange.added/deleted 为 None → source_churn 为空；B 尚无 Reader
   evidence: worklog/C/evidence/2026-12-15-integration-check.txt
   next: 等 A03 / A06.4；提醒 B 补增删量与 Reader
+
+[2026-12-15] 复查 B 再次更新（无正式分支改动）
+  branch: feat/c-m1  sha: 374d707
+  cmd: git fetch；临时 worktree 合并 origin/feat/c-m1 + origin/feat/b-m1(cbd27fe)；unittest discover -s tests
+  exit: 0
+  test: Ran 173, passed 173, failed 0, errors 0, skipped 0
+  result: B 新增 cbd27fe feat(storage): 支持 Lag-3 统计结果事务性回填；合并无冲突
+  note: added/deleted 仍为 None；Reader 仍未实现；main/A03/A06.4 未变
+  evidence: worklog/C/evidence/2026-12-15-integration-check.txt
+  next: 等 A03 / A06.4

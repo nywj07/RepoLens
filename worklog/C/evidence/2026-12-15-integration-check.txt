@@ -29,3 +29,13 @@
 
 结论:
   B 的 M1 代码与 C 的代码可合并、测试全绿；M1 真实验收仍等 A03，M2 真实运行仍等 A06.4。
+
+[2026-12-15 后续更新]
+  feat/b-m1: 922e88d -> cbd27fe
+  cbd27fe feat(storage): 支持 Lag-3 统计结果事务性回填
+    新增 storage/writer.py 的 Lag-3 回填逻辑与 tests/integration/storage/test_save_lag.py
+  临时 worktree 重新合并 origin/feat/c-m1(374d707) + origin/feat/b-m1(cbd27fe):
+    无冲突；全量 Ran 173 tests in 42.825s, OK, exit 0
+  复查: FileChange.added/deleted 仍为 None（B03 待补）；Reader 仍未实现（B04 待做）
+  main / feat/a-m1 / A03 验收测试 / A06.4 基准包均未变化
+  临时 worktree 和临时分支已清理，正式分支仍为 feat/c-m1 374d707
