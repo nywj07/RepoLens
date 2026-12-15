@@ -97,3 +97,53 @@ def rows(reader, spec):
                                bisect_left(times, end) + 1))
         start = end
     return result
+
+
+@dataclass(frozen=True)
+class CorrelationRow:
+    run_id: str
+    repo_id: str
+    quarter: str
+    stratum: str
+    n: int
+    rho: float | None
+    reason: str | None
+    exclusions: dict[str, int]
+
+
+def estimate(pairs, complete=True):
+    from scipy.stats import spearmanr
+    n = len(pairs)
+    if not complete or any(x is None or y is None for x, y in pairs):
+        return n, None, "incomplete"
+    if n < 30:
+        return n, None, "n_lt_30"
+    x, y = zip(*pairs)
+    if len(set(x)) == 1 or len(set(y)) == 1:
+        return n, None, "constant"
+    return n, float(spearmanr(x, y, nan_policy="raise").statistic), None
+
+
+def summary(rows):
+    """Report each run independently, including empty length strata."""
+    from collections import Counter, defaultdict
+    groups = defaultdict(list)
+    for row in rows:
+        groups[row.run_id, row.repo_id, row.quarter].append(row)
+    result = []
+    for key, cohort in sorted(groups.items()):
+        if len({r.lineage_id for r in cohort}) != len(cohort):
+            raise ValueError("duplicate quarterly identity")
+        strata = {"all": cohort, "1-10": [], "11-30": [], "31-60": [], "61+": []}
+        for row in cohort:
+            n = row.start_sloc
+            if n is not None:
+                label = "1-10" if n <= 10 else "11-30" if n <= 30 else "31-60" if n <= 60 else "61+"
+                strata[label].append(row)
+        quality = not any(r.reason == "start_quality" for r in cohort)
+        for label, group in strata.items():
+            complete = quality and all(r.complete for r in group)
+            excluded = Counter(r.reason for r in group if not r.included)
+            pairs = [(r.start_cc, r.modifications) for r in group if r.included]
+            result.append(CorrelationRow(*key, label, *estimate(pairs, complete), dict(excluded)))
+    return result

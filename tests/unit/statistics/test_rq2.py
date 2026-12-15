@@ -84,3 +84,33 @@ class CohortTests(unittest.TestCase):
         self.assertEqual(first["copy"].reason, "added")
         self.assertTrue(second["copy"].included)
         self.assertEqual(second["zero"].sequences, (5,))
+
+
+class CorrelationTests(unittest.TestCase):
+    def test_average_ranks_and_limits(self):
+        from repolens.statistics.rq2 import estimate
+        pairs = [(i//3+1, i//3) for i in range(30)]
+        self.assertAlmostEqual(estimate(pairs)[1], 1)
+        self.assertEqual(estimate(pairs[:-1]), (29, None, "n_lt_30"))
+        self.assertEqual(estimate([(1,i) for i in range(30)])[2], "constant")
+        self.assertEqual(estimate([(i,0) for i in range(30)])[2], "constant")
+        self.assertEqual(estimate(pairs, False)[2], "incomplete")
+        self.assertEqual(estimate(pairs + [(None, 1)])[2], "incomplete")
+
+    def test_strata_and_isolation(self):
+        from dataclasses import replace
+        from repolens.statistics.rq2 import QuarterRow, summary
+        sample = [QuarterRow("r", "a", "2024Q1", str(i), 31-i, 10, "m", "m.py",
+                             tuple(range(i)), True, None) for i in range(30)]
+        for n in (11, 30, 31, 60, 61):
+            sample.append(replace(sample[0], start_sloc=n, lineage_id=f"n{n}"))
+        sample.append(replace(sample[0], lineage_id="gone", included=False, reason="deleted"))
+        other = [replace(sample[0], quarter="2024Q2"), replace(sample[0], repo_id="b")]
+        result = summary(sample + other)
+        self.assertEqual(len(result), 15)
+        self.assertEqual([r.n for r in result[:5]], [35,30,2,2,1])
+        self.assertAlmostEqual(result[1].rho, -1)
+        self.assertEqual(result[1].exclusions, {"deleted": 1})
+        self.assertTrue(all(r.reason == "n_lt_30" for r in result[2:]))
+        sample[0] = replace(sample[0], complete=False)
+        self.assertEqual(summary(sample)[1].reason, "incomplete")
