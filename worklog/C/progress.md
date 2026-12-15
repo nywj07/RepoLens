@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-- **C01–C05 已合并至 main**（PR #4，合并提交 `615b9d9`）；本地在 `main` 且已同步
+- **C01–C05 已合并至 main**（PR #4）；当前 `main` = `482d7f3`（A 的 PR #5、#6 已合入，含 app/CLI 和 A03 验收测试）；本地在 `main` 且已同步
 - **C01–C05 的代码与测试全部完成**（C02–C05 按手册先使用内存/合成数据）
 - M1 的 C 任务完成；M2/M3 的正式运行待上游输入
 - 下一步取决于上游：
@@ -30,6 +30,7 @@
 - 2026-12-15 检查 B 更新：`feat/b-m1` 到 `922e88d`（已合 `main`、适配 contracts）。临时 worktree 合并 C+B：无冲突，**158/158 测试通过**；用 B 的真实 B0–C4 微仓 + `MinerImpl` 跑 C 的 `cochange_rows`，得到 hit/not_applicable/censored/not_applicable、同步率 1/3、Lag-3 1/1，符合预期；发现 `FileChange.added/deleted` 为 None 导致 `source_churn` 为空
 - 2026-12-15 复查 B 再次更新：`feat/b-m1` 到 `cbd27fe`（storage 支持 Lag-3 事务回填）；临时 worktree 合并 C+B：无冲突，**173/173 测试通过**；added/deleted 与 Reader 仍未补，main/A03/A06.4 未变
 - 2026-12-15 正式交付：`feat/c-m1`（374d707，10 提交，22 文件）→ PR #4 → 合并至 main（`615b9d9`）；PR CI 与 main CI 均 success；合并前后本地各跑 144/144 测试通过
+- 2026-12-15 A 更新：main 到 `482d7f3`（PR #5/#6：CLI、app、Lag-3 回填、A03 验收测试）；本地同步后 155 测试 OK（2 skipped）。B 到 `d4953c6`。临时 worktree 合并 main+B：**195/195 测试通过，验收 11/11 全过（含真实微仓与合并 CLI）**；临时 worktree 已清理
 
 ## 当前可用接口
 
@@ -44,8 +45,8 @@
 
 - **A06.4 Requests 基准包缺失**：C02.5 的真实映射依据、C04.5 的 10 次提交核验、Requests 正式运行和 M2 签收都无法完成
 - **A07 Flask/Click 双库结果缺失**：C05.2 的真实映射、C05.3 的另外 20 次核验、C05.4/C05.5 三库对照无法完成
-- `tests/acceptance/test_micro_repo.py` 尚未由 A03 提供；M1 真实联调待输入
-- B 的 `feat/b-m1` 已更新到 `cbd27fe` 但尚未合并到 `main`；B 分支还没有 Reader 实现（B04），C 的正式读取仍需等待
+- `tests/acceptance/test_micro_repo.py` 已到 main（A03），但真实 CLI 用例在 main 上因子进程缺少 B 代码而跳过 2 项；临时合入 B 分支后验收 11/11 通过
+- B 的 `feat/b-m1` 已更新到 `d4953c6` 但尚未合并到 `main`，等待 A 评审/合并；B 分支还没有 Reader 实现（B04），C 的正式读取仍需等待
 - B 的 `FileChange.added/deleted` 目前为 None，`source_churn` 无法计算；需 B 补齐或 app 层组装 ChangeFacts 时计算
 - `experiments/cochange/requests.csv`、`audit.csv` 是合成样例，不能作为正式实验结论
 
@@ -61,4 +62,4 @@
 
 - 目录：`D:\.aaa_Lesson_Homework\大三上\开源软件基础\RepoLens-backup_C`
 - 分支：`backup_C`
-- 状态：已同步，远端 `backup_C` = `f7ae81b`（本地新增本行后，下一次备份会追上）
+- 状态：已同步，远端 `backup_C` = `6db26c4`（本地新增本行后，下一次备份会追上）

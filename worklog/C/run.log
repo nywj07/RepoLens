@@ -201,5 +201,17 @@
   CI: PR tests success（run 49535759550/job 152511498488）；main tests success（run 49536210090/job 152513046934）
   post-merge: 本地 main 同步 615b9d9；全量测试 144/144 OK
   evidence: worklog/C/evidence/2026-12-15-delivery/delivery.txt
-  backup: 本轮同步中（推完后核对 SHA）
+  backup: 已同步 backup_C = 6db26c4f9ae9753a7c85229d125a630d7f192080（远端一致）
   next: 等 A03 / A06.4 / A07；不启动 Flask/Click 正式扩库
+
+[2026-12-15] 检查 A/B 更新并做 M1 真实验收联调
+  branch: main  sha: 482d7f3（本地已同步；A 的 PR #5/#6）
+  cmd: git fetch；unittest discover -s tests -v；tests/acceptance/test_micro_repo.py
+  test(main): Ran 155, OK (skipped=2), exit 0；验收 11 OK (skipped=2)
+  cmd(临时 worktree 合并 origin/feat/b-m1 d4953c6):
+       unittest discover -s tests；acceptance test_micro_repo.py -v
+  test(merged): Ran 195 in 94.694s, OK, exit 0；验收 11/11 OK, exit 0（真实微仓/合并 CLI 通过）
+  result: 合入 B 后 M1 真实验收可全绿；main 上跳过 2 项因 B 未合入
+  note: B 的 added/deleted 仍为 None；Reader 仍缺（B04）；A06.4/A07 未出现；临时 worktree 已清理
+  evidence: worklog/C/evidence/2026-12-15-a03-integration.txt
+  next: 等 A 合并 feat/b-m1；等 A06.4/A07

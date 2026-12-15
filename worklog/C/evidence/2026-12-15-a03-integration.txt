@@ -1,0 +1,37 @@
+2026-12-15 A/B 更新检查与 M1 真实验收联调（只读/临时 worktree）
+
+远端更新:
+  main: 615b9d9 -> 482d7f3（A 合入 PR #5、#6）
+    e8e4266 feat(cli): 建立命令行入口及微型仓库联调测试环境
+    d2b9f3c feat(app): 接入 Git 采集、函数追踪、变更分类与 SQLite 写入
+    a385894 feat(app): 校验研究窗口并在完整主线写入后回填 Lag-3
+    8c74601 test(acceptance): 验证真实微仓 CLI、SQLite 原始行与合并计数
+  feat/b-m1: cbd27fe -> d4953c6（合并 origin/main；5c4fdcd 修正 Lag-3 回填幂等/run_id/距离校验）
+  backup_A: 194926b -> abc8f12
+  feat/c-m1: 374d707 未变
+
+本地 main 同步 482d7f3 后:
+  python -m unittest discover -s tests -v
+    Ran 155 tests, OK (skipped=2), exit 0
+  跳过原因: Real CLI requires B mining/storage and C cochange（B 尚未合入 main）
+  tests/acceptance/test_micro_repo.py: Ran 11, OK (skipped=2)
+
+临时 worktree 合并 origin/main(482d7f3) + origin/feat/b-m1(d4953c6):
+  全量: Ran 195 tests in 94.694s, OK, exit 0
+  验收: Ran 11 tests in 33.168s, OK, exit 0（无跳过）
+    test_real_micro ... ok
+    test_real_merge ... ok
+  真实微仓结果符合预期:
+    seq1 hit d=1 heuristic；seq2 not_applicable；seq3 censored；seq4 not_applicable
+    SQLite revisions/function_intervals/PRAGMA foreign_key_check 均通过
+  测试环境说明: 临时副本用复制主 venv site-packages + editable pth 指向 worktree src；
+  检查后已删除临时 worktree 与临时分支，正式仓库仍在 main 482d7f3
+
+复查:
+  B 的 FileChange.added/deleted 仍为 None（源码 mining/history.py:237,254）
+  B 仍无 Reader 实现（B04 未交付）
+  A06.4 Requests 基准包、A07 双库结果还未出现
+
+结论:
+  M1 真实微仓验收在合入 B 分支后可全绿（195/195、验收 11/11）；
+  当前 main 上真实 CLI 用例因子进程 B 代码未合入而跳过，等待 A 合并 feat/b-m1。
