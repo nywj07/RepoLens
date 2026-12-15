@@ -1,4 +1,8 @@
-"""A03 entry point checks and test-only adapters. No Git/SQLite acceptance yet."""
+"""A03 CLI checks, pipeline adapters and real Git/SQLite acceptance."""
+
+from contextlib import closing
+import os
+import sqlite3
 
 from dataclasses import replace
 from pathlib import Path
@@ -147,11 +151,110 @@ def invoke_cli(workdir, *args):
     )
 
 
+requires_team = unittest.skipUnless(
+    all(find_spec(f"repolens.{module}") for module in
+        ("mining.history", "storage.writer", "statistics.cochange")),
+    "Real CLI requires B mining/storage and C cochange",
+)
+
+
 class CliTests(unittest.TestCase):
     def setUp(self):
         root = Path(__file__).resolve().parents[2] / "tmp"
         root.mkdir(exist_ok=True)
         self.workdir = Path(self.enterContext(TemporaryDirectory(dir=root, prefix="微仓 ")))
+
+    @requires_team
+    def test_real_micro(self):
+        self.check_history(merge=False)
+
+    @requires_team
+    def test_real_merge(self):
+        self.check_history(merge=True)
+
+    def check_history(self, merge):
+        from tests.fixtures.git.build import build_micro_repo
+
+        repo = self.workdir / "micro"
+        ids = build_micro_repo(str(repo))
+
+        def git(*args):
+            return subprocess.check_output(["git", *args], cwd=repo, text=True,
+                                           env=dict(os.environ, GIT_AUTHOR_DATE="2023-01-05T12:00:00Z",
+                                                    GIT_COMMITTER_DATE="2023-01-05T12:00:00Z")).strip()
+
+        if merge:
+            # Merge the two side commits C3 and C4 into C2 in one first-parent step.
+            ids["M"] = git("-c", "user.name=Fixture", "-c", "user.email=test@example.com",
+                           "commit-tree", "HEAD^{tree}", "-p", ids["C2"], "-p", ids["C4"],
+                           "-m", "merge")
+        tip = ids["M" if merge else "C4"]
+        config = self.workdir / "study.toml"
+        config.write_text(f"""[study]
+id="test"
+run_id="probe"
+db_path="out.db"
+start_utc="2023-01-01T00:00:00Z"
+end_utc="2023-02-01T00:00:00Z"
+[[repositories]]
+id="micro"
+path="micro"
+ref="{tip}"
+baseline_sha="{ids['B0']}"
+""", encoding="utf-8")
+        args = ("run", "--config", config.name, "--repo", "micro")
+        result = invoke_cli(self.workdir, *args)
+        print(ids, result.returncode, repr(result.stdout), repr(result.stderr))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.strip(), "probe")
+        db = self.enterContext(closing(sqlite3.connect(
+            (self.workdir / "out.db").as_uri() + "?mode=ro", uri=True)))
+
+        def query(sql, *params):
+            rows = db.execute(sql, params).fetchall()
+            print(rows)
+            return rows
+
+        chain = [ids[k] for k in (("B0", "C1", "C2", "M") if merge
+                                  else ("B0", "C1", "C2", "C3", "C4"))]
+        self.assertEqual(query("SELECT seq,sha,first_parent FROM revisions "
+                               "WHERE run_id='probe' ORDER BY seq"),
+                         [(i, sha, chain[i-1] if i else None) for i, sha in enumerate(chain)])
+        self.assertEqual(query("PRAGMA foreign_key_check"), [])
+        rows = query("SELECT seq,S,T,structural_change,is_merge,lag3_status,lag3_distance,"
+                     "lag3_match_sha,lag3_mapping_source FROM change_summary "
+                     "WHERE run_id='probe' ORDER BY seq")
+        if merge:
+            self.assertEqual([row[:5] for row in rows],
+                             [(1,1,0,0,0), (2,1,1,0,0), (3,1,1,1,1)])
+        else:
+            self.assertEqual(rows, [
+                (1, 1, 0, 0, 0, "hit", 1, ids["C2"], "heuristic"),
+                (2, 1, 1, 0, 0, "not_applicable", None, None, None),
+                (3, 1, 0, 1, 0, "censored", None, None, None),
+                (4, 0, 1, 0, 0, "not_applicable", None, None, None),
+            ])
+        for seq in range(len(chain)):
+            active = query("SELECT lineage_id,qualified_name,cc FROM function_intervals "
+                           "JOIN function_defs USING(analysis_id,local_key) "
+                           "WHERE run_id='probe' AND role='source' AND start_seq<=? "
+                           "AND (end_seq IS NULL OR end_seq>?)", seq, seq)
+            self.assertEqual(len(active), 1)
+            if seq == 0:
+                identity = active[0][0]
+            self.assertEqual(active[0], (identity, "total" if seq < 2 else "subtotal",
+                                         1 if seq < 3 else 2))
+        events = "SELECT * FROM function_events WHERE run_id='probe' ORDER BY seq,event_no"
+        before = db.execute(events).fetchall()
+        self.assertEqual(query("SELECT seq FROM function_events WHERE run_id='probe' "
+                               "AND lineage_id=? AND structural_change=1", identity), [(3,)])
+        retry = invoke_cli(self.workdir, *args)
+        print(retry.returncode, repr(retry.stdout), repr(retry.stderr))
+        self.assertEqual(retry.returncode, 1)
+        self.assertIn("fresh external database", retry.stderr)
+        self.assertEqual(db.execute(events).fetchall(), before)
+        self.assertEqual(git("rev-parse", "HEAD"), ids["C4"])
+        self.assertEqual(git("status", "--porcelain"), "")
 
     def test_help(self):
         for args in (("--help",), ("run", "--help")):
