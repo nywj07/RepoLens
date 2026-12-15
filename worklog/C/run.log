@@ -191,3 +191,15 @@
   note: added/deleted 仍为 None；Reader 仍未实现；main/A03/A06.4 未变
   evidence: worklog/C/evidence/2026-12-15-integration-check.txt
   next: 等 A03 / A06.4
+
+[2026-12-15] 正式交付 PR #4 合并至 main
+  branch: feat/c-m1  sha: 374d707（10 提交，22 文件，+2209）
+  precheck: origin/main 360aa0e；工作区干净；无 merge/rebase；worklog 未进入历史
+  tests(before): Python 3.12.4；pip check OK；unittest 144/144 OK；statistics 62；reporting 9；coverage 95%
+  PR: #4 https://github.com/nywj07/RepoLens/pull/4
+  merge: merge commit；merged=True；main SHA 615b9d94d86528979c248eace65311a185bd1ef8
+  CI: PR tests success（run 49535759550/job 152511498488）；main tests success（run 49536210090/job 152513046934）
+  post-merge: 本地 main 同步 615b9d9；全量测试 144/144 OK
+  evidence: worklog/C/evidence/2026-12-15-delivery/delivery.txt
+  backup: 本轮同步中（推完后核对 SHA）
+  next: 等 A03 / A06.4 / A07；不启动 Flask/Click 正式扩库

@@ -1,9 +1,10 @@
 # C 进度记录
 
-最后更新：2026-12-14
+最后更新：2026-12-15
 
 ## 当前状态
 
+- **C01–C05 已合并至 main**（PR #4，合并提交 `615b9d9`）；本地在 `main` 且已同步
 - **C01–C05 的代码与测试全部完成**（C02–C05 按手册先使用内存/合成数据）
 - M1 的 C 任务完成；M2/M3 的正式运行待上游输入
 - 下一步取决于上游：
@@ -28,6 +29,7 @@
 - 分支覆盖率：**95%**（1241 statements / 470 branches；目标 80%）
 - 2026-12-15 检查 B 更新：`feat/b-m1` 到 `922e88d`（已合 `main`、适配 contracts）。临时 worktree 合并 C+B：无冲突，**158/158 测试通过**；用 B 的真实 B0–C4 微仓 + `MinerImpl` 跑 C 的 `cochange_rows`，得到 hit/not_applicable/censored/not_applicable、同步率 1/3、Lag-3 1/1，符合预期；发现 `FileChange.added/deleted` 为 None 导致 `source_churn` 为空
 - 2026-12-15 复查 B 再次更新：`feat/b-m1` 到 `cbd27fe`（storage 支持 Lag-3 事务回填）；临时 worktree 合并 C+B：无冲突，**173/173 测试通过**；added/deleted 与 Reader 仍未补，main/A03/A06.4 未变
+- 2026-12-15 正式交付：`feat/c-m1`（374d707，10 提交，22 文件）→ PR #4 → 合并至 main（`615b9d9`）；PR CI 与 main CI 均 success；合并前后本地各跑 144/144 测试通过
 
 ## 当前可用接口
 
@@ -43,16 +45,17 @@
 - **A06.4 Requests 基准包缺失**：C02.5 的真实映射依据、C04.5 的 10 次提交核验、Requests 正式运行和 M2 签收都无法完成
 - **A07 Flask/Click 双库结果缺失**：C05.2 的真实映射、C05.3 的另外 20 次核验、C05.4/C05.5 三库对照无法完成
 - `tests/acceptance/test_micro_repo.py` 尚未由 A03 提供；M1 真实联调待输入
-- B 的 `feat/b-m1` 已更新到 `922e88d` 但尚未合并到 `main`；B 分支还没有 Reader 实现（B04），C 的正式读取仍需等待
+- B 的 `feat/b-m1` 已更新到 `cbd27fe` 但尚未合并到 `main`；B 分支还没有 Reader 实现（B04），C 的正式读取仍需等待
 - B 的 `FileChange.added/deleted` 目前为 None，`source_churn` 无法计算；需 B 补齐或 app 层组装 ChangeFacts 时计算
-- `feat/c-m1` 已推送，尚未创建 PR；等待 A 评审与合并
 - `experiments/cochange/requests.csv`、`audit.csv` 是合成样例，不能作为正式实验结论
 
 ## 正式交付
 
-- 状态：C01–C05 已完成 → 已提交并推送 `feat/c-m1`（远端 HEAD `374d707`）→ 待创建 PR / 待合并
-- PR 入口：https://github.com/nywj07/RepoLens/pull/new/feat/c-m1
-- 未创建 PR、未合并：按约束需本人/评审确认
+- 状态：**已合并入 main** —— PR #4（feat/c-m1 → main），合并提交 `615b9d94d86528979c248eace65311a185bd1ef8`
+- PR：https://github.com/nywj07/RepoLens/pull/4 （merged=True，merge commit）
+- PR CI：tests success；main CI：tests success（run 49536210090 / job 152513046934）
+- 合并后本地 main 已同步 `615b9d9`，全量测试 144/144 通过
+- 证据：`worklog/C/evidence/2026-12-15-delivery/delivery.txt`
 
 ## 个人备份
 

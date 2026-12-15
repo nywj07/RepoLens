@@ -1,0 +1,49 @@
+C 正式交付记录（2026-12-15）
+
+交付范围（任务卡）:
+  C01 四行微仓统计、C02 路径映射、C03 月末质量与协同明细、
+  C04 七表与黑白静态图、C05 跨项目对照与抽样核验脚手架
+  功能分支: feat/c-m1
+  分支 HEAD: 374d707c112e901b96092b6bd654cf9ef463bc71
+  提交数: 10（d6e392a..374d707）
+  文件数: 22（全部为正式代码、测试、配置、脱敏样例/脚本；无 worklog/个人资料）
+  diff: origin/main...feat/c-m1 = 22 files changed, 2209 insertions(+)
+
+执行前检查:
+  origin/main 合并前: 360aa0eb8c3715465bca00f675892e725faa18f9
+  工作区干净；无进行中的 merge/rebase；worklog 未进入分支历史
+
+测试（合并前，项目 .venv）:
+  Python 3.12.4
+  python -m pip check: No broken requirements found. (exit 0)
+  python -m unittest discover -s tests -v:
+    Ran 144 tests, OK
+    passed 144, failed 0, errors 0, skipped 0, exit 0
+  tests/unit/statistics: Ran 62 tests, OK
+  tests/unit/reporting: Ran 9 tests, OK
+  分支覆盖率 95%（1241 statements / 470 branches）
+
+PR 与合并:
+  PR #4: https://github.com/nywj07/RepoLens/pull/4
+  标题: feat(stats,reporting): 实现 C01–C05 统计、映射、导出与跨项目对照
+  状态: merged=True, merged_at=2026-12-15T12:06:57Z
+  合并方式: merge commit
+  main 合并后 SHA: 615b9d94d86528979c248eace65311a185bd1ef8
+  PR 检查: tests completed success（run 49535759550 / job 152511498488）
+  合并前 main 未变化（仍为 360aa0e），PR mergeable_state=clean
+
+合并后验证:
+  git fetch origin; git switch main; git merge --ff-only origin/main
+  本地 HEAD = 615b9d94d86528979c248eace65311a185bd1ef8
+  Python 3.12.4; pip check exit 0
+  python -m unittest discover -s tests -v: Ran 144 tests, OK, exit 0
+  main GitHub Actions: tests completed success
+    https://github.com/nywj07/RepoLens/actions/runs/49536210090/job/152513046934
+    completed_at 2026-12-15T12:08:06Z
+
+尚未完成（不声明为真实验收通过）:
+  - tests/acceptance/test_micro_repo.py（A03）尚未提供
+  - C02.5 真实 Requests 映射、C04.5 的 10 条核验待 A06.4 基准包
+  - C05.2–C05.5 真实映射、20 条核验、三库对照待 A07 双库结果
+  - experiments/cochange/requests.csv、audit.csv 为已标注的合成样例
+  - B 的 FileChange.added/deleted 待 B03 补齐；Reader 待 B04
