@@ -1,0 +1,479 @@
+2026-12-13T21:37:35.7514827+08:00 A02 11 份文件与已验证快照逐字节一致。仅交付 feat/a-m1，PR 暂不合并。
+2026-12-13T21:37:36.7154275+08:00 [exit=0] .venv\Scripts\python.exe -m pip check
+No broken requirements found.
+2026-12-13T21:37:37.0333085+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests -v
+test_doc_presence_and_literal_value (unit.analysis.test_fingerprint.FingerprintTests.test_doc_presence_and_literal_value) ... ok
+test_five_pairs (unit.analysis.test_fingerprint.FingerprintTests.test_five_pairs) ... ok
+test_location_and_occurrence_not_hashed (unit.analysis.test_fingerprint.FingerprintTests.test_location_and_occurrence_not_hashed) ... ok
+test_nested_async_shell (unit.analysis.test_fingerprint.FingerprintTests.test_nested_async_shell) ... ok
+test_original_tree_is_unchanged (unit.analysis.test_fingerprint.FingerprintTests.test_original_tree_is_unchanged) ... ok
+test_positions_and_comments (unit.analysis.test_fingerprint.FingerprintTests.test_positions_and_comments) ... ok
+test_public_result_and_cache (unit.analysis.test_fingerprint.FingerprintTests.test_public_result_and_cache) ... ok
+test_reference_digests (unit.analysis.test_fingerprint.FingerprintTests.test_reference_digests) ... ok
+test_rename_does_not_rewrite_references_or_strings (unit.analysis.test_fingerprint.FingerprintTests.test_rename_does_not_rewrite_references_or_strings) ... ok
+test_semantic_changes_are_visible (unit.analysis.test_fingerprint.FingerprintTests.test_semantic_changes_are_visible) ... ok
+test_branch_chain_and_nested_else (unit.analysis.test_micro_metrics.MicroMetricTests.test_branch_chain_and_nested_else) ... ok
+test_class_body_excluded_from_outer (unit.analysis.test_micro_metrics.MicroMetricTests.test_class_body_excluded_from_outer) ... ok
+test_docstrings_and_real_code (unit.analysis.test_micro_metrics.MicroMetricTests.test_docstrings_and_real_code) ... ok
+test_micro_history (unit.analysis.test_micro_metrics.MicroMetricTests.test_micro_history) ... ok
+test_multiline_decorator_belongs_to_neither_function (unit.analysis.test_micro_metrics.MicroMetricTests.test_multiline_decorator_belongs_to_neither_function) ... ok
+test_nested_scopes_and_decorators (unit.analysis.test_micro_metrics.MicroMetricTests.test_nested_scopes_and_decorators) ... ok
+test_only_if_in_micro_version (unit.analysis.test_micro_metrics.MicroMetricTests.test_only_if_in_micro_version) ... ok
+test_receivers_and_argument_kinds (unit.analysis.test_micro_metrics.MicroMetricTests.test_receivers_and_argument_kinds) ... ok
+test_unicode_and_shared_lines (unit.analysis.test_micro_metrics.MicroMetricTests.test_unicode_and_shared_lines) ... ok
+test_unknown_file_size_vs_zero (unit.analysis.test_micro_metrics.MicroMetricTests.test_unknown_file_size_vs_zero) ... ok
+test_class_in_function_and_local_in_method (unit.analysis.test_parser.ByteParserTests.test_class_in_function_and_local_in_method) ... ok
+test_decorated_async_method (unit.analysis.test_parser.ByteParserTests.test_decorated_async_method) ... ok
+test_encoding_cookie_and_bom (unit.analysis.test_parser.ByteParserTests.test_encoding_cookie_and_bom) ... ok
+test_encoding_failures (unit.analysis.test_parser.ByteParserTests.test_encoding_failures) ... ok
+test_repeated_scopes (unit.analysis.test_parser.ByteParserTests.test_repeated_scopes) ... ok
+test_size_boundary_and_cache (unit.analysis.test_parser.ByteParserTests.test_size_boundary_and_cache) ... ok
+test_static_only (unit.analysis.test_parser.ByteParserTests.test_static_only) ... ok
+test_valid_empty_is_not_failure (unit.analysis.test_parser.ByteParserTests.test_valid_empty_is_not_failure) ... ok
+test_invalid_source_has_syntax_error_on_first_line (unit.analysis.test_parser.SourceFixtureTests.test_invalid_source_has_syntax_error_on_first_line) ... ok
+test_only_docstring_changes (unit.analysis.test_parser.SourceFixtureTests.test_only_docstring_changes) ... ok
+test_only_function_name_changes (unit.analysis.test_parser.SourceFixtureTests.test_only_function_name_changes) ... ok
+test_only_inner_implementation_changes (unit.analysis.test_parser.SourceFixtureTests.test_only_inner_implementation_changes) ... ok
+test_only_numeric_constant_changes (unit.analysis.test_parser.SourceFixtureTests.test_only_numeric_constant_changes) ... ok
+test_only_spaces_change (unit.analysis.test_parser.SourceFixtureTests.test_only_spaces_change) ... ok
+test_csv_layout_and_key (unit.contracts.test_io.ExportTests.test_csv_layout_and_key) ... ok
+test_csv_recount (unit.contracts.test_io.ExportTests.test_csv_recount) ... ok
+test_invalid_contributions (unit.contracts.test_io.ExportTests.test_invalid_contributions) ... ok
+test_zero_denominators (unit.contracts.test_io.ExportTests.test_zero_denominators) ... ok
+test_baseline_has_no_summary (unit.contracts.test_io.StorageContractTests.test_baseline_has_no_summary) ... ok
+test_interval_updates (unit.contracts.test_io.StorageContractTests.test_interval_updates) ... ok
+test_public_refs_and_extensions (unit.contracts.test_io.StorageContractTests.test_public_refs_and_extensions) ... ok
+test_reader_signatures (unit.contracts.test_io.StorageContractTests.test_reader_signatures) ... ok
+test_snapshot_alignment (unit.contracts.test_io.StorageContractTests.test_snapshot_alignment) ... ok
+test_summary_required_before_storage (unit.contracts.test_io.StorageContractTests.test_summary_required_before_storage) ... ok
+test_unknown_is_not_false_or_zero (unit.contracts.test_io.StorageContractTests.test_unknown_is_not_false_or_zero) ... ok
+test_chain (unit.contracts.test_micro_contract.MicroContractTests.test_chain) ... ok
+test_negative_count_guard_and_followup (unit.contracts.test_micro_contract.MicroContractTests.test_negative_count_guard_and_followup) ... ok
+test_reference_counts (unit.contracts.test_micro_contract.MicroContractTests.test_reference_counts) ... ok
+test_replay_and_blob_ids (unit.contracts.test_micro_contract.MicroContractTests.test_replay_and_blob_ids) ... ok
+test_source_changes (unit.contracts.test_micro_contract.MicroContractTests.test_source_changes) ... ok
+test_absent_and_required_sides (unit.contracts.test_models.ContractTests.test_absent_and_required_sides) ... ok
+test_baseline_and_time (unit.contracts.test_models.ContractTests.test_baseline_and_time) ... ok
+test_blob_and_definition_order (unit.contracts.test_models.ContractTests.test_blob_and_definition_order) ... ok
+test_delta_event_keys (unit.contracts.test_models.ContractTests.test_delta_event_keys) ... ok
+test_file_values (unit.contracts.test_models.ContractTests.test_file_values) ... ok
+test_missing_features (unit.contracts.test_models.ContractTests.test_missing_features) ... ok
+test_reference_inputs (unit.contracts.test_models.ContractTests.test_reference_inputs) ... ok
+test_sorted_immutable_files (unit.contracts.test_models.ContractTests.test_sorted_immutable_files) ... ok
+test_unknown_line_counts (unit.contracts.test_models.ContractTests.test_unknown_line_counts) ... ok
+test_addition_has_no_old_side (unit.contracts.test_models.FileChangeFixtureTests.test_addition_has_no_old_side) ... ok
+test_deletion_has_no_new_side (unit.contracts.test_models.FileChangeFixtureTests.test_deletion_has_no_new_side) ... ok
+test_file_metadata (unit.contracts.test_models.FileChangeFixtureTests.test_file_metadata) ... ok
+test_revision_chain (unit.contracts.test_models.FileChangeFixtureTests.test_revision_chain) ... ok
+test_doc_change_is_separate (unit.tracking.test_match.TrackingTests.test_doc_change_is_separate) ... ok
+test_duplicate_names_do_not_match_by_order (unit.tracking.test_match.TrackingTests.test_duplicate_names_do_not_match_by_order) ... ok
+test_event_evidence_and_unmodified_file (unit.tracking.test_match.TrackingTests.test_event_evidence_and_unmodified_file) ... ok
+test_five_versions (unit.tracking.test_match.TrackingTests.test_five_versions) ... ok
+test_nonunique_hash_in_both_directions (unit.tracking.test_match.TrackingTests.test_nonunique_hash_in_both_directions) ... ok
+test_parse_gap_and_recovery (unit.tracking.test_match.TrackingTests.test_parse_gap_and_recovery) ... ok
+test_requires_caller_classification_and_parsed_inputs (unit.tracking.test_match.TrackingTests.test_requires_caller_classification_and_parsed_inputs) ... ok
+test_same_name_precedes_hash (unit.tracking.test_match.TrackingTests.test_same_name_precedes_hash) ... ok
+test_stub_is_not_a_unique_rename (unit.tracking.test_match.TrackingTests.test_stub_is_not_a_unique_rename) ... ok
+test_valid_empty_file_is_not_a_gap (unit.tracking.test_match.TrackingTests.test_valid_empty_file_is_not_a_gap) ... ok
+
+----------------------------------------------------------------------
+Ran 73 tests in 0.089s
+
+OK
+2026-12-13T21:37:49.2618451+08:00 A02 git fetch origin main feat/a-m1 exit=0
+2026-12-13T21:37:49.3391293+08:00 A02 git log -1 --oneline origin/main exit=0
+99d9075 Merge pull request #1 from nywj07/feat/a-m1
+2026-12-13T21:37:49.4013758+08:00 A02 git log -1 --oneline origin/feat/a-m1 exit=0
+ff9c258 test(contracts): 固定变更及导出样例
+2026-12-13T21:38:02.0426213+08:00 A02 git add src/repolens/analysis/fingerprint.py src/repolens/analysis/metrics.py src/repolens/analysis/parser.py tests/fixtures/analysis/__init__.py tests/fixtures/analysis/broken.py.txt tests/unit/analysis/test_fingerprint.py tests/unit/analysis/test_micro_metrics.py tests/unit/analysis/test_parser.py exit=0
+2026-12-13T21:38:02.1267947+08:00 A02 git diff --cached --check exit=0
+2026-12-13T21:38:02.2018493+08:00 A02 git diff --cached --stat exit=0
+ src/repolens/analysis/fingerprint.py      |  51 ++++++++++
+ src/repolens/analysis/metrics.py          |  97 +++++++++++++++++++
+ src/repolens/analysis/parser.py           | 151 ++++++++++++++++++++++++++++++
+ tests/fixtures/analysis/__init__.py       |  55 +++++++++++
+ tests/fixtures/analysis/broken.py.txt     |   2 +
+ tests/unit/analysis/test_fingerprint.py   | 109 +++++++++++++++++++++
+ tests/unit/analysis/test_micro_metrics.py | 116 +++++++++++++++++++++++
+ tests/unit/analysis/test_parser.py        | 145 ++++++++++++++++++++++++++++
+ 8 files changed, 726 insertions(+)
+2026-12-13T21:38:02.4313474+08:00 A02 git commit -m feat(analysis): 提取定义与结构指纹 exit=0
+[feat/a-m1 1b8c7f3] feat(analysis): 提取定义与结构指纹
+ 8 files changed, 726 insertions(+)
+ create mode 100644 src/repolens/analysis/fingerprint.py
+ create mode 100644 src/repolens/analysis/metrics.py
+ create mode 100644 src/repolens/analysis/parser.py
+ create mode 100644 tests/fixtures/analysis/__init__.py
+ create mode 100644 tests/fixtures/analysis/broken.py.txt
+ create mode 100644 tests/unit/analysis/test_fingerprint.py
+ create mode 100644 tests/unit/analysis/test_micro_metrics.py
+ create mode 100644 tests/unit/analysis/test_parser.py
+2026-12-13T21:38:02.5022458+08:00 A02 git add src/repolens/tracking/match.py tests/unit/tracking/test_match.py docs/A02.md exit=0
+2026-12-13T21:38:02.5628451+08:00 A02 git diff --cached --check exit=0
+2026-12-13T21:38:02.6254265+08:00 A02 git diff --cached --stat exit=0
+ docs/A02.md                       |  32 +++++++
+ src/repolens/tracking/match.py    | 189 ++++++++++++++++++++++++++++++++++++++
+ tests/unit/tracking/test_match.py | 153 ++++++++++++++++++++++++++++++
+ 3 files changed, 374 insertions(+)
+2026-12-13T21:38:02.8469419+08:00 A02 git commit -m feat(tracking): 识别微型仓库改名和逻辑修改 exit=0
+[feat/a-m1 3477dad] feat(tracking): 识别微型仓库改名和逻辑修改
+ 3 files changed, 374 insertions(+)
+ create mode 100644 docs/A02.md
+ create mode 100644 src/repolens/tracking/match.py
+ create mode 100644 tests/unit/tracking/test_match.py
+2026-12-13T21:38:02.9126890+08:00 A02 git diff --name-status origin/main...HEAD exit=0
+A	docs/A02.md
+A	src/repolens/analysis/fingerprint.py
+A	src/repolens/analysis/metrics.py
+A	src/repolens/analysis/parser.py
+A	src/repolens/tracking/match.py
+A	tests/fixtures/analysis/__init__.py
+A	tests/fixtures/analysis/broken.py.txt
+A	tests/unit/analysis/test_fingerprint.py
+A	tests/unit/analysis/test_micro_metrics.py
+A	tests/unit/analysis/test_parser.py
+A	tests/unit/tracking/test_match.py
+2026-12-13T21:38:02.9796676+08:00 A02 git log --oneline origin/main..HEAD worklog/ exit=0
+2026-12-13T21:38:03.0376138+08:00 A02 git log --format=%H %ae %ce origin/main..HEAD exit=0
+3477dad8479902496fff97cafa304278638c17e2 <EMAIL> <EMAIL>
+1b8c7f3e281c2b81d1c8b13b41479d96c6c610dc <EMAIL> <EMAIL>
+2026-12-13T21:38:03.1083046+08:00 A02 git status -sb exit=0
+## feat/a-m1...origin/feat/a-m1 [ahead 3]
+?? docs/GUIDE_A-v8.md
+?? docs/GUIDE_B-v8.md
+?? docs/GUIDE_C-v8.md
+?? docs/ROADMAP_A-v2.md
+?? docs/ROADMAP_B-v2.md
+?? docs/ROADMAP_C-v2.md
+2026-12-13T21:38:29.7708185+08:00 A02 git push -u origin HEAD:refs/heads/feat/a-m1 exit=0
+branch 'feat/a-m1' set up to track 'origin/feat/a-m1'.
+2026-12-13T21:38:31.1500471+08:00 A02 git ls-remote --heads origin feat/a-m1 main exit=0
+3477dad8479902496fff97cafa304278638c17e2	refs/heads/feat/a-m1
+99d9075a3d8393d8f4af4fcc747d6600a37fecb4	refs/heads/main
+2026-12-13T21:38:34.5602756+08:00 A02 PR https://github.com/nywj07/RepoLens/pull/2 open merged=False head=3477dad8479902496fff97cafa304278638c17e2
+2026-12-13T21:38:51.1490787+08:00 A02 PR #2 state=open merged=False mergeable=True status=unstable base=99d9075a3d8393d8f4af4fcc747d6600a37fecb4 head=3477dad8479902496fff97cafa304278638c17e2 files=11 commits=2
+2026-12-13T21:38:52.0145600+08:00 A02 pull_request in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116454347
+2026-12-13T21:38:52.0195990+08:00 A02 push in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116446336
+2026-12-13T21:39:00.0431390+08:00 A02 git diff --check origin/main...HEAD exit=0
+2026-12-13T21:39:00.1274352+08:00 A02 git status -sb exit=0
+## feat/a-m1...origin/feat/a-m1
+?? docs/GUIDE_A-v8.md
+?? docs/GUIDE_B-v8.md
+?? docs/GUIDE_C-v8.md
+?? docs/ROADMAP_A-v2.md
+?? docs/ROADMAP_B-v2.md
+?? docs/ROADMAP_C-v2.md
+2026-12-13T21:39:00.1396990+08:00 A02 本地完整测试 73/73，失败、错误、跳过均 0。CI 当前仅覆盖 A01 契约。新分支 backup_A 未被旧规则 baceup_* 排除，本次未修改 CI。
+2026-12-13T21:39:10.4400126+08:00 A02 PR #2 state=open merged=False mergeable=True status=unstable base=99d9075a3d8393d8f4af4fcc747d6600a37fecb4 head=3477dad8479902496fff97cafa304278638c17e2 files=11 commits=2
+2026-12-13T21:39:11.2788208+08:00 A02 pull_request in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116454347
+2026-12-13T21:39:11.2826086+08:00 A02 push in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116446336
+2026-12-13T21:39:23.4832580+08:00 A02 PR #2 state=open merged=False mergeable=True status=unstable base=99d9075a3d8393d8f4af4fcc747d6600a37fecb4 head=3477dad8479902496fff97cafa304278638c17e2 files=11 commits=2
+2026-12-13T21:39:24.3369203+08:00 A02 pull_request in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116454347
+2026-12-13T21:39:24.3409206+08:00 A02 push in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116446336
+2026-12-13T21:39:35.1296261+08:00 A02 PR #2 state=open merged=False mergeable=True status=unstable base=99d9075a3d8393d8f4af4fcc747d6600a37fecb4 head=3477dad8479902496fff97cafa304278638c17e2 files=11 commits=2
+2026-12-13T21:39:36.2238009+08:00 A02 pull_request in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116454347
+2026-12-13T21:39:36.2274156+08:00 A02 push completed success https://github.com/nywj07/RepoLens/actions/runs/49116446336
+2026-12-13T21:39:47.0606706+08:00 A02 PR #2 state=open merged=False mergeable=True status=clean base=99d9075a3d8393d8f4af4fcc747d6600a37fecb4 head=3477dad8479902496fff97cafa304278638c17e2 files=11 commits=2
+2026-12-13T21:39:47.9454263+08:00 A02 pull_request completed success https://github.com/nywj07/RepoLens/actions/runs/49116454347
+2026-12-13T21:39:47.9482752+08:00 A02 push completed success https://github.com/nywj07/RepoLens/actions/runs/49116446336
+2026-12-13T21:39:58.3980492+08:00 A02 PR #2 无冲突，两项契约检查通过，未合并，main 99d9075。已更新清单，15/51。
+2026-12-13T21:42:57.5989387+08:00 A02 按授权完善 CI 后复核并合并 PR #2。保留 B/C 旧分支排除规则。
+2026-12-13T21:42:57.8774690+08:00 A02 git diff .github/workflows/ci.yml exit=0
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 71315ea..4316c04 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -1,8 +1,8 @@
+-name: Contract tests
++name: RepoLens tests
+
+ on:
+   push:
+-    branches-ignore: ['baceup_*']
++    branches-ignore: ['backup_*', 'baceup_*']
+   pull_request:
+     branches: [main]
+
+@@ -10,7 +10,7 @@ permissions:
+   contents: read
+
+ jobs:
+-  contracts:
++  tests:
+     runs-on: windows-latest
+     steps:
+       - uses: actions/checkout@v4
+@@ -26,5 +26,5 @@ jobs:
+         run: python -m pip install --no-index --no-build-isolation -c requirements.lock -e ".[dev]"
+       - run: python -m pip check
+       - run: python -I -c "import repolens.contracts"
+-      - name: Run contract tests
+-        run: python -m unittest tests.unit.contracts.test_models tests.unit.contracts.test_micro_contract tests.unit.contracts.test_io -v
++      - name: Run full test suite
++        run: python -m unittest discover -s tests -v
+2026-12-13T21:42:58.7195751+08:00 [exit=0] .venv\Scripts\python.exe -m pip check
+No broken requirements found.
+2026-12-13T21:42:59.0810426+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests -v
+test_doc_presence_and_literal_value (unit.analysis.test_fingerprint.FingerprintTests.test_doc_presence_and_literal_value) ... ok
+test_five_pairs (unit.analysis.test_fingerprint.FingerprintTests.test_five_pairs) ... ok
+test_location_and_occurrence_not_hashed (unit.analysis.test_fingerprint.FingerprintTests.test_location_and_occurrence_not_hashed) ... ok
+test_nested_async_shell (unit.analysis.test_fingerprint.FingerprintTests.test_nested_async_shell) ... ok
+test_original_tree_is_unchanged (unit.analysis.test_fingerprint.FingerprintTests.test_original_tree_is_unchanged) ... ok
+test_positions_and_comments (unit.analysis.test_fingerprint.FingerprintTests.test_positions_and_comments) ... ok
+test_public_result_and_cache (unit.analysis.test_fingerprint.FingerprintTests.test_public_result_and_cache) ... ok
+test_reference_digests (unit.analysis.test_fingerprint.FingerprintTests.test_reference_digests) ... ok
+test_rename_does_not_rewrite_references_or_strings (unit.analysis.test_fingerprint.FingerprintTests.test_rename_does_not_rewrite_references_or_strings) ... ok
+test_semantic_changes_are_visible (unit.analysis.test_fingerprint.FingerprintTests.test_semantic_changes_are_visible) ... ok
+test_branch_chain_and_nested_else (unit.analysis.test_micro_metrics.MicroMetricTests.test_branch_chain_and_nested_else) ... ok
+test_class_body_excluded_from_outer (unit.analysis.test_micro_metrics.MicroMetricTests.test_class_body_excluded_from_outer) ... ok
+test_docstrings_and_real_code (unit.analysis.test_micro_metrics.MicroMetricTests.test_docstrings_and_real_code) ... ok
+test_micro_history (unit.analysis.test_micro_metrics.MicroMetricTests.test_micro_history) ... ok
+test_multiline_decorator_belongs_to_neither_function (unit.analysis.test_micro_metrics.MicroMetricTests.test_multiline_decorator_belongs_to_neither_function) ... ok
+test_nested_scopes_and_decorators (unit.analysis.test_micro_metrics.MicroMetricTests.test_nested_scopes_and_decorators) ... ok
+test_only_if_in_micro_version (unit.analysis.test_micro_metrics.MicroMetricTests.test_only_if_in_micro_version) ... ok
+test_receivers_and_argument_kinds (unit.analysis.test_micro_metrics.MicroMetricTests.test_receivers_and_argument_kinds) ... ok
+test_unicode_and_shared_lines (unit.analysis.test_micro_metrics.MicroMetricTests.test_unicode_and_shared_lines) ... ok
+test_unknown_file_size_vs_zero (unit.analysis.test_micro_metrics.MicroMetricTests.test_unknown_file_size_vs_zero) ... ok
+test_class_in_function_and_local_in_method (unit.analysis.test_parser.ByteParserTests.test_class_in_function_and_local_in_method) ... ok
+test_decorated_async_method (unit.analysis.test_parser.ByteParserTests.test_decorated_async_method) ... ok
+test_encoding_cookie_and_bom (unit.analysis.test_parser.ByteParserTests.test_encoding_cookie_and_bom) ... ok
+test_encoding_failures (unit.analysis.test_parser.ByteParserTests.test_encoding_failures) ... ok
+test_repeated_scopes (unit.analysis.test_parser.ByteParserTests.test_repeated_scopes) ... ok
+test_size_boundary_and_cache (unit.analysis.test_parser.ByteParserTests.test_size_boundary_and_cache) ... ok
+test_static_only (unit.analysis.test_parser.ByteParserTests.test_static_only) ... ok
+test_valid_empty_is_not_failure (unit.analysis.test_parser.ByteParserTests.test_valid_empty_is_not_failure) ... ok
+test_invalid_source_has_syntax_error_on_first_line (unit.analysis.test_parser.SourceFixtureTests.test_invalid_source_has_syntax_error_on_first_line) ... ok
+test_only_docstring_changes (unit.analysis.test_parser.SourceFixtureTests.test_only_docstring_changes) ... ok
+test_only_function_name_changes (unit.analysis.test_parser.SourceFixtureTests.test_only_function_name_changes) ... ok
+test_only_inner_implementation_changes (unit.analysis.test_parser.SourceFixtureTests.test_only_inner_implementation_changes) ... ok
+test_only_numeric_constant_changes (unit.analysis.test_parser.SourceFixtureTests.test_only_numeric_constant_changes) ... ok
+test_only_spaces_change (unit.analysis.test_parser.SourceFixtureTests.test_only_spaces_change) ... ok
+test_csv_layout_and_key (unit.contracts.test_io.ExportTests.test_csv_layout_and_key) ... ok
+test_csv_recount (unit.contracts.test_io.ExportTests.test_csv_recount) ... ok
+test_invalid_contributions (unit.contracts.test_io.ExportTests.test_invalid_contributions) ... ok
+test_zero_denominators (unit.contracts.test_io.ExportTests.test_zero_denominators) ... ok
+test_baseline_has_no_summary (unit.contracts.test_io.StorageContractTests.test_baseline_has_no_summary) ... ok
+test_interval_updates (unit.contracts.test_io.StorageContractTests.test_interval_updates) ... ok
+test_public_refs_and_extensions (unit.contracts.test_io.StorageContractTests.test_public_refs_and_extensions) ... ok
+test_reader_signatures (unit.contracts.test_io.StorageContractTests.test_reader_signatures) ... ok
+test_snapshot_alignment (unit.contracts.test_io.StorageContractTests.test_snapshot_alignment) ... ok
+test_summary_required_before_storage (unit.contracts.test_io.StorageContractTests.test_summary_required_before_storage) ... ok
+test_unknown_is_not_false_or_zero (unit.contracts.test_io.StorageContractTests.test_unknown_is_not_false_or_zero) ... ok
+test_chain (unit.contracts.test_micro_contract.MicroContractTests.test_chain) ... ok
+test_negative_count_guard_and_followup (unit.contracts.test_micro_contract.MicroContractTests.test_negative_count_guard_and_followup) ... ok
+test_reference_counts (unit.contracts.test_micro_contract.MicroContractTests.test_reference_counts) ... ok
+test_replay_and_blob_ids (unit.contracts.test_micro_contract.MicroContractTests.test_replay_and_blob_ids) ... ok
+test_source_changes (unit.contracts.test_micro_contract.MicroContractTests.test_source_changes) ... ok
+test_absent_and_required_sides (unit.contracts.test_models.ContractTests.test_absent_and_required_sides) ... ok
+test_baseline_and_time (unit.contracts.test_models.ContractTests.test_baseline_and_time) ... ok
+test_blob_and_definition_order (unit.contracts.test_models.ContractTests.test_blob_and_definition_order) ... ok
+test_delta_event_keys (unit.contracts.test_models.ContractTests.test_delta_event_keys) ... ok
+test_file_values (unit.contracts.test_models.ContractTests.test_file_values) ... ok
+test_missing_features (unit.contracts.test_models.ContractTests.test_missing_features) ... ok
+test_reference_inputs (unit.contracts.test_models.ContractTests.test_reference_inputs) ... ok
+test_sorted_immutable_files (unit.contracts.test_models.ContractTests.test_sorted_immutable_files) ... ok
+test_unknown_line_counts (unit.contracts.test_models.ContractTests.test_unknown_line_counts) ... ok
+test_addition_has_no_old_side (unit.contracts.test_models.FileChangeFixtureTests.test_addition_has_no_old_side) ... ok
+test_deletion_has_no_new_side (unit.contracts.test_models.FileChangeFixtureTests.test_deletion_has_no_new_side) ... ok
+test_file_metadata (unit.contracts.test_models.FileChangeFixtureTests.test_file_metadata) ... ok
+test_revision_chain (unit.contracts.test_models.FileChangeFixtureTests.test_revision_chain) ... ok
+test_doc_change_is_separate (unit.tracking.test_match.TrackingTests.test_doc_change_is_separate) ... ok
+test_duplicate_names_do_not_match_by_order (unit.tracking.test_match.TrackingTests.test_duplicate_names_do_not_match_by_order) ... ok
+test_event_evidence_and_unmodified_file (unit.tracking.test_match.TrackingTests.test_event_evidence_and_unmodified_file) ... ok
+test_five_versions (unit.tracking.test_match.TrackingTests.test_five_versions) ... ok
+test_nonunique_hash_in_both_directions (unit.tracking.test_match.TrackingTests.test_nonunique_hash_in_both_directions) ... ok
+test_parse_gap_and_recovery (unit.tracking.test_match.TrackingTests.test_parse_gap_and_recovery) ... ok
+test_requires_caller_classification_and_parsed_inputs (unit.tracking.test_match.TrackingTests.test_requires_caller_classification_and_parsed_inputs) ... ok
+test_same_name_precedes_hash (unit.tracking.test_match.TrackingTests.test_same_name_precedes_hash) ... ok
+test_stub_is_not_a_unique_rename (unit.tracking.test_match.TrackingTests.test_stub_is_not_a_unique_rename) ... ok
+test_valid_empty_file_is_not_a_gap (unit.tracking.test_match.TrackingTests.test_valid_empty_file_is_not_a_gap) ... ok
+
+----------------------------------------------------------------------
+Ran 73 tests in 0.090s
+
+OK
+2026-12-13T21:42:59.1822299+08:00 A02 git add .github/workflows/ci.yml exit=0
+2026-12-13T21:42:59.2500039+08:00 A02 git diff --cached --check exit=0
+2026-12-13T21:42:59.4564093+08:00 A02 git commit -m ci: 运行全量测试并排除新旧备份分支 exit=0
+[feat/a-m1 97e567e] ci: 运行全量测试并排除新旧备份分支
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+2026-12-13T21:42:59.5211907+08:00 A02 git log -1 --format=%H %ae exit=0
+97e567e1494d88f84ec47ebf500ede0f651af011 <EMAIL>
+2026-12-13T21:43:13.8570916+08:00 A02 git push origin HEAD:refs/heads/feat/a-m1 exit=0
+2026-12-13T21:43:14.9995764+08:00 A02 git ls-remote --heads origin main feat/a-m1 exit=0
+97e567e1494d88f84ec47ebf500ede0f651af011	refs/heads/feat/a-m1
+99d9075a3d8393d8f4af4fcc747d6600a37fecb4	refs/heads/main
+2026-12-13T21:43:35.6614712+08:00 A02 97e567e1494d88f84ec47ebf500ede0f651af011 pull_request in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116925219
+2026-12-13T21:43:35.6746904+08:00 A02 97e567e1494d88f84ec47ebf500ede0f651af011 push in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116920753
+2026-12-13T21:43:48.5831659+08:00 A02 97e567e1494d88f84ec47ebf500ede0f651af011 pull_request in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116925219
+2026-12-13T21:43:48.5904692+08:00 A02 97e567e1494d88f84ec47ebf500ede0f651af011 push in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116920753
+2026-12-13T21:43:52.4746192+08:00 A02 git diff --check origin/main...HEAD exit=0
+2026-12-13T21:43:52.5549023+08:00 A02 git diff --name-status origin/main...HEAD exit=0
+M	.github/workflows/ci.yml
+A	docs/A02.md
+A	src/repolens/analysis/fingerprint.py
+A	src/repolens/analysis/metrics.py
+A	src/repolens/analysis/parser.py
+A	src/repolens/tracking/match.py
+A	tests/fixtures/analysis/__init__.py
+A	tests/fixtures/analysis/broken.py.txt
+A	tests/unit/analysis/test_fingerprint.py
+A	tests/unit/analysis/test_micro_metrics.py
+A	tests/unit/analysis/test_parser.py
+A	tests/unit/tracking/test_match.py
+2026-12-13T21:43:52.6190769+08:00 A02 git branch -vv exit=0
+* feat/a-m1 97e567e [origin/feat/a-m1] ci: 运行全量测试并排除新旧备份分支
+  main      99d9075 [origin/main] Merge pull request #1 from nywj07/feat/a-m1
+2026-12-13T21:43:52.6910777+08:00 A02 git status -sb exit=0
+## feat/a-m1...origin/feat/a-m1
+?? docs/GUIDE_A-v8.md
+?? docs/GUIDE_B-v8.md
+?? docs/GUIDE_C-v8.md
+?? docs/ROADMAP_A-v2.md
+?? docs/ROADMAP_B-v2.md
+?? docs/ROADMAP_C-v2.md
+2026-12-13T21:43:52.7637789+08:00 A02 git log --oneline origin/main..HEAD worklog/ exit=0
+2026-12-13T21:44:01.4489938+08:00 A02 97e567e1494d88f84ec47ebf500ede0f651af011 pull_request in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116925219
+2026-12-13T21:44:01.4525670+08:00 A02 97e567e1494d88f84ec47ebf500ede0f651af011 push in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116920753
+2026-12-13T21:44:14.3386025+08:00 A02 97e567e1494d88f84ec47ebf500ede0f651af011 pull_request in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116925219
+2026-12-13T21:44:14.3458461+08:00 A02 97e567e1494d88f84ec47ebf500ede0f651af011 push completed success https://github.com/nywj07/RepoLens/actions/runs/49116920753
+2026-12-13T21:44:27.3014229+08:00 A02 97e567e1494d88f84ec47ebf500ede0f651af011 pull_request completed success https://github.com/nywj07/RepoLens/actions/runs/49116925219
+2026-12-13T21:44:27.3069670+08:00 A02 97e567e1494d88f84ec47ebf500ede0f651af011 push completed success https://github.com/nywj07/RepoLens/actions/runs/49116920753
+2026-12-13T21:44:28.8616618+08:00 A02 49116925219 full test step success
+2026-12-13T21:44:29.6316538+08:00 A02 49116920753 full test step success
+2026-12-13T21:44:30.4105298+08:00 A02 PR #2 head=97e567e1494d88f84ec47ebf500ede0f651af011 base=99d9075a3d8393d8f4af4fcc747d6600a37fecb4 mergeable=True state=clean files=12
+2026-12-13T21:44:52.0651280+08:00 A02 PR #2 merged=True sha=360aa0eb8c3715465bca00f675892e725faa18f9
+2026-12-13T21:44:53.9510441+08:00 A02 git fetch origin main exit=0
+2026-12-13T21:44:54.0209411+08:00 A02 git log -1 --oneline origin/main exit=0
+360aa0e Merge pull request #2 from nywj07/feat/a-m1
+2026-12-13T21:44:54.1133593+08:00 A02 git diff --exit-code HEAD origin/main exit=0
+2026-12-13T21:45:10.9286402+08:00 A02 360aa0eb8c3715465bca00f675892e725faa18f9 push in_progress  https://github.com/nywj07/RepoLens/actions/runs/49117078817
+2026-12-13T21:45:23.8070389+08:00 A02 360aa0eb8c3715465bca00f675892e725faa18f9 push in_progress  https://github.com/nywj07/RepoLens/actions/runs/49117078817
+2026-12-13T21:45:27.9199915+08:00 A02 git switch main exit=0
+Your branch is behind 'origin/main' by 4 commits, and can be fast-forwarded.
+  (use "git pull" to update your local branch)
+2026-12-13T21:45:28.0829373+08:00 A02 git merge --ff-only origin/main exit=0
+Updating 99d9075..360aa0e
+Fast-forward
+ .github/workflows/ci.yml                  |  10 +-
+ docs/A02.md                               |  32 +++++
+ src/repolens/analysis/fingerprint.py      |  51 ++++++++
+ src/repolens/analysis/metrics.py          |  97 +++++++++++++++
+ src/repolens/analysis/parser.py           | 151 ++++++++++++++++++++++++
+ src/repolens/tracking/match.py            | 189 ++++++++++++++++++++++++++++++
+ tests/fixtures/analysis/__init__.py       |  55 +++++++++
+ tests/fixtures/analysis/broken.py.txt     |   2 +
+ tests/unit/analysis/test_fingerprint.py   | 109 +++++++++++++++++
+ tests/unit/analysis/test_micro_metrics.py | 116 ++++++++++++++++++
+ tests/unit/analysis/test_parser.py        | 145 +++++++++++++++++++++++
+ tests/unit/tracking/test_match.py         | 153 ++++++++++++++++++++++++
+ 12 files changed, 1105 insertions(+), 5 deletions(-)
+ create mode 100644 docs/A02.md
+ create mode 100644 src/repolens/analysis/fingerprint.py
+ create mode 100644 src/repolens/analysis/metrics.py
+ create mode 100644 src/repolens/analysis/parser.py
+ create mode 100644 src/repolens/tracking/match.py
+ create mode 100644 tests/fixtures/analysis/__init__.py
+ create mode 100644 tests/fixtures/analysis/broken.py.txt
+ create mode 100644 tests/unit/analysis/test_fingerprint.py
+ create mode 100644 tests/unit/analysis/test_micro_metrics.py
+ create mode 100644 tests/unit/analysis/test_parser.py
+ create mode 100644 tests/unit/tracking/test_match.py
+2026-12-13T21:45:28.1458833+08:00 A02 git ls-tree -r --name-only origin/main worklog/ exit=0
+2026-12-13T21:45:28.5002338+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests -v
+test_doc_presence_and_literal_value (unit.analysis.test_fingerprint.FingerprintTests.test_doc_presence_and_literal_value) ... ok
+test_five_pairs (unit.analysis.test_fingerprint.FingerprintTests.test_five_pairs) ... ok
+test_location_and_occurrence_not_hashed (unit.analysis.test_fingerprint.FingerprintTests.test_location_and_occurrence_not_hashed) ... ok
+test_nested_async_shell (unit.analysis.test_fingerprint.FingerprintTests.test_nested_async_shell) ... ok
+test_original_tree_is_unchanged (unit.analysis.test_fingerprint.FingerprintTests.test_original_tree_is_unchanged) ... ok
+test_positions_and_comments (unit.analysis.test_fingerprint.FingerprintTests.test_positions_and_comments) ... ok
+test_public_result_and_cache (unit.analysis.test_fingerprint.FingerprintTests.test_public_result_and_cache) ... ok
+test_reference_digests (unit.analysis.test_fingerprint.FingerprintTests.test_reference_digests) ... ok
+test_rename_does_not_rewrite_references_or_strings (unit.analysis.test_fingerprint.FingerprintTests.test_rename_does_not_rewrite_references_or_strings) ... ok
+test_semantic_changes_are_visible (unit.analysis.test_fingerprint.FingerprintTests.test_semantic_changes_are_visible) ... ok
+test_branch_chain_and_nested_else (unit.analysis.test_micro_metrics.MicroMetricTests.test_branch_chain_and_nested_else) ... ok
+test_class_body_excluded_from_outer (unit.analysis.test_micro_metrics.MicroMetricTests.test_class_body_excluded_from_outer) ... ok
+test_docstrings_and_real_code (unit.analysis.test_micro_metrics.MicroMetricTests.test_docstrings_and_real_code) ... ok
+test_micro_history (unit.analysis.test_micro_metrics.MicroMetricTests.test_micro_history) ... ok
+test_multiline_decorator_belongs_to_neither_function (unit.analysis.test_micro_metrics.MicroMetricTests.test_multiline_decorator_belongs_to_neither_function) ... ok
+test_nested_scopes_and_decorators (unit.analysis.test_micro_metrics.MicroMetricTests.test_nested_scopes_and_decorators) ... ok
+test_only_if_in_micro_version (unit.analysis.test_micro_metrics.MicroMetricTests.test_only_if_in_micro_version) ... ok
+test_receivers_and_argument_kinds (unit.analysis.test_micro_metrics.MicroMetricTests.test_receivers_and_argument_kinds) ... ok
+test_unicode_and_shared_lines (unit.analysis.test_micro_metrics.MicroMetricTests.test_unicode_and_shared_lines) ... ok
+test_unknown_file_size_vs_zero (unit.analysis.test_micro_metrics.MicroMetricTests.test_unknown_file_size_vs_zero) ... ok
+test_class_in_function_and_local_in_method (unit.analysis.test_parser.ByteParserTests.test_class_in_function_and_local_in_method) ... ok
+test_decorated_async_method (unit.analysis.test_parser.ByteParserTests.test_decorated_async_method) ... ok
+test_encoding_cookie_and_bom (unit.analysis.test_parser.ByteParserTests.test_encoding_cookie_and_bom) ... ok
+test_encoding_failures (unit.analysis.test_parser.ByteParserTests.test_encoding_failures) ... ok
+test_repeated_scopes (unit.analysis.test_parser.ByteParserTests.test_repeated_scopes) ... ok
+test_size_boundary_and_cache (unit.analysis.test_parser.ByteParserTests.test_size_boundary_and_cache) ... ok
+test_static_only (unit.analysis.test_parser.ByteParserTests.test_static_only) ... ok
+test_valid_empty_is_not_failure (unit.analysis.test_parser.ByteParserTests.test_valid_empty_is_not_failure) ... ok
+test_invalid_source_has_syntax_error_on_first_line (unit.analysis.test_parser.SourceFixtureTests.test_invalid_source_has_syntax_error_on_first_line) ... ok
+test_only_docstring_changes (unit.analysis.test_parser.SourceFixtureTests.test_only_docstring_changes) ... ok
+test_only_function_name_changes (unit.analysis.test_parser.SourceFixtureTests.test_only_function_name_changes) ... ok
+test_only_inner_implementation_changes (unit.analysis.test_parser.SourceFixtureTests.test_only_inner_implementation_changes) ... ok
+test_only_numeric_constant_changes (unit.analysis.test_parser.SourceFixtureTests.test_only_numeric_constant_changes) ... ok
+test_only_spaces_change (unit.analysis.test_parser.SourceFixtureTests.test_only_spaces_change) ... ok
+test_csv_layout_and_key (unit.contracts.test_io.ExportTests.test_csv_layout_and_key) ... ok
+test_csv_recount (unit.contracts.test_io.ExportTests.test_csv_recount) ... ok
+test_invalid_contributions (unit.contracts.test_io.ExportTests.test_invalid_contributions) ... ok
+test_zero_denominators (unit.contracts.test_io.ExportTests.test_zero_denominators) ... ok
+test_baseline_has_no_summary (unit.contracts.test_io.StorageContractTests.test_baseline_has_no_summary) ... ok
+test_interval_updates (unit.contracts.test_io.StorageContractTests.test_interval_updates) ... ok
+test_public_refs_and_extensions (unit.contracts.test_io.StorageContractTests.test_public_refs_and_extensions) ... ok
+test_reader_signatures (unit.contracts.test_io.StorageContractTests.test_reader_signatures) ... ok
+test_snapshot_alignment (unit.contracts.test_io.StorageContractTests.test_snapshot_alignment) ... ok
+test_summary_required_before_storage (unit.contracts.test_io.StorageContractTests.test_summary_required_before_storage) ... ok
+test_unknown_is_not_false_or_zero (unit.contracts.test_io.StorageContractTests.test_unknown_is_not_false_or_zero) ... ok
+test_chain (unit.contracts.test_micro_contract.MicroContractTests.test_chain) ... ok
+test_negative_count_guard_and_followup (unit.contracts.test_micro_contract.MicroContractTests.test_negative_count_guard_and_followup) ... ok
+test_reference_counts (unit.contracts.test_micro_contract.MicroContractTests.test_reference_counts) ... ok
+test_replay_and_blob_ids (unit.contracts.test_micro_contract.MicroContractTests.test_replay_and_blob_ids) ... ok
+test_source_changes (unit.contracts.test_micro_contract.MicroContractTests.test_source_changes) ... ok
+test_absent_and_required_sides (unit.contracts.test_models.ContractTests.test_absent_and_required_sides) ... ok
+test_baseline_and_time (unit.contracts.test_models.ContractTests.test_baseline_and_time) ... ok
+test_blob_and_definition_order (unit.contracts.test_models.ContractTests.test_blob_and_definition_order) ... ok
+test_delta_event_keys (unit.contracts.test_models.ContractTests.test_delta_event_keys) ... ok
+test_file_values (unit.contracts.test_models.ContractTests.test_file_values) ... ok
+test_missing_features (unit.contracts.test_models.ContractTests.test_missing_features) ... ok
+test_reference_inputs (unit.contracts.test_models.ContractTests.test_reference_inputs) ... ok
+test_sorted_immutable_files (unit.contracts.test_models.ContractTests.test_sorted_immutable_files) ... ok
+test_unknown_line_counts (unit.contracts.test_models.ContractTests.test_unknown_line_counts) ... ok
+test_addition_has_no_old_side (unit.contracts.test_models.FileChangeFixtureTests.test_addition_has_no_old_side) ... ok
+test_deletion_has_no_new_side (unit.contracts.test_models.FileChangeFixtureTests.test_deletion_has_no_new_side) ... ok
+test_file_metadata (unit.contracts.test_models.FileChangeFixtureTests.test_file_metadata) ... ok
+test_revision_chain (unit.contracts.test_models.FileChangeFixtureTests.test_revision_chain) ... ok
+test_doc_change_is_separate (unit.tracking.test_match.TrackingTests.test_doc_change_is_separate) ... ok
+test_duplicate_names_do_not_match_by_order (unit.tracking.test_match.TrackingTests.test_duplicate_names_do_not_match_by_order) ... ok
+test_event_evidence_and_unmodified_file (unit.tracking.test_match.TrackingTests.test_event_evidence_and_unmodified_file) ... ok
+test_five_versions (unit.tracking.test_match.TrackingTests.test_five_versions) ... ok
+test_nonunique_hash_in_both_directions (unit.tracking.test_match.TrackingTests.test_nonunique_hash_in_both_directions) ... ok
+test_parse_gap_and_recovery (unit.tracking.test_match.TrackingTests.test_parse_gap_and_recovery) ... ok
+test_requires_caller_classification_and_parsed_inputs (unit.tracking.test_match.TrackingTests.test_requires_caller_classification_and_parsed_inputs) ... ok
+test_same_name_precedes_hash (unit.tracking.test_match.TrackingTests.test_same_name_precedes_hash) ... ok
+test_stub_is_not_a_unique_rename (unit.tracking.test_match.TrackingTests.test_stub_is_not_a_unique_rename) ... ok
+test_valid_empty_file_is_not_a_gap (unit.tracking.test_match.TrackingTests.test_valid_empty_file_is_not_a_gap) ... ok
+
+----------------------------------------------------------------------
+Ran 73 tests in 0.078s
+
+OK
+2026-12-13T21:45:28.6207632+08:00 A02 git switch feat/a-m1 exit=0
+Your branch is up to date with 'origin/feat/a-m1'.
+2026-12-13T21:45:28.6974397+08:00 A02 git status -sb exit=0
+## feat/a-m1...origin/feat/a-m1
+?? docs/GUIDE_A-v8.md
+?? docs/GUIDE_B-v8.md
+?? docs/GUIDE_C-v8.md
+?? docs/ROADMAP_A-v2.md
+?? docs/ROADMAP_B-v2.md
+?? docs/ROADMAP_C-v2.md
+2026-12-13T21:45:28.7601127+08:00 A02 git branch -vv exit=0
+* feat/a-m1 97e567e [origin/feat/a-m1] ci: 运行全量测试并排除新旧备份分支
+  main      360aa0e [origin/main] Merge pull request #2 from nywj07/feat/a-m1
+2026-12-13T21:45:36.7162783+08:00 A02 360aa0eb8c3715465bca00f675892e725faa18f9 push in_progress  https://github.com/nywj07/RepoLens/actions/runs/49117078817
+2026-12-13T21:45:49.5891315+08:00 A02 360aa0eb8c3715465bca00f675892e725faa18f9 push in_progress  https://github.com/nywj07/RepoLens/actions/runs/49117078817
+2026-12-13T21:46:02.5310610+08:00 A02 360aa0eb8c3715465bca00f675892e725faa18f9 push completed success https://github.com/nywj07/RepoLens/actions/runs/49117078817
+2026-12-13T21:46:03.3398071+08:00 A02 49117078817 full test step success
+2026-12-13T21:46:21.8611214+08:00 A02 PR #2 合并完成。main 与 origin/main 360aa0e 一致，主线复测 73/73，失败、错误、跳过均0。三项 CI 全量步骤成功，无个人记录入主线。已返回 feat/a-m1，保留六份文档，未变更 backup_A。进度 15/51，下一步 A03.1。

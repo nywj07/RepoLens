@@ -1,5 +1,8 @@
 # RepoLens · A 个人进度
 
+**每个编号子步骤当轮更新日志、清单并同步两条分支（本人已授权）**　每轮及时追加日志和证据、更新清单，受阻或失败也当轮备份，不等卡末。通过后复测并核对正式文件，独立提交、推送到 feat/a-m1，再将脱敏的进度、日志、证据和对应快照提交、推送到 backup_A。分别核对远端 SHA，记录同步状态。无正式改动只核对功能分支，不做空提交。待复测成果仅作标记清楚的备份。每卡通过后再按授权办理 PR 和主线合并。
+
+
 依据：[A 操作手册 v8](../../docs/GUIDE_A-v8.md)。以下仅记录 A00–A08；M4 另按个人路线图执行。
 
 ## 执行记录
@@ -25,7 +28,15 @@
 - 2026-12-13T21:02:47.9655842+08:00 · A02.5 通过，14/51。B0–C4 保持 F0.1，仅 C3 发生结构变化。追踪 10/10，全套 73/73。[证据](evidence/A02.5/tests.txt)。S/T 来自夹具，未提交或备份。
 - 2026-12-13T21:25:56.3402423+08:00 · A02.6 本地验收通过，15/51。分析 34/34，追踪 10/10，全套 73/73。[证据](evidence/A02.6/tests.txt)。PR 和备份待确认。
 - 2026-12-13T21:35:52.184762+08:00 · A00–A02 补档 [47b7898](https://github.com/nywj07/RepoLens/commit/47b7898) 后改名完成。快照测试 A01 29/29、A02 73/73。总进度 15/51。
-- 恢复位置：A02 正式提交和 PR 待确认，之后进入 A03.1。
+- 2026-12-13T21:39:58.3678526+08:00 · A02 正式交付 1b8c7f3、3477dad 已推送。[PR #2](https://github.com/nywj07/RepoLens/pull/2) 待合并，无冲突。本地 73/73，[推送](https://github.com/nywj07/RepoLens/actions/runs/49116446336) 和 [PR](https://github.com/nywj07/RepoLens/actions/runs/49116454347) 契约检查通过。[交付证据](evidence/A02.6/delivery.txt)。
+- 2026-12-13T21:46:21.8357675+08:00 · A02 更新 CI 97e567e，全量测试覆盖 tests，排除新旧备份分支。[推送](https://github.com/nywj07/RepoLens/actions/runs/49116920753)、[PR](https://github.com/nywj07/RepoLens/actions/runs/49116925219)、[主线](https://github.com/nywj07/RepoLens/actions/runs/49117078817) 均通过。[PR #2](https://github.com/nywj07/RepoLens/pull/2) 已合并至 [360aa0e](https://github.com/nywj07/RepoLens/commit/360aa0eb8c3715465bca00f675892e725faa18f9)，本地主线 73/73。备份快照仍是合并前版本。
+- 2026-12-13T22:07:56.5164902+08:00 · A03.1 通过，16/51。CLI 真实子进程预检及测试替身 5/5，全套 78/78。[证据](evidence/A03.1/tests.txt)。未完成真实联调。
+- 2026-12-15T12:12:28.7689782+08:00 · A03.2 通过，17/51。替身及 CLI 专项 7/7，本地 80/80。隔离组合 main 360aa0e + A 工作区 + B 922e88d + C 374d707，真实 CLI、五版 Git SHA 和四行 SQLite 分类核对通过。[结果](evidence/A03.2/tests.txt) · [脚本](evidence/A03.2/probe.py)。B/C 尚未入主线。
+- 2026-12-15T13:56:24.1165389+08:00 · A03.3 待输入，82/82 本地测试通过。B 922e88d、C 374d707 隔离验证五版区间及 C 统计结果通过，capture 仅截获待写数据。[证据](evidence/A03.3/tests.txt)。
+- 2026-12-15T19:10:27.4479234+08:00 A03.3 PR #3 cbd27fe 复核，B 全套102/102，[真实回填](evidence/A03.3/real_b_cbd27fe.txt)通过，[重复回填与异常输入](evidence/A03.3/edge.txt)发现问题。
+- 2026-12-15T20:18:29.7979887+08:00 · A03.1 单独推送至 feat/a-m1 [e8e4266](https://github.com/nywj07/RepoLens/commit/e8e4266)，未合并。[隔离复测 78/78](evidence/A03.1/push-all.txt)。
+- 2026-12-15T20:26:06.1506207+08:00 · A03.2 单独推送至 feat/a-m1 [d2b9f3c](https://github.com/nywj07/RepoLens/commit/d2b9f3c)，未合并。[复测](evidence/A03.2/push-validation.txt)。
+- 恢复位置：A03.3 复测 B 的 reason 幂等、行 run_id 和命中 SHA 距离校验。
 - 正式交付：feat/a-m1 已推送 eb04a31、ff9c258，[PR #1](https://github.com/nywj07/RepoLens/pull/1) 已合并至 main，[99d9075](https://github.com/nywj07/RepoLens/commit/99d9075a3d8393d8f4af4fcc747d6600a37fecb4)。2026-12-13T20:15:29.5502730+08:00 本地 29/29，[主线 CI](https://github.com/nywj07/RepoLens/actions/runs/49108130724) 通过。
 - 个人备份：原摘要见 [c9364f4](https://github.com/nywj07/RepoLens/commit/c9364f4)，A00–A02 已补齐至 [backup_A](https://github.com/nywj07/RepoLens/tree/backup_A)，独立目录为同级 RepoLens-backup_A。
 
@@ -57,8 +68,8 @@
 
 ### A03
 
-- [ ] **A03.1** 建立独立临时工作目录，准备假采集器、内存写入器和 CLI 子进程测试。
-- [ ] **A03.2** 接命令行入口，先用假对象验证顺序，再换成 B01、B02 和 C01 的真实实现。
+- [x] **A03.1** 建立独立临时工作目录，准备假采集器、内存写入器和 CLI 子进程测试。
+- [x] **A03.2** 接命令行入口，先用假对象验证顺序，再换成 B01、B02 和 C01 的真实实现。
 - [ ] **A03.3** 初始化 B0 全树，按主线消费四次变更，完整区间结束后再回填 Lag-3。
 - [ ] **A03.4** 保存退出码和日志，查数据库的原始行。避免将固定期望表直接交给导出函数冒充全链路。
 - [ ] **A03.5** 执行本模块的测试，记录通过、失败和跳过数。零条测试、仅模拟数据或缺少真实依赖时，不能标成完整验收通过。

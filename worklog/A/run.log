@@ -820,3 +820,136 @@ print('fixture arithmetic only: sync 1/3 structural 0/1 lag3 1/1 C1->C2 censored
 2026-12-13T21:35:34.1307098+08:00 backup_A snapshot/A02 PYTHONPATH=src python -B -m unittest discover -s tests exit=0 ......................................................................... ---------------------------------------------------------------------- Ran 73 tests in 0.077s  OK
 2026-12-13T21:35:52.184762+08:00 备份补档 116 文件，git diff --cached --check、commit、push origin HEAD:refs/heads/baceup_A、ls-remote exit=0，47b7898345f299ee001a55cfef7c4679ab43f75f。GitHub rename 成功，短暂双引用后复查仅 backup_A，SHA 一致。fetch、branch -m、设置上游、移除过期本地跟踪引用 exit=0，目录改为 RepoLens-backup_A，手册和清单同步。正式分支未提交。
 2026-12-13T21:36:08.7452599+08:00 backup_A git add 指定路径 exit=1，worklog 被忽略，改用 git add -u 更新三份已跟踪文件。
+2026-12-13T21:36:32.8444128+08:00 backup_A git add -u、diff --cached --check、commit、push、ls-remote、status -sb exit=0。远端与本地均为 194926b86b1cbc24e053a7fd2624e85051ea64aa，旧分支不存在，工作区干净，main 保持 99d9075。
+2026-12-13T21:37:35.7514827+08:00 A02 11 份文件与已验证快照逐字节一致。仅交付 feat/a-m1，PR 暂不合并。
+2026-12-13T21:37:36.7154275+08:00 [exit=0] .venv\Scripts\python.exe -m pip check
+2026-12-13T21:37:37.0333085+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests -v
+2026-12-13T21:37:49.2618451+08:00 A02 git fetch origin main feat/a-m1 exit=0
+2026-12-13T21:37:49.3391293+08:00 A02 git log -1 --oneline origin/main exit=0
+2026-12-13T21:37:49.4013758+08:00 A02 git log -1 --oneline origin/feat/a-m1 exit=0
+2026-12-13T21:38:02.0426213+08:00 A02 git add src/repolens/analysis/fingerprint.py src/repolens/analysis/metrics.py src/repolens/analysis/parser.py tests/fixtures/analysis/__init__.py tests/fixtures/analysis/broken.py.txt tests/unit/analysis/test_fingerprint.py tests/unit/analysis/test_micro_metrics.py tests/unit/analysis/test_parser.py exit=0
+2026-12-13T21:38:02.1267947+08:00 A02 git diff --cached --check exit=0
+2026-12-13T21:38:02.2018493+08:00 A02 git diff --cached --stat exit=0
+2026-12-13T21:38:02.4313474+08:00 A02 git commit -m feat(analysis): 提取定义与结构指纹 exit=0
+2026-12-13T21:38:02.5022458+08:00 A02 git add src/repolens/tracking/match.py tests/unit/tracking/test_match.py docs/A02.md exit=0
+2026-12-13T21:38:02.5628451+08:00 A02 git diff --cached --check exit=0
+2026-12-13T21:38:02.6254265+08:00 A02 git diff --cached --stat exit=0
+2026-12-13T21:38:02.8469419+08:00 A02 git commit -m feat(tracking): 识别微型仓库改名和逻辑修改 exit=0
+2026-12-13T21:38:02.9126890+08:00 A02 git diff --name-status origin/main...HEAD exit=0
+2026-12-13T21:38:02.9796676+08:00 A02 git log --oneline origin/main..HEAD worklog/ exit=0
+2026-12-13T21:38:03.0376138+08:00 A02 git log --format=%H %ae %ce origin/main..HEAD exit=0
+2026-12-13T21:38:03.1083046+08:00 A02 git status -sb exit=0
+2026-12-13T21:38:29.7708185+08:00 A02 git push -u origin HEAD:refs/heads/feat/a-m1 exit=0
+2026-12-13T21:38:31.1500471+08:00 A02 git ls-remote --heads origin feat/a-m1 main exit=0
+2026-12-13T21:38:34.5602756+08:00 A02 PR https://github.com/nywj07/RepoLens/pull/2 open merged=False head=3477dad8479902496fff97cafa304278638c17e2
+2026-12-13T21:38:51.1490787+08:00 A02 PR #2 state=open merged=False mergeable=True status=unstable base=99d9075a3d8393d8f4af4fcc747d6600a37fecb4 head=3477dad8479902496fff97cafa304278638c17e2 files=11 commits=2
+2026-12-13T21:38:52.0145600+08:00 A02 pull_request in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116454347
+2026-12-13T21:38:52.0195990+08:00 A02 push in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116446336
+2026-12-13T21:39:00.0431390+08:00 A02 git diff --check origin/main...HEAD exit=0
+2026-12-13T21:39:00.1274352+08:00 A02 git status -sb exit=0
+2026-12-13T21:39:00.1396990+08:00 A02 本地完整测试 73/73，失败、错误、跳过均 0。CI 当前仅覆盖 A01 契约。新分支 backup_A 未被旧规则 baceup_* 排除，本次未修改 CI。
+2026-12-13T21:39:10.4400126+08:00 A02 PR #2 state=open merged=False mergeable=True status=unstable base=99d9075a3d8393d8f4af4fcc747d6600a37fecb4 head=3477dad8479902496fff97cafa304278638c17e2 files=11 commits=2
+2026-12-13T21:39:11.2788208+08:00 A02 pull_request in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116454347
+2026-12-13T21:39:11.2826086+08:00 A02 push in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116446336
+2026-12-13T21:39:23.4832580+08:00 A02 PR #2 state=open merged=False mergeable=True status=unstable base=99d9075a3d8393d8f4af4fcc747d6600a37fecb4 head=3477dad8479902496fff97cafa304278638c17e2 files=11 commits=2
+2026-12-13T21:39:24.3369203+08:00 A02 pull_request in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116454347
+2026-12-13T21:39:24.3409206+08:00 A02 push in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116446336
+2026-12-13T21:39:35.1296261+08:00 A02 PR #2 state=open merged=False mergeable=True status=unstable base=99d9075a3d8393d8f4af4fcc747d6600a37fecb4 head=3477dad8479902496fff97cafa304278638c17e2 files=11 commits=2
+2026-12-13T21:39:36.2238009+08:00 A02 pull_request in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116454347
+2026-12-13T21:39:36.2274156+08:00 A02 push completed success https://github.com/nywj07/RepoLens/actions/runs/49116446336
+2026-12-13T21:39:47.0606706+08:00 A02 PR #2 state=open merged=False mergeable=True status=clean base=99d9075a3d8393d8f4af4fcc747d6600a37fecb4 head=3477dad8479902496fff97cafa304278638c17e2 files=11 commits=2
+2026-12-13T21:39:47.9454263+08:00 A02 pull_request completed success https://github.com/nywj07/RepoLens/actions/runs/49116454347
+2026-12-13T21:39:47.9482752+08:00 A02 push completed success https://github.com/nywj07/RepoLens/actions/runs/49116446336
+2026-12-13T21:39:58.3980492+08:00 A02 PR #2 无冲突，两项契约检查通过，未合并，main 99d9075。已更新清单，15/51。
+2026-12-13T21:42:57.5989387+08:00 A02 按授权完善 CI 后复核并合并 PR #2。保留 B/C 旧分支排除规则。
+2026-12-13T21:42:57.8774690+08:00 A02 git diff .github/workflows/ci.yml exit=0
+2026-12-13T21:42:58.7195751+08:00 [exit=0] .venv\Scripts\python.exe -m pip check
+2026-12-13T21:42:59.0810426+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests -v
+2026-12-13T21:42:59.1822299+08:00 A02 git add .github/workflows/ci.yml exit=0
+2026-12-13T21:42:59.2500039+08:00 A02 git diff --cached --check exit=0
+2026-12-13T21:42:59.4564093+08:00 A02 git commit -m ci: 运行全量测试并排除新旧备份分支 exit=0
+2026-12-13T21:42:59.5211907+08:00 A02 git log -1 --format=%H %ae exit=0
+2026-12-13T21:43:13.8570916+08:00 A02 git push origin HEAD:refs/heads/feat/a-m1 exit=0
+2026-12-13T21:43:14.9995764+08:00 A02 git ls-remote --heads origin main feat/a-m1 exit=0
+2026-12-13T21:43:35.6614712+08:00 A02 97e567e1494d88f84ec47ebf500ede0f651af011 pull_request in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116925219
+2026-12-13T21:43:35.6746904+08:00 A02 97e567e1494d88f84ec47ebf500ede0f651af011 push in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116920753
+2026-12-13T21:43:48.5831659+08:00 A02 97e567e1494d88f84ec47ebf500ede0f651af011 pull_request in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116925219
+2026-12-13T21:43:48.5904692+08:00 A02 97e567e1494d88f84ec47ebf500ede0f651af011 push in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116920753
+2026-12-13T21:43:52.4746192+08:00 A02 git diff --check origin/main...HEAD exit=0
+2026-12-13T21:43:52.5549023+08:00 A02 git diff --name-status origin/main...HEAD exit=0
+2026-12-13T21:43:52.6190769+08:00 A02 git branch -vv exit=0
+2026-12-13T21:43:52.6910777+08:00 A02 git status -sb exit=0
+2026-12-13T21:43:52.7637789+08:00 A02 git log --oneline origin/main..HEAD worklog/ exit=0
+2026-12-13T21:44:01.4489938+08:00 A02 97e567e1494d88f84ec47ebf500ede0f651af011 pull_request in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116925219
+2026-12-13T21:44:01.4525670+08:00 A02 97e567e1494d88f84ec47ebf500ede0f651af011 push in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116920753
+2026-12-13T21:44:14.3386025+08:00 A02 97e567e1494d88f84ec47ebf500ede0f651af011 pull_request in_progress  https://github.com/nywj07/RepoLens/actions/runs/49116925219
+2026-12-13T21:44:14.3458461+08:00 A02 97e567e1494d88f84ec47ebf500ede0f651af011 push completed success https://github.com/nywj07/RepoLens/actions/runs/49116920753
+2026-12-13T21:44:27.3014229+08:00 A02 97e567e1494d88f84ec47ebf500ede0f651af011 pull_request completed success https://github.com/nywj07/RepoLens/actions/runs/49116925219
+2026-12-13T21:44:27.3069670+08:00 A02 97e567e1494d88f84ec47ebf500ede0f651af011 push completed success https://github.com/nywj07/RepoLens/actions/runs/49116920753
+2026-12-13T21:44:28.8616618+08:00 A02 49116925219 full test step success
+2026-12-13T21:44:29.6316538+08:00 A02 49116920753 full test step success
+2026-12-13T21:44:30.4105298+08:00 A02 PR #2 head=97e567e1494d88f84ec47ebf500ede0f651af011 base=99d9075a3d8393d8f4af4fcc747d6600a37fecb4 mergeable=True state=clean files=12
+2026-12-13T21:44:52.0651280+08:00 A02 PR #2 merged=True sha=360aa0eb8c3715465bca00f675892e725faa18f9
+2026-12-13T21:44:53.9510441+08:00 A02 git fetch origin main exit=0
+2026-12-13T21:44:54.0209411+08:00 A02 git log -1 --oneline origin/main exit=0
+2026-12-13T21:44:54.1133593+08:00 A02 git diff --exit-code HEAD origin/main exit=0
+2026-12-13T21:45:10.9286402+08:00 A02 360aa0eb8c3715465bca00f675892e725faa18f9 push in_progress  https://github.com/nywj07/RepoLens/actions/runs/49117078817
+2026-12-13T21:45:23.8070389+08:00 A02 360aa0eb8c3715465bca00f675892e725faa18f9 push in_progress  https://github.com/nywj07/RepoLens/actions/runs/49117078817
+2026-12-13T21:45:27.9199915+08:00 A02 git switch main exit=0
+2026-12-13T21:45:28.0829373+08:00 A02 git merge --ff-only origin/main exit=0
+2026-12-13T21:45:28.1458833+08:00 A02 git ls-tree -r --name-only origin/main worklog/ exit=0
+2026-12-13T21:45:28.5002338+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests -v
+2026-12-13T21:45:28.6207632+08:00 A02 git switch feat/a-m1 exit=0
+2026-12-13T21:45:28.6974397+08:00 A02 git status -sb exit=0
+2026-12-13T21:45:28.7601127+08:00 A02 git branch -vv exit=0
+2026-12-13T21:45:36.7162783+08:00 A02 360aa0eb8c3715465bca00f675892e725faa18f9 push in_progress  https://github.com/nywj07/RepoLens/actions/runs/49117078817
+2026-12-13T21:45:49.5891315+08:00 A02 360aa0eb8c3715465bca00f675892e725faa18f9 push in_progress  https://github.com/nywj07/RepoLens/actions/runs/49117078817
+2026-12-13T21:46:02.5310610+08:00 A02 360aa0eb8c3715465bca00f675892e725faa18f9 push completed success https://github.com/nywj07/RepoLens/actions/runs/49117078817
+2026-12-13T21:46:03.3398071+08:00 A02 49117078817 full test step success
+2026-12-13T21:46:21.8611214+08:00 A02 PR #2 合并完成。main 与 origin/main 360aa0e 一致，主线复测 73/73，失败、错误、跳过均0。三项 CI 全量步骤成功，无个人记录入主线。已返回 feat/a-m1，保留六份文档，未变更 backup_A。进度 15/51，下一步 A03.1。
+2026-12-13T22:05:46.1487922+08:00 A03.1 开始。核对手册、工作区和恢复点。当前 feat/a-m1 97e567e，六份未跟踪文档保留。
+2026-12-13T22:05:56.1435132+08:00 A03.1 git fetch origin main exit=0
+2026-12-13T22:05:57.9077300+08:00 A03.1 git ls-remote --heads origin exit=0
+2026-12-13T22:05:58.0060205+08:00 A03.1 git ls-tree -r --name-only origin/main src/repolens/mining src/repolens/storage src/repolens/statistics exit=0
+2026-12-13T22:06:16.0770148+08:00 A03.1 git merge --ff-only origin/main exit=0
+2026-12-13T22:06:47.1804474+08:00 A03.1 用户确认真实 CLI 帮助、参数错误、待接入报错。测试替身仅限 tests；B01/B02/C01 待输入，流水线留 A03.2。
+2026-12-13T22:06:47.5888223+08:00 [exit=0] .venv\Scripts\python.exe -I -m repolens run --help
+2026-12-13T22:07:30.6315625+08:00 [exit=0] .venv\Scripts\python.exe -m unittest tests.acceptance.test_micro_repo -v
+2026-12-13T22:07:43.3875898+08:00 [exit=0] .venv\Scripts\python.exe -c from tests.acceptance.test_micro_repo import invoke_cli, TemporaryDirectory, Path
+with TemporaryDirectory(dir='tmp/A03.1',prefix='微仓 ') as d:
+    p=Path(d)/'研究 配置.toml'
+    p.write_text('# preflight only',encoding='utf-8')
+    for args,code in [(('--help',),0),(('run','--help'),0),(('run','--repo','micro'),2),(('run','--config','不存在.toml'),2),(('run','--config',p.name,'--repo','micro'),1)]:
+        proc=invoke_cli(d,*args)
+        print(args,proc.returncode,proc.stdout,proc.stderr)
+        assert proc.returncode==code
+    assert list(Path(d).iterdir())==[p]
+assert not Path(d).exists()
+print('cleanup OK')
+2026-12-13T22:07:44.1803522+08:00 [exit=0] .venv\Scripts\python.exe -m unittest discover -s tests -v
+2026-12-13T22:07:44.2894915+08:00 A03.1 git status -sb -uall exit=0
+2026-12-13T22:07:56.5445522+08:00 A03.1 通过 16/51。新增 src/repolens/__main__.py、cli.py 和 tests/acceptance/test_micro_repo.py。专项5/5，全套78/78，失败错误跳过均0。CLI 预检码0/2/1符合预期，临时目录清理通过。手册、清单已更新，证据 evidence/A03.1/tests.txt。下一步 A03.2 待输入 B01/B02/C01，未提交推送备份。
+2026-12-14T00:48:57.7963033+08:00 A03.2 前置兼容性核查，隔离导出 1303bda，B01/B02 unittest 3+6 通过 exit=0；叠加 360aa0e 主线协议后 discover -s tests 共82，77通过5错误 exit=1（完整 OID）；真实微仓 iter_changes exit=1（UTC datetime）。命令与输出 evidence/B-review/。未改任务勾选，待 B 适配。
+2026-12-15T12:09:31.2957404+08:00 A03.2 开始，feat/a-m1。ls-remote 沙箱 TLS 失败，重试中。保留 A03.1 文件。
+2026-12-15T12:10:59.5544584+08:00 A03.2 fetch/ls-remote exit=0。main 360aa0e，B 922e88d，C 374d707。已获确认临时组合，关键字传递 ctx。
+2026-12-15T12:11:39.7578476+08:00 A03.2 python -B -m unittest tests.acceptance.test_micro_repo -v exit=0
+2026-12-15T12:12:00.0981439+08:00 A03.2 python -B worklog/A/evidence/A03.2/probe.py exit=0
+2026-12-15T12:12:10.0085590+08:00 A03.2 python -B -m unittest discover -s tests -v exit=0
+2026-12-15T12:12:28.7222590+08:00 A03.2 python -B -m unittest discover -s tests -v exit=0
+2026-12-15T12:12:28.7832619+08:00 A03.2 通过，17/51。更新 cli.py、tests/acceptance/test_micro_repo.py，新增 app/pipeline.py。7/7，80/80，失败错误跳过均0。临时组合真实 CLI exit=0，5 SHA、4 行 S/T 和结构变化核实，证据 evidence/A03.2/。未合并提交推送或备份。下一步 A03.3。
+2026-12-15T13:54:04.1125743+08:00 A03.3 开始。git fetch、ls-remote exit=0。main 360aa0e B 922e88d C 374d707，B 仅有 Lag-3 表字段。
+2026-12-15T13:54:53.2951776+08:00 A03.3 python -B -m unittest tests.acceptance.test_micro_repo -v exit=0
+2026-12-15T13:55:26.1796933+08:00 A03.3 python -B -m unittest tests.acceptance.test_micro_repo -v exit=0
+2026-12-15T13:55:52.9702997+08:00 A03.3 python -B -m unittest discover -s tests -v exit=0
+2026-12-15T13:56:12.6503806+08:00 A03.3 python -B worklog/A/evidence/A03.3/capture.py exit=0
+2026-12-15T13:56:24.1313803+08:00 A03.3 更新 pipeline.py、cli.py、test_micro_repo.py。82/82 通过，无失败错误跳过。临时 capture.py 截获 C 计算结果，检查点=4 后调用，C1 hit C2、C3 censored。B04.4 save_lag 尚缺，未完成正式回填，进度17/51。
+2026-12-15T19:09:32.5540488+08:00 A03.3 git fetch/ls-remote exit=0，B cbd27fe C 374d707 main 360aa0e。python -B worklog/A/evidence/A03.3/real_b_cbd27fe.py exit=0。
+2026-12-15T19:09:58.2350630+08:00 python -B worklog/A/evidence/A03.3/retest_b.py unittest discover -s tests -v exit=0
+2026-12-15T19:10:16.8010243+08:00 python -B worklog/A/evidence/A03.3/edge.py exit=0
+2026-12-15T19:10:27.4620269+08:00 A03.3 PR #3 open clean，push/PR CI 成功，B 102/102，真实三方 CLI 回填通过，edge.py 进程成功但实测重复 reason 变化、错误 run_id 与距离不符的命中 SHA 被接受。待复测，未合并。
+2026-12-15T20:17:46.0259878+08:00 A03.1 单独交付开始，HEAD 360aa0e，暂存区空。按功能分离，只推 feat/a-m1。
+2026-12-15T20:17:49.2219698+08:00 A03.1 隔离导出、复测和按文件对象暂存 exit=0
+2026-12-15T20:18:29.7979887+08:00 A03.1 隔离 unittest CLI 5/5，discover -s tests 78/78，无失败错误跳过，evidence/A03.1/push-all.txt。git diff --cached --check、commit、push origin HEAD:refs/heads/feat/a-m1、ls-remote exit=0，远端 e8e4266f1d6e51940aaf89145245bc9031b4edf8。工作区四文件 SHA256 未变。未创建 PR、合并或备份。
+2026-12-15T20:25:25.9705607+08:00 A03.2 隔离分离与复测 python -B -X utf8 worklog/A/evidence/A03.2/stage32.py exit=0
+2026-12-15T20:26:06.1506207+08:00 A03.2 隔离专项7/7，全套80/80，真实微仓验证通过。git diff --cached --check、commit、push origin HEAD:refs/heads/feat/a-m1、ls-remote exit=0，远端 d2b9f3c6071a70881280b1da47cd818395a140bf。A03.3 工作区哈希未变，未合并。
+2026-12-15T20:29:49.8621946+08:00 已确认每个子步骤双分支同步。pull --ff-only backup_A、ls-remote exit=0，feat/a-m1 d2b9f3c 已同步，backup_A 194926b，补档 A02 收尾、A03.1–3 和 B-review。

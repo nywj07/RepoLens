@@ -1,0 +1,21 @@
+{'B0': '67cd4865452a2626ebf8a909eb35629f5b6f1bf5', 'C1': 'd86e79a0700397296839cd62a92d33c689b536d1', 'C2': 'c7df29305794fa71e0a59797cc1aa79429ab3741', 'C3': 'ec02af1785fc3d034f59d9fd98d58c81226c6de6', 'C4': '3613e6a186528486cf37c692890132330af80bb4'}
+0 probe
+
+[(1, 1, 0, 0), (2, 1, 1, 0), (3, 1, 0, 1), (4, 0, 1, 0)]
+[(1, 'hit', 1, 'heuristic'), (2, 'not_applicable', None, None), (3, 'censored', None, None), (4, 'not_applicable', None, None)]
+0 [('F0.1', 'total', 1)]
+1 [('F0.1', 'total', 1)]
+2 [('F0.1', 'subtotal', 1)]
+3 [('F0.1', 'subtotal', 2)]
+4 [('F0.1', 'subtotal', 2)]
+1 [lag3]
+2 lag3_den=0+[lag3]
+3 censored+lag3_den=0+[lag3]
+4 sync_den=0+lag3_den=0+[lag3]
+repeat unchanged False
+1 [lag3]
+2 lag3_den=0+[lag3]
+3 censored+lag3_den=0+[lag3]+censored+lag3_den=0
+4 sync_den=0+lag3_den=0+[lag3]+sync_den=0+lag3_den=0
+run_id accepted c7df29305794fa71e0a59797cc1aa79429ab3741
+lag3_match_sha accepted ec02af1785fc3d034f59d9fd98d58c81226c6de6

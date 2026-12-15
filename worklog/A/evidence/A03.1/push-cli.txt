@@ -1,0 +1,20 @@
+['tests.acceptance.test_micro_repo'] exit=0
+test_miner_order_and_bytes (tests.acceptance.test_micro_repo.AdapterTests.test_miner_order_and_bytes) ... ok
+
+test_store_replay_and_reader (tests.acceptance.test_micro_repo.AdapterTests.test_store_replay_and_reader) ... ok
+
+test_bad_arguments (tests.acceptance.test_micro_repo.CliTests.test_bad_arguments) ... ok
+
+test_help (tests.acceptance.test_micro_repo.CliTests.test_help) ... ok
+
+test_unwired_run_produces_no_results (tests.acceptance.test_micro_repo.CliTests.test_unwired_run_produces_no_results) ... ok
+
+
+
+----------------------------------------------------------------------
+
+Ran 5 tests in 0.434s
+
+
+
+OK

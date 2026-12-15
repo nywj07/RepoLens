@@ -1,5 +1,8 @@
 # RepoLens｜A 操作手册 v8
 
+**每个编号子步骤当轮更新日志、清单并同步两条分支（本人已授权）**　每轮及时追加日志和证据、更新清单，受阻或失败也当轮备份，不等卡末。通过后复测并核对正式文件，独立提交、推送到 feat/a-m1，再将脱敏的进度、日志、证据和对应快照提交、推送到 backup_A。分别核对远端 SHA，记录同步状态。无正式改动只核对功能分支，不做空提交。待复测成果仅作标记清楚的备份。每卡通过后再按授权办理 PR 和主线合并。
+
+
 **项目仓库**　[nywj07/RepoLens](https://github.com/nywj07/RepoLens)　默认分支 `main`。
 
 **工作目录**　`<PROJECT_ROOT>`。首次规划后直接在此目录执行 A00.1，核对 `origin`，无需重复初始化或克隆。
@@ -472,7 +475,7 @@ python -m unittest discover -s tests/unit/analysis -p test_parser.py -v
 
 #### 步骤 1　准备输入和测试文件
 
-- [ ] **A03.1**　建立独立临时工作目录，准备假采集器、内存写入器和 CLI 子进程测试。
+- [x] **A03.1**　建立独立临时工作目录，准备假采集器、内存写入器和 CLI 子进程测试。
 
 **目标文件**　`src/repolens/__main__.py`、`src/repolens/cli.py`、`src/repolens/app/pipeline.py`、`tests/acceptance/test_micro_repo.py`。
 
@@ -491,7 +494,7 @@ python -m unittest discover -s tests/unit/analysis -p test_parser.py -v
 
 > **输入检查**　只在替换模拟对象时读取 B 的 B01–B02 代码版本和 C 的 C01 版本。未齐时先用替身验证本步接口，报告缺少的版本并保留恢复点。取齐后运行临时 Git、SQLite 和 CLI，失败时才把具体失败样例交给对应模块负责人。
 
-- [ ] **A03.2**　接命令行入口，先用假对象验证顺序，再换成 B01、B02 和 C01 的真实实现。
+- [x] **A03.2**　接命令行入口，先用假对象验证顺序，再换成 B01、B02 和 C01 的真实实现。
 
 - **写 CLI 入口并注入三方实现**　__main__.py 调用 cli.main。先接内存 miner、store、stats，随后替换为 B01 的真实临时 Git、B02 的新 SQLite 库与 C01 的窗口函数。真实夹具用 src/pkg/ 和 tests/ 两个根，禁止把演示函数当成项目源码导入。
 

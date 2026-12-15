@@ -1,0 +1,43 @@
+ ok
+
+test_missing_configuration_produces_no_results (tests.acceptance.test_micro_repo.CliTests.test_missing_configuration_produces_no_results) ... ok
+
+test_order (tests.acceptance.test_micro_repo.PipelineTests.test_order) ... ok
+
+test_wrong_baseline_no_writes (tests.acceptance.test_micro_repo.PipelineTests.test_wrong_baseline_no_writes) ... ok
+
+
+
+----------------------------------------------------------------------
+
+Ran 7 tests in 0.529s
+
+
+
+OK
+
+
+ ok
+
+test_same_name_precedes_hash (unit.tracking.test_match.TrackingTests.test_same_name_precedes_hash) ... ok
+
+test_stub_is_not_a_unique_rename (unit.tracking.test_match.TrackingTests.test_stub_is_not_a_unique_rename) ... ok
+
+test_valid_empty_file_is_not_a_gap (unit.tracking.test_match.TrackingTests.test_valid_empty_file_is_not_a_gap) ... ok
+
+
+
+----------------------------------------------------------------------
+
+Ran 80 tests in 0.679s
+
+
+
+OK
+
+
+{'B0': '67cd4865452a2626ebf8a909eb35629f5b6f1bf5', 'C1': 'd86e79a0700397296839cd62a92d33c689b536d1', 'C2': 'c7df29305794fa71e0a59797cc1aa79429ab3741', 'C3': 'ec02af1785fc3d034f59d9fd98d58c81226c6de6', 'C4': '3613e6a186528486cf37c692890132330af80bb4'}
+0 probe
+
+[(1, 1, 0, 0), (2, 1, 1, 0), (3, 1, 0, 1), (4, 0, 1, 0)]
+Git + CLI + SQLite verified

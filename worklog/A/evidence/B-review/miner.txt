@@ -1,0 +1,22 @@
+360aa0e / 1303bda ('-c', "from tests.fixtures.git.build import build_micro_repo\nfrom repolens.mining.history import iter_changes\nfrom pathlib import Path\nimport tempfile\nwith tempfile.TemporaryDirectory() as repo:\n    ids=build_micro_repo(repo)\n    print(len(list(iter_changes(dict(repo=repo,tip=ids['C4'],run_id='micro',object_format='sha1',start=1672531200,end=1675209600)))))\n") exit=1
+Traceback (most recent call last):
+
+  File "<string>", line 7, in <module>
+
+  File "<isolated>\src\repolens\mining\history.py", line 264, in iter_changes
+
+    yield ChangeSet(revision=revision, files=files)
+
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "<string>", line 5, in __init__
+
+  File "<isolated>\src\repolens\contracts\models.py", line 75, in __post_init__
+
+    validate_change(self)
+
+  File "<isolated>\src\repolens\contracts\models.py", line 92, in validate_change
+
+    raise ValueError("expected UTC datetime")
+
+ValueError: expected UTC datetime

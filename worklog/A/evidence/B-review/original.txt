@@ -1,0 +1,40 @@
+360aa0e / 1303bda ('-m', 'unittest', 'discover', '-s', 'tests/unit/mining', '-v') exit=0
+test_baseline_has_both_files (test_history.MicroRepoTest.test_baseline_has_both_files) ... ok
+
+test_classify_roles (test_history.MicroRepoTest.test_classify_roles) ... ok
+
+test_five_commits_in_order (test_history.MicroRepoTest.test_five_commits_in_order) ... ok
+
+
+
+----------------------------------------------------------------------
+
+Ran 3 tests in 4.088s
+
+
+
+OK
+
+
+360aa0e / 1303bda ('-m', 'unittest', 'discover', '-s', 'tests/integration/storage', '-v') exit=0
+test_baseline_and_increment_write (test_apply.ApplyTest.test_baseline_and_increment_write) ... ok
+
+test_failure_rolls_back_checkpoint (test_apply.ApplyTest.test_failure_rolls_back_checkpoint) ... ok
+
+test_migration_has_14_tables (test_apply.ApplyTest.test_migration_has_14_tables) ... ok
+
+test_same_seq_diff_sha_rejected (test_apply.ApplyTest.test_same_seq_diff_sha_rejected) ... ok
+
+test_same_seq_same_sha_is_idempotent (test_apply.ApplyTest.test_same_seq_same_sha_is_idempotent) ... ok
+
+test_skip_sequence_rejected (test_apply.ApplyTest.test_skip_sequence_rejected) ... ok
+
+
+
+----------------------------------------------------------------------
+
+Ran 6 tests in 0.320s
+
+
+
+OK
