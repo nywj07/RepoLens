@@ -47,3 +47,25 @@ def outer(self):
 """
         blob = parse_blob(as_blob(text.encode()))
         self.assertEqual([f.params for f in blob.definitions], [4, 2, 5])
+
+    def test_cc_v1(self):
+        cases = [
+            ("if xs and flag:\n    return [x for x in xs if x > 0]\nelif flag:\n    return []", 6, 1),
+            ("if a: pass\nelse:\n    if b: pass", 3, 2),
+            ("return a if a and b and c or d else b", 5, 0),
+            ("return {k:v for k in xs for v in k if a and b if c}", 6, 0),
+            ("return {x for x in xs}, (y for y in ys if y)", 4, 0),
+            ("try:\n    with ctx: pass\nexcept A: pass\nexcept B: pass\nfinally: pass", 3, 2),
+            ("try: pass\nexcept* A: pass", 2, 1),
+            ("async with ctx:\n    async for x in xs:\n        while a: pass", 3, 3),
+            ("for x in xs: pass\nelse: pass", 2, 1),
+            ("match x:\n    case 1: pass\n    case _ if a or b: pass\n    case _ as name: pass", 5, 1),
+            ("match x:\n    case 1 | _: pass", 1, 1),
+            ("match x:\n    case value: pass", 1, 1),
+            ("def inner(): return a or b\nreturn lambda: a if b else c", 1, 0),
+        ]
+        for body, cc, depth in cases:
+            with self.subTest(body=body):
+                source = "async def f():\n    " + body.replace("\n", "\n    ")
+                fn = parse_blob(as_blob(source.encode())).definitions[0]
+                self.assertEqual((fn.cc, fn.depth), (cc, depth))

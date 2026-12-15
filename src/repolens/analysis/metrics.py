@@ -1,4 +1,4 @@
-"""M1 metrics. Only statement-level if/elif contributes to CC and depth."""
+"""Physical lines, effective parameters and cc-v1 structural metrics."""
 
 import ast
 from bisect import bisect_right
@@ -40,6 +40,14 @@ def _doc_ranges(tree: ast.Module, lines: list[str]):
             stmt = scope.body[0]
             yield (position(stmt.lineno, stmt.col_offset),
                    position(stmt.end_lineno, stmt.end_col_offset))
+
+
+def _irrefutable(pattern: ast.pattern) -> bool:
+    if isinstance(pattern, ast.MatchAs):
+        return pattern.pattern is None or _irrefutable(pattern.pattern)
+    if isinstance(pattern, ast.MatchOr):
+        return any(map(_irrefutable, pattern.patterns))
+    return False
 
 
 class SourceLines:
@@ -85,9 +93,18 @@ class SourceLines:
                 return
             if isinstance(node, ast.Lambda):
                 return
-            if isinstance(node, ast.If):
+            if isinstance(node, (ast.If, ast.IfExp, ast.For, ast.AsyncFor, ast.While,
+                                 ast.ExceptHandler)):
                 cc += 1
-                if node.lineno not in self.elifs:
+            elif isinstance(node, ast.BoolOp):
+                cc += len(node.values) - 1
+            elif isinstance(node, ast.comprehension):
+                cc += 1 + len(node.ifs)
+            elif isinstance(node, ast.match_case):
+                cc += 2 if node.guard is not None else int(not _irrefutable(node.pattern))
+            if isinstance(node, (ast.If, ast.For, ast.AsyncFor, ast.While, ast.Try,
+                                 ast.TryStar, ast.With, ast.AsyncWith, ast.Match)):
+                if not isinstance(node, ast.If) or node.lineno not in self.elifs:
                     level += 1
                 depth = max(depth, level)
             for child in ast.iter_child_nodes(node):

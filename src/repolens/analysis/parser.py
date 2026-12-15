@@ -26,7 +26,7 @@ class ParserRules:
     @property
     def parser_key(self) -> str:
         major, minor = sys.version_info[:2]
-        return (f"py{major}.{minor}:ast-index-v3:exec:type_comments=0:cc-micro-v1:{FINGERPRINT_VERSION}:"
+        return (f"py{major}.{minor}:ast-index-v3:exec:type_comments=0:cc-v1:{FINGERPRINT_VERSION}:"
                 f"max={self.max_blob_bytes}")
 
 
