@@ -1006,3 +1006,7 @@ print('cleanup OK')
 2026-12-16T00:49:49.4284631+08:00 A04.6 backup_A dc6b32413c67506914fbb23bbf955eaf48417bb7 verified battery=0.5
 2026-12-16T00:51:38.4320186+08:00 A04.6 main 160e177 unittest discover -s tests -v exit=0
 - 2026-12-16T00:52:34.4606687+08:00 PR #8 已合并至 main 160e177ee7f6bb62702c566980db32e015c3915e，PR CI 49594282487、主线 CI 49594561930 成功。本地复测见 worklog/A/evidence/A04.6/main.txt。未合并计数 0。
+2026-12-16T00:53:31.0872153+08:00 A05.1 .venv python -B -X utf8 -m unittest discover -s tests/unit -v exit=0 worklog/A/evidence/A05.1/unit.txt
+2026-12-16T00:53:34.8749062+08:00 A05.1 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A05.1/all.txt
+- 2026-12-16T00:53:46.8910753+08:00 A05.1 通过 27/51，test(tracking): 固定跨文件候选与季度事件预期。unit 156/156 跳过0 all 165/167 跳过2，失败错误0。[证据](evidence/A05.1/all.txt) feat/a-m2 tests/unit/tracking/test_cross_file.py tests/unit/statistics/test_rq2.py
+2026-12-16T00:54:24.6711553+08:00 A05.1 feat/a-m2 93d05b359df6d7320cb7b3fb3a165b1819580f9b push verified

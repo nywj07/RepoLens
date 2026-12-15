@@ -50,7 +50,8 @@
 - 2026-12-16T00:48:39.1060249+08:00 A04.5 通过 25/51，feat(analysis): 按月末内容缓存 LibCST 并唯一对齐定义。unit 43/43 跳过0 all 162/164 跳过2，失败错误0。[证据](evidence/A04.5/all.txt)
 - 2026-12-16T00:49:36.0983773+08:00 A04.6 通过 26/51，test(analysis): 验证 LibCST 解析失败保留 AST 与未知值。unit 44/44 跳过0 all 163/165 跳过2，失败错误0。[证据](evidence/A04.6/all.txt)
 - 2026-12-16T00:52:34.4606687+08:00 PR #8 已合并至 main 160e177ee7f6bb62702c566980db32e015c3915e，PR CI 49594282487、主线 CI 49594561930 成功。本地复测见 worklog/A/evidence/A04.6/main.txt。未合并计数 0。
-- 恢复位置：A05.1
+- 2026-12-16T00:53:46.8910753+08:00 A05.1 通过 27/51，test(tracking): 固定跨文件候选与季度事件预期。unit 156/156 跳过0 all 165/167 跳过2，失败错误0。[证据](evidence/A05.1/all.txt)
+- 恢复位置：A05.2
 - 正式交付：feat/a-m1 已推送 eb04a31、ff9c258，[PR #1](https://github.com/nywj07/RepoLens/pull/1) 已合并至 main，[99d9075](https://github.com/nywj07/RepoLens/commit/99d9075a3d8393d8f4af4fcc747d6600a37fecb4)。2026-12-13T20:15:29.5502730+08:00 本地 29/29，[主线 CI](https://github.com/nywj07/RepoLens/actions/runs/49108130724) 通过。
 - 个人备份：原摘要见 [c9364f4](https://github.com/nywj07/RepoLens/commit/c9364f4)，A00–A02 已补齐至 [backup_A](https://github.com/nywj07/RepoLens/tree/backup_A)，独立目录为同级 RepoLens-backup_A。
 
@@ -99,7 +100,7 @@
 
 ### A05
 
-- [ ] **A05.1** 建立跨文件移动、复制、同名、缺口和季度边界的事件夹具。为一个季度预写每个身份应计入的不同 seq。
+- [x] **A05.1** 建立跨文件移动、复制、同名、缺口和季度边界的事件夹具。为一个季度预写每个身份应计入的不同 seq。
 - [ ] **A05.2** 建立新旧引用与双指纹索引，保留重命名与路径证据。
 - [ ] **A05.3** 隔离解析缺口，先同名再精确改名或移动。复制分配新身份，歧义保留候选。
 - [ ] **A05.4** 锁定期初仍在的函数，保留零次修改，按不同 seq 去重。单列删除、中断和新增。
