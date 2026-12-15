@@ -1,0 +1,31 @@
+test_bad_arguments (tests.acceptance.test_micro_repo.CliTests.test_bad_arguments) ... ok
+test_help (tests.acceptance.test_micro_repo.CliTests.test_help) ... ok
+test_missing_configuration_produces_no_results (tests.acceptance.test_micro_repo.CliTests.test_missing_configuration_produces_no_results) ... ok
+test_real_merge (tests.acceptance.test_micro_repo.CliTests.test_real_merge) ... ok
+test_real_micro (tests.acceptance.test_micro_repo.CliTests.test_real_micro) ... ok
+{'B0': '67cd4865452a2626ebf8a909eb35629f5b6f1bf5', 'C1': 'd86e79a0700397296839cd62a92d33c689b536d1', 'C2': 'c7df29305794fa71e0a59797cc1aa79429ab3741', 'C3': 'ec02af1785fc3d034f59d9fd98d58c81226c6de6', 'C4': '3613e6a186528486cf37c692890132330af80bb4', 'M': '975c5f4a68cdffcf01a0648140533c2d15712445'} 0 'probe\n' ''
+[(0, '67cd4865452a2626ebf8a909eb35629f5b6f1bf5', None), (1, 'd86e79a0700397296839cd62a92d33c689b536d1', '67cd4865452a2626ebf8a909eb35629f5b6f1bf5'), (2, 'c7df29305794fa71e0a59797cc1aa79429ab3741', 'd86e79a0700397296839cd62a92d33c689b536d1'), (3, '975c5f4a68cdffcf01a0648140533c2d15712445', 'c7df29305794fa71e0a59797cc1aa79429ab3741')]
+[]
+[(1, 1, 0, 0, 0, 'censored', None, None, None), (2, 1, 1, 0, 0, 'not_applicable', None, None, None), (3, 1, 1, 1, 1, 'not_applicable', None, None, None)]
+[('F0.1', 'total', 1)]
+[('F0.1', 'total', 1)]
+[('F0.1', 'subtotal', 1)]
+[('F0.1', 'subtotal', 2)]
+[(3,)]
+1 '' 'repolens: expected a local Git repository and a fresh external database\n'
+
+----------------------------------------------------------------------
+Ran 5 tests in 5.646s
+
+OK
+{'B0': '67cd4865452a2626ebf8a909eb35629f5b6f1bf5', 'C1': 'd86e79a0700397296839cd62a92d33c689b536d1', 'C2': 'c7df29305794fa71e0a59797cc1aa79429ab3741', 'C3': 'ec02af1785fc3d034f59d9fd98d58c81226c6de6', 'C4': '3613e6a186528486cf37c692890132330af80bb4'} 0 'probe\n' ''
+[(0, '67cd4865452a2626ebf8a909eb35629f5b6f1bf5', None), (1, 'd86e79a0700397296839cd62a92d33c689b536d1', '67cd4865452a2626ebf8a909eb35629f5b6f1bf5'), (2, 'c7df29305794fa71e0a59797cc1aa79429ab3741', 'd86e79a0700397296839cd62a92d33c689b536d1'), (3, 'ec02af1785fc3d034f59d9fd98d58c81226c6de6', 'c7df29305794fa71e0a59797cc1aa79429ab3741'), (4, '3613e6a186528486cf37c692890132330af80bb4', 'ec02af1785fc3d034f59d9fd98d58c81226c6de6')]
+[]
+[(1, 1, 0, 0, 0, 'hit', 1, 'c7df29305794fa71e0a59797cc1aa79429ab3741', 'heuristic'), (2, 1, 1, 0, 0, 'not_applicable', None, None, None), (3, 1, 0, 1, 0, 'censored', None, None, None), (4, 0, 1, 0, 0, 'not_applicable', None, None, None)]
+[('F0.1', 'total', 1)]
+[('F0.1', 'total', 1)]
+[('F0.1', 'subtotal', 1)]
+[('F0.1', 'subtotal', 2)]
+[('F0.1', 'subtotal', 2)]
+[(3,)]
+1 '' 'repolens: expected a local Git repository and a fresh external database\n'
