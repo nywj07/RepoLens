@@ -1,4 +1,4 @@
-"""M1 metrics. Only statement-level if/elif contributes to CC and depth."""
+"""Physical lines, effective parameters and cc-v1 structural metrics."""
 
 import ast
 from bisect import bisect_right
@@ -42,6 +42,14 @@ def _doc_ranges(tree: ast.Module, lines: list[str]):
                    position(stmt.end_lineno, stmt.end_col_offset))
 
 
+def _irrefutable(pattern: ast.pattern) -> bool:
+    if isinstance(pattern, ast.MatchAs):
+        return pattern.pattern is None or _irrefutable(pattern.pattern)
+    if isinstance(pattern, ast.MatchOr):
+        return any(map(_irrefutable, pattern.patterns))
+    return False
+
+
 class SourceLines:
     """Tokenize once per file. File rows include module statements and decorators."""
 
@@ -64,7 +72,8 @@ class SourceLines:
                 self.elifs.add(start)
             if token.string == "@" and not lines[start - 1][:col].strip():
                 self._decorators.append(start)
-            self.code.update(range(start, token.end[0] + 1))
+            self.code.update(row for row in range(start, token.end[0] + 1)
+                             if lines[row - 1].strip())
 
     def measure(self, fn: Function) -> tuple[int, int, int]:
         """Return CC, maximum depth and physical SLOC for this function only."""
@@ -84,9 +93,18 @@ class SourceLines:
                 return
             if isinstance(node, ast.Lambda):
                 return
-            if isinstance(node, ast.If):
+            if isinstance(node, (ast.If, ast.IfExp, ast.For, ast.AsyncFor, ast.While,
+                                 ast.ExceptHandler)):
                 cc += 1
-                if node.lineno not in self.elifs:
+            elif isinstance(node, ast.BoolOp):
+                cc += len(node.values) - 1
+            elif isinstance(node, ast.comprehension):
+                cc += 1 + len(node.ifs)
+            elif isinstance(node, ast.match_case):
+                cc += 2 if node.guard is not None else int(not _irrefutable(node.pattern))
+            if isinstance(node, (ast.If, ast.For, ast.AsyncFor, ast.While, ast.Try,
+                                 ast.TryStar, ast.With, ast.AsyncWith, ast.Match)):
+                if not isinstance(node, ast.If) or node.lineno not in self.elifs:
                     level += 1
                 depth = max(depth, level)
             for child in ast.iter_child_nodes(node):
@@ -95,3 +113,10 @@ class SourceLines:
         for statement in fn.body:
             visit(statement, 0)
         return cc, depth, len(rows)
+
+
+def measure(fn: Function, tokens: SourceLines, scope: str | None) -> dict[str, int]:
+    """Scope is the direct enclosing class name, or None for non-methods."""
+    cc, depth, sloc = tokens.measure(fn)
+    return dict(cc=cc, depth=depth, sloc=sloc,
+                params=len(parameters(fn, method=scope is not None)))
