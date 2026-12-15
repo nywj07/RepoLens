@@ -993,3 +993,7 @@ print('cleanup OK')
 2026-12-16T00:46:49.9474620+08:00 A04.4 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A04.4/all.txt
 - 2026-12-16T00:47:03.2978341+08:00 A04.4 通过 24/51，feat(analysis): 按区间记录四类异味并分别统计条目与函数。unit 40/40 跳过0 all 159/161 跳过2，失败错误0。[证据](evidence/A04.4/all.txt) feat/a-m2 src/repolens/analysis/smells.py tests/unit/analysis/test_metrics.py src/repolens/tracking/match.py
 2026-12-16T00:47:09.9925586+08:00 A04.4 feat/a-m2 b5bb9f56c960a16eec3c62cef35301f38278816e push verified
+2026-12-16T00:48:17.9616865+08:00 A04.5 .venv python -B -X utf8 -m unittest discover -s tests/unit/analysis -v exit=0 worklog/A/evidence/A04.5/unit.txt
+2026-12-16T00:48:22.0146281+08:00 A04.5 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A04.5/all.txt
+- 2026-12-16T00:48:39.1060249+08:00 A04.5 通过 25/51，feat(analysis): 按月末内容缓存 LibCST 并唯一对齐定义。unit 43/43 跳过0 all 162/164 跳过2，失败错误0。[证据](evidence/A04.5/all.txt) feat/a-m2 src/repolens/analysis/cst_features.py tests/unit/analysis/test_cst_features.py
+2026-12-16T00:48:46.0491500+08:00 A04.5 feat/a-m2 696d4bf7f5e1a63017e6f177368f4bd58638cd2e push verified
