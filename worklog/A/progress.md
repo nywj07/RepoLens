@@ -57,6 +57,7 @@
 - 2026-12-16T01:03:20.5582268+08:00 A05.4 通过 30/51，feat(rq2): 锁定季度期初样本并按主线序号去重。unit 64/64 跳过0 all 171/173 跳过2，失败错误0。[证据](evidence/A05.4/all.txt)
 - 2026-12-16T01:04:52.7723448+08:00 A05.5 通过 31/51，feat(rq2): 分季度和长度层估计 Spearman 并记录排除原因。unit 66/66 跳过0 all 173/175 跳过2，失败错误0。[证据](evidence/A05.5/all.txt)
 - 2026-12-16T01:09:39.1437268+08:00 A05.6 通过 32/51，test(rq2): 核验季度质量和一对一关系并对齐真实夹具短路计分。unit 167/167 跳过0 all 176/178 跳过2，失败错误0。[证据](evidence/A05.6/all.txt)
+- 2026-12-16T01:12:58.7751057+08:00 PR #10 已合并至 main f4d0ef63ade78f8b0b25df195c73273407d9ebab，PR CI 49598731791、主线 CI 49598992999 成功。本地复测见 worklog/A/evidence/A05.6/main.txt。未合并计数 0。
 - 恢复位置：A06.1
 - 正式交付：feat/a-m1 已推送 eb04a31、ff9c258，[PR #1](https://github.com/nywj07/RepoLens/pull/1) 已合并至 main，[99d9075](https://github.com/nywj07/RepoLens/commit/99d9075a3d8393d8f4af4fcc747d6600a37fecb4)。2026-12-13T20:15:29.5502730+08:00 本地 29/29，[主线 CI](https://github.com/nywj07/RepoLens/actions/runs/49108130724) 通过。
 - 个人备份：原摘要见 [c9364f4](https://github.com/nywj07/RepoLens/commit/c9364f4)，A00–A02 已补齐至 [backup_A](https://github.com/nywj07/RepoLens/tree/backup_A)，独立目录为同级 RepoLens-backup_A。
