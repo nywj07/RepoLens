@@ -76,3 +76,14 @@ class C:
         self.assertTrue(all(r.has_docstring and r.fully_annotated for r in aligned))
         self.assertIsNone(rows[-1][1].has_docstring)
         self.assertEqual({v[0] for v in cache.values()}, {"ok", "failed"})
+
+    def test_real_syntax_failure_preserves_ast(self):
+        from repolens.analysis.cst_features import extract_cst
+        parsed = parse_blob(METHOD)
+        original = tuple(parsed.definitions)
+        row, = extract_cst(as_blob(b"async def broken("), parsed.definitions)
+        self.assertFalse(row.cst_aligned)
+        self.assertIsNone(row.annotated_params)
+        self.assertIsNone(row.has_return_annotation)
+        self.assertEqual(parsed.definitions, original)
+        self.assertEqual(len(original), 1)
