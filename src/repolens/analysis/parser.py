@@ -12,7 +12,7 @@ from repolens.contracts import BlobInput, Diagnostic, FunctionDef, ParsedBlob
 
 from .fingerprint import VERSION as FINGERPRINT_VERSION, fingerprints
 
-from .metrics import SourceLines, parameters
+from .metrics import SourceLines, measure
 
 
 @dataclass(frozen=True)
@@ -26,7 +26,7 @@ class ParserRules:
     @property
     def parser_key(self) -> str:
         major, minor = sys.version_info[:2]
-        return (f"py{major}.{minor}:ast-index-v2:exec:type_comments=0:cc-micro-v1:{FINGERPRINT_VERSION}:"
+        return (f"py{major}.{minor}:ast-index-v3:exec:type_comments=0:cc-micro-v1:{FINGERPRINT_VERSION}:"
                 f"max={self.max_blob_bytes}")
 
 
@@ -82,13 +82,13 @@ class _Indexer(ast.NodeVisitor):
         name = self._prefix + node.name
         key = f"{self._key}{kind}:{node.name}#{occurrence}"
         if not is_class:
-            cc, depth, sloc = self.lines.measure(node)
+            metrics = measure(node, self.lines, self._class)
             content, structure, doc = fingerprints(node)
             self.definitions.append(IndexedFunction(
                 rename_eligible=_rename_eligible(node),
                 content_hash=content, struct_hash=structure, doc_hash=doc,
-                cc=cc, depth=depth, sloc=sloc,
-                params=len(parameters(node, method=self._class is not None)),
+                **metrics,
+
                 local_key=key, qualified_name=name, occurrence=occurrence,
                 start_line=node.lineno, end_line=node.end_lineno,
                 signature=_signature(node),

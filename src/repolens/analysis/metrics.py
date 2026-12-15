@@ -64,7 +64,8 @@ class SourceLines:
                 self.elifs.add(start)
             if token.string == "@" and not lines[start - 1][:col].strip():
                 self._decorators.append(start)
-            self.code.update(range(start, token.end[0] + 1))
+            self.code.update(row for row in range(start, token.end[0] + 1)
+                             if lines[row - 1].strip())
 
     def measure(self, fn: Function) -> tuple[int, int, int]:
         """Return CC, maximum depth and physical SLOC for this function only."""
@@ -95,3 +96,10 @@ class SourceLines:
         for statement in fn.body:
             visit(statement, 0)
         return cc, depth, len(rows)
+
+
+def measure(fn: Function, tokens: SourceLines, scope: str | None) -> dict[str, int]:
+    """Scope is the direct enclosing class name, or None for non-methods."""
+    cc, depth, sloc = tokens.measure(fn)
+    return dict(cc=cc, depth=depth, sloc=sloc,
+                params=len(parameters(fn, method=scope is not None)))
