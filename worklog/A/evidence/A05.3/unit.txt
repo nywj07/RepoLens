@@ -1,0 +1,21 @@
+test_copy_keeps_original (test_cross_file.CrossFileEvents.test_copy_keeps_original) ... ok
+test_failed_path_cannot_feed_a_move (test_cross_file.CrossFileEvents.test_failed_path_cannot_feed_a_move) ... ok
+test_fan_out (test_cross_file.CrossFileEvents.test_fan_out) ... ok
+test_move_and_replay (test_cross_file.CrossFileEvents.test_move_and_replay) ... ok
+test_expected_candidates (test_cross_file.CrossFileInputs.test_expected_candidates) ... ok
+test_revision_indices (test_cross_file.CrossFileInputs.test_revision_indices) ... ok
+test_doc_change_is_separate (test_match.TrackingTests.test_doc_change_is_separate) ... ok
+test_duplicate_names_do_not_match_by_order (test_match.TrackingTests.test_duplicate_names_do_not_match_by_order) ... ok
+test_event_evidence_and_unmodified_file (test_match.TrackingTests.test_event_evidence_and_unmodified_file) ... ok
+test_five_versions (test_match.TrackingTests.test_five_versions) ... ok
+test_nonunique_hash_in_both_directions (test_match.TrackingTests.test_nonunique_hash_in_both_directions) ... ok
+test_parse_gap_and_recovery (test_match.TrackingTests.test_parse_gap_and_recovery) ... ok
+test_requires_caller_classification_and_parsed_inputs (test_match.TrackingTests.test_requires_caller_classification_and_parsed_inputs) ... ok
+test_same_name_precedes_hash (test_match.TrackingTests.test_same_name_precedes_hash) ... ok
+test_stub_is_not_a_unique_rename (test_match.TrackingTests.test_stub_is_not_a_unique_rename) ... ok
+test_valid_empty_file_is_not_a_gap (test_match.TrackingTests.test_valid_empty_file_is_not_a_gap) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.131s
+
+OK

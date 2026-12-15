@@ -1014,3 +1014,7 @@ print('cleanup OK')
 2026-12-16T00:55:23.8548828+08:00 A05.2 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A05.2/all.txt
 - 2026-12-16T00:55:39.5579694+08:00 A05.2 通过 28/51，feat(tracking): 索引整次变更的引用、双指纹和路径证据。unit 12/12 跳过0 all 166/168 跳过2，失败错误0。[证据](evidence/A05.2/all.txt) feat/a-m2 src/repolens/tracking/events.py tests/unit/tracking/test_cross_file.py
 2026-12-16T00:55:47.6948726+08:00 A05.2 feat/a-m2 b8802439e84c489d680661d1a66f4a5a77e29e59 push verified
+2026-12-16T00:57:03.6001110+08:00 A05.3 .venv python -B -X utf8 -m unittest discover -s tests/unit/tracking -v exit=0 worklog/A/evidence/A05.3/unit.txt
+2026-12-16T00:57:11.2521232+08:00 A05.3 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A05.3/all.txt
+- 2026-12-16T00:57:27.1743075+08:00 A05.3 通过 29/51，feat(tracking): 跨文件延续唯一身份并隔离缺口及歧义。unit 16/16 跳过0 all 170/172 跳过2，失败错误0。[证据](evidence/A05.3/all.txt) feat/a-m2 src/repolens/tracking/match.py tests/unit/tracking/test_cross_file.py
+2026-12-16T00:57:35.3717274+08:00 A05.3 feat/a-m2 e3b6d462298adb9a43248f51005d981e765a217a push verified
