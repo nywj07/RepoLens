@@ -1,0 +1,4 @@
+run_id,seq,sha,month,S,T,is_merge,lag3_status,stratum,independent_S,independent_T,independent_status,verified,note
+micro,1,9f5d669f37e0ef702a8114995be4f2af23f166d7,2023-01,1,0,0,hit,hit,,,,,
+micro,2,bc22d8fda08c07016bf6e36b8c53eb3d64297379,2023-01,1,1,0,not_applicable,not_applicable,,,,,
+micro,3,7ceddf48bfb7a39e94d2f6c42768de1d7fd22bd9,2023-01,1,0,0,censored,censored,,,,,
