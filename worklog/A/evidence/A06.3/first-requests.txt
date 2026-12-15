@@ -1,0 +1,14 @@
+test_block_trials_or_checkpoints (tests.acceptance.test_requests.CommandTests.test_block_trials_or_checkpoints) ... ok
+test_no_partial_side_effects (tests.acceptance.test_requests.CommandTests.test_no_partial_side_effects) ... ok
+test_order (tests.acceptance.test_requests.CommandTests.test_order) ... ok
+test_preflight_rejects_invalid_config (tests.acceptance.test_requests.CommandTests.test_preflight_rejects_invalid_config) ... ok
+test_identify_missing_ports_before_calling_any (tests.acceptance.test_requests.StudyInputs.test_identify_missing_ports_before_calling_any) ... ok
+test_invalid_inputs_never_create_files (tests.acceptance.test_requests.StudyInputs.test_invalid_inputs_never_create_files) ... ok
+test_no_shared_outputs (tests.acceptance.test_requests.StudyInputs.test_no_shared_outputs) ... ok
+test_exact_export_header (tests.acceptance.test_requests.StudyPipeline.test_exact_export_header) ... ok
+test_months_checkpoint_and_lag (tests.acceptance.test_requests.StudyPipeline.test_months_checkpoint_and_lag) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 5.024s
+
+OK

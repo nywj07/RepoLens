@@ -1052,3 +1052,15 @@ print('cleanup OK')
 2026-12-16T01:16:08.9432262+08:00 A06.2 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A06.2/all.txt
 - 2026-12-16T01:16:25.4133304+08:00 A06.2 通过 34/51，feat(cli): 校验研究配置并串联注册预检运行和导出端口。unit 16/18 跳过2 all 183/185 跳过2，失败错误0。[证据](evidence/A06.2/all.txt) feat/a-m2 src/repolens/app/study.py tests/acceptance/test_requests.py src/repolens/cli.py
 2026-12-16T01:16:33.7527469+08:00 A06.2 feat/a-m2 eb81c5fb261ec69d6b726bd90fd7b0f4e4e539a8 push verified
+2026-12-16T01:19:00.6094731+08:00 A06.3 register requests repos/requests exit=0
+2026-12-16T01:19:02.8776151+08:00 A06.3 preflight --config configs/study.toml --repo requests exit=0
+2026-12-16T01:21:36.4377907+08:00 A06.3 unittest tests.acceptance.test_requests exit=0
+2026-12-16T01:22:51.5504532+08:00 A06.3 recheck preflight --config configs/study.toml --repo requests exit=0
+2026-12-16T01:23:01.5715486+08:00 A06.3 rev-list --first-parent --reverse 独立核对135次变更，前后冻结摘要一致。B d4953c6 仍缺月表与 CST 持久化，C 演示映射未采用。
+2026-12-16T01:23:06.8788635+08:00 A06.3 unittest tests.acceptance.test_requests exit=0
+2026-12-16T01:23:13.8155748+08:00 A06.3 .venv python -B -X utf8 -m unittest discover -s tests/acceptance -v exit=0 worklog/A/evidence/A06.3/unit.txt
+2026-12-16T01:23:24.5370662+08:00 A06.3 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A06.3/all.txt
+2026-12-16T01:24:38.1222455+08:00 A06.3 combined.py discover -s tests -v d4953c6 exit=0
+2026-12-16T01:24:56.9238719+08:00 A06.3 三方 227/227，Requests 仅预检，月表使用内存端口。
+- 2026-12-16T01:24:56.9449533+08:00 A06.3 通过 35/51，feat(app): 冻结 Requests 引用并串联月表、窗口和季度结果。unit 18/20 跳过2 all 185/187 跳过2，失败错误0。[证据](evidence/A06.3/all.txt) feat/a-m2 configs/study.toml src/repolens/app/study.py src/repolens/app/preflight.py src/repolens/app/pipeline.py src/repolens/app/bundle.py tests/acceptance/test_requests.py
+2026-12-16T01:25:05.2324731+08:00 A06.3 feat/a-m2 18c02aff440bf9a017baf7f35f38ec6fa59b3a2a push verified
