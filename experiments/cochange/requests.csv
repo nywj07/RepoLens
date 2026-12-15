@@ -1,0 +1,5 @@
+run_id,seq,sha,month,is_merge,S,T,source_churn,ast_complete,structural_change,test_def_changed,sync_num,sync_den,lag3_status,lag3_num,lag3_den,lag3_distance,lag3_match_sha,lag3_mapping_source,matched_module,source_path,test_path,sync_rate,lag3_rate,reason
+micro,1,9f5d669f37e0ef702a8114995be4f2af23f166d7,2023-01,0,1,0,2,1,0,0,0,1,hit,1,1,1,bc22d8fda08c07016bf6e36b8c53eb3d64297379,heuristic,calc,src/pkg/calc.py,tests/test_calc.py,0.3333333333333333,1.0,
+micro,2,bc22d8fda08c07016bf6e36b8c53eb3d64297379,2023-01,0,1,1,2,1,0,1,1,1,not_applicable,0,0,,,,,,,0.3333333333333333,1.0,lag3_den=0
+micro,3,7ceddf48bfb7a39e94d2f6c42768de1d7fd22bd9,2023-01,0,1,0,2,1,1,0,0,1,censored,0,0,,,,,,,0.3333333333333333,1.0,censored+lag3_den=0
+micro,4,eace04c39fb195160dbed3e20c9da1d29a7d5283,2023-01,0,0,1,0,1,0,1,0,0,not_applicable,0,0,,,,,,,0.3333333333333333,1.0,sync_den=0+lag3_den=0
