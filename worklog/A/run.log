@@ -1010,3 +1010,7 @@ print('cleanup OK')
 2026-12-16T00:53:34.8749062+08:00 A05.1 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A05.1/all.txt
 - 2026-12-16T00:53:46.8910753+08:00 A05.1 通过 27/51，test(tracking): 固定跨文件候选与季度事件预期。unit 156/156 跳过0 all 165/167 跳过2，失败错误0。[证据](evidence/A05.1/all.txt) feat/a-m2 tests/unit/tracking/test_cross_file.py tests/unit/statistics/test_rq2.py
 2026-12-16T00:54:24.6711553+08:00 A05.1 feat/a-m2 93d05b359df6d7320cb7b3fb3a165b1819580f9b push verified
+2026-12-16T00:55:16.1021191+08:00 A05.2 .venv python -B -X utf8 -m unittest discover -s tests/unit/tracking -v exit=0 worklog/A/evidence/A05.2/unit.txt
+2026-12-16T00:55:23.8548828+08:00 A05.2 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A05.2/all.txt
+- 2026-12-16T00:55:39.5579694+08:00 A05.2 通过 28/51，feat(tracking): 索引整次变更的引用、双指纹和路径证据。unit 12/12 跳过0 all 166/168 跳过2，失败错误0。[证据](evidence/A05.2/all.txt) feat/a-m2 src/repolens/tracking/events.py tests/unit/tracking/test_cross_file.py
+2026-12-16T00:55:47.6948726+08:00 A05.2 feat/a-m2 b8802439e84c489d680661d1a66f4a5a77e29e59 push verified
