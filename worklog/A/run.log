@@ -989,3 +989,7 @@ print('cleanup OK')
 2026-12-16T00:42:23.2988051+08:00 A04.3 backup_A a846f533e116cea539360fdf82460d17a1b1c62c verified battery=0.53
 2026-12-16T00:44:32.6290278+08:00 A04.3 main 03dce52 unittest discover -s tests -v exit=0
 - 2026-12-16T00:45:35.4623934+08:00 PR #7 已合并至 main 03dce52f058c70cb2d63b522257383bba51ec7b1，PR CI 49592693076、主线 CI 49592971320 成功。本地复测见 worklog/A/evidence/A04.3/main.txt。未合并计数 0。
+2026-12-16T00:46:46.5813833+08:00 A04.4 .venv python -B -X utf8 -m unittest discover -s tests/unit/analysis -v exit=0 worklog/A/evidence/A04.4/unit.txt
+2026-12-16T00:46:49.9474620+08:00 A04.4 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A04.4/all.txt
+- 2026-12-16T00:47:03.2978341+08:00 A04.4 通过 24/51，feat(analysis): 按区间记录四类异味并分别统计条目与函数。unit 40/40 跳过0 all 159/161 跳过2，失败错误0。[证据](evidence/A04.4/all.txt) feat/a-m2 src/repolens/analysis/smells.py tests/unit/analysis/test_metrics.py src/repolens/tracking/match.py
+2026-12-16T00:47:09.9925586+08:00 A04.4 feat/a-m2 b5bb9f56c960a16eec3c62cef35301f38278816e push verified

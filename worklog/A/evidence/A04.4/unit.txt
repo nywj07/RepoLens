@@ -1,0 +1,45 @@
+test_shared_decorated_method (test_cst_features.MonthEndInputs.test_shared_decorated_method) ... ok
+test_doc_presence_and_literal_value (test_fingerprint.FingerprintTests.test_doc_presence_and_literal_value) ... ok
+test_five_pairs (test_fingerprint.FingerprintTests.test_five_pairs) ... ok
+test_location_and_occurrence_not_hashed (test_fingerprint.FingerprintTests.test_location_and_occurrence_not_hashed) ... ok
+test_nested_async_shell (test_fingerprint.FingerprintTests.test_nested_async_shell) ... ok
+test_original_tree_is_unchanged (test_fingerprint.FingerprintTests.test_original_tree_is_unchanged) ... ok
+test_positions_and_comments (test_fingerprint.FingerprintTests.test_positions_and_comments) ... ok
+test_public_result_and_cache (test_fingerprint.FingerprintTests.test_public_result_and_cache) ... ok
+test_reference_digests (test_fingerprint.FingerprintTests.test_reference_digests) ... ok
+test_rename_does_not_rewrite_references_or_strings (test_fingerprint.FingerprintTests.test_rename_does_not_rewrite_references_or_strings) ... ok
+test_semantic_changes_are_visible (test_fingerprint.FingerprintTests.test_semantic_changes_are_visible) ... ok
+test_all_four_equalities (test_metrics.MetricTests.test_all_four_equalities) ... ok
+test_cc_v1 (test_metrics.MetricTests.test_cc_v1) ... ok
+test_file_and_nested_scopes (test_metrics.MetricTests.test_file_and_nested_scopes) ... ok
+test_parameter_kinds (test_metrics.MetricTests.test_parameter_kinds) ... ok
+test_threshold_neighbors (test_metrics.MetricTests.test_threshold_neighbors) ... ok
+test_branch_chain_and_nested_else (test_micro_metrics.MicroMetricTests.test_branch_chain_and_nested_else) ... ok
+test_cc_v1_invalidates_micro_cache (test_micro_metrics.MicroMetricTests.test_cc_v1_invalidates_micro_cache) ... ok
+test_class_body_excluded_from_outer (test_micro_metrics.MicroMetricTests.test_class_body_excluded_from_outer) ... ok
+test_docstrings_and_real_code (test_micro_metrics.MicroMetricTests.test_docstrings_and_real_code) ... ok
+test_micro_history (test_micro_metrics.MicroMetricTests.test_micro_history) ... ok
+test_multiline_decorator_belongs_to_neither_function (test_micro_metrics.MicroMetricTests.test_multiline_decorator_belongs_to_neither_function) ... ok
+test_nested_scopes_and_decorators (test_micro_metrics.MicroMetricTests.test_nested_scopes_and_decorators) ... ok
+test_receivers_and_argument_kinds (test_micro_metrics.MicroMetricTests.test_receivers_and_argument_kinds) ... ok
+test_unicode_and_shared_lines (test_micro_metrics.MicroMetricTests.test_unicode_and_shared_lines) ... ok
+test_unknown_file_size_vs_zero (test_micro_metrics.MicroMetricTests.test_unknown_file_size_vs_zero) ... ok
+test_class_in_function_and_local_in_method (test_parser.ByteParserTests.test_class_in_function_and_local_in_method) ... ok
+test_decorated_async_method (test_parser.ByteParserTests.test_decorated_async_method) ... ok
+test_encoding_cookie_and_bom (test_parser.ByteParserTests.test_encoding_cookie_and_bom) ... ok
+test_encoding_failures (test_parser.ByteParserTests.test_encoding_failures) ... ok
+test_repeated_scopes (test_parser.ByteParserTests.test_repeated_scopes) ... ok
+test_size_boundary_and_cache (test_parser.ByteParserTests.test_size_boundary_and_cache) ... ok
+test_static_only (test_parser.ByteParserTests.test_static_only) ... ok
+test_valid_empty_is_not_failure (test_parser.ByteParserTests.test_valid_empty_is_not_failure) ... ok
+test_invalid_source_has_syntax_error_on_first_line (test_parser.SourceFixtureTests.test_invalid_source_has_syntax_error_on_first_line) ... ok
+test_only_docstring_changes (test_parser.SourceFixtureTests.test_only_docstring_changes) ... ok
+test_only_function_name_changes (test_parser.SourceFixtureTests.test_only_function_name_changes) ... ok
+test_only_inner_implementation_changes (test_parser.SourceFixtureTests.test_only_inner_implementation_changes) ... ok
+test_only_numeric_constant_changes (test_parser.SourceFixtureTests.test_only_numeric_constant_changes) ... ok
+test_only_spaces_change (test_parser.SourceFixtureTests.test_only_spaces_change) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.133s
+
+OK
