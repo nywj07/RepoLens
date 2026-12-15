@@ -38,7 +38,8 @@
 - 2026-12-15T20:26:06.1506207+08:00 · A03.2 单独推送至 feat/a-m1 [d2b9f3c](https://github.com/nywj07/RepoLens/commit/d2b9f3c)，未合并。[复测](evidence/A03.2/push-validation.txt)。
 - 2026-12-15T20:31:12.7965680+08:00 · 双分支远端已核实，feat/a-m1 d2b9f3c，backup_A dbed8f3（含 A03.3 待复测快照）。
 - 2026-12-15T20:36:46.8329722+08:00 A03.1、A03.2 [PR #5](https://github.com/nywj07/RepoLens/pull/5) 已合入 main 71af17b，保留 e8e4266、d2b9f3c。隔离复测合并前后均 151/151。[PR CI](https://github.com/nywj07/RepoLens/actions/runs/49540786651)、[主线 CI](https://github.com/nywj07/RepoLens/actions/runs/49541095963) 通过。A03.3 等 B 修正。
-- 恢复位置：A03.3 复测 B 的 reason 幂等、行 run_id 和命中 SHA 距离校验。
+- 2026-12-15T21:12:52.8859091+08:00 A03.3 通过，18/51。feat/a-m1 a385894 推送及远端核对成功。本地 82/82，main 71af17b + B 5c4fdcd + A 隔离组合 193/193。CLI 子进程首次因 -I 指向原工作区失败，隔离解释器复测通过。SQLite 同步 1/3、结构同步 0/1、Lag-3 1/1，删失 1。
+- 恢复位置：A03.4 子进程执行 CLI 并核对数据库原始行。
 - 正式交付：feat/a-m1 已推送 eb04a31、ff9c258，[PR #1](https://github.com/nywj07/RepoLens/pull/1) 已合并至 main，[99d9075](https://github.com/nywj07/RepoLens/commit/99d9075a3d8393d8f4af4fcc747d6600a37fecb4)。2026-12-13T20:15:29.5502730+08:00 本地 29/29，[主线 CI](https://github.com/nywj07/RepoLens/actions/runs/49108130724) 通过。
 - 个人备份：原摘要见 [c9364f4](https://github.com/nywj07/RepoLens/commit/c9364f4)，A00–A02 已补齐至 [backup_A](https://github.com/nywj07/RepoLens/tree/backup_A)，独立目录为同级 RepoLens-backup_A。
 
@@ -72,7 +73,7 @@
 
 - [x] **A03.1** 建立独立临时工作目录，准备假采集器、内存写入器和 CLI 子进程测试。
 - [x] **A03.2** 接命令行入口，先用假对象验证顺序，再换成 B01、B02 和 C01 的真实实现。
-- [ ] **A03.3** 初始化 B0 全树，按主线消费四次变更，完整区间结束后再回填 Lag-3。
+- [x] **A03.3** 初始化 B0 全树，按主线消费四次变更，完整区间结束后再回填 Lag-3。
 - [ ] **A03.4** 保存退出码和日志，查数据库的原始行。避免将固定期望表直接交给导出函数冒充全链路。
 - [ ] **A03.5** 执行本模块的测试，记录通过、失败和跳过数。零条测试、仅模拟数据或缺少真实依赖时，不能标成完整验收通过。
 
