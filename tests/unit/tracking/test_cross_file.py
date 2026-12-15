@@ -91,3 +91,10 @@ class CrossFileEvents(unittest.TestCase):
         events = transition(START, {**MOVE, "c.py": SOURCE}).events
         self.assertEqual([e.candidate_count for e in events], [2, 1, 1])
         self.assertTrue(all(e.match_method == "ambiguous" for e in events))
+
+    def test_distinct_endpoints(self):
+        for end in (MOVE, COPY, GAP, DUPLICATE, {**MOVE, "c.py": SOURCE}):
+            delta = transition(START, end)
+            for side in ("old_ref", "new_ref"):
+                refs = [getattr(e, side) for e in delta.events if getattr(e, side)]
+                self.assertEqual(len(refs), len(set(refs)))

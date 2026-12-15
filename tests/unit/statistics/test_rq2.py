@@ -114,3 +114,35 @@ class CorrelationTests(unittest.TestCase):
         self.assertTrue(all(r.reason == "n_lt_30" for r in result[2:]))
         sample[0] = replace(sample[0], complete=False)
         self.assertEqual(summary(sample)[1].reason, "incomplete")
+
+
+class BoundaryTests(unittest.TestCase):
+    def test_bad_start_never_borrows_previous_quarter(self):
+        from dataclasses import replace
+        from datetime import UTC, datetime
+        from repolens.statistics.rq2 import QuarterSpec, rows, summary
+
+        class BadStart(QuarterReader):
+            def snapshot_inputs(self, run_id, seq):
+                snapshot = super().snapshot_inputs(run_id, seq)
+                if seq == 4:
+                    files = (replace(snapshot.files[0], status="error"), *snapshot.files[1:])
+                    return replace(snapshot, files=files)
+                return snapshot
+
+        reader = BadStart()
+        data = rows(reader, QuarterSpec("run", "repo", datetime(2024,1,1,tzinfo=UTC),
+                                        datetime(2024,7,1,tzinfo=UTC)))
+        self.assertEqual(reader.starts, [0, 4])
+        self.assertTrue(all(r.reason == "incomplete" for r in summary(data)[5:]))
+
+    def test_empty_quarter_reuses_baseline(self):
+        from datetime import UTC, datetime
+        from repolens.statistics.rq2 import QuarterSpec, rows
+        reader = QuarterReader()
+        reader.changes = lambda run_id: ()
+        data = rows(reader, QuarterSpec("run", "repo", datetime(2024,1,1,tzinfo=UTC),
+                                        datetime(2024,7,1,tzinfo=UTC)))
+        self.assertEqual(reader.starts, [0, 0])
+        self.assertEqual(len(data), 2 * len(EXPECTED))
+        self.assertTrue(all(r.modifications == 0 for r in data))
