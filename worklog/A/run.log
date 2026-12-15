@@ -1044,3 +1044,7 @@ print('cleanup OK')
 2026-12-16T01:09:56.1168420+08:00 A05.6 backup_A 1ba2e747b037d514180cf729c91fc32f67bb900b verified battery=0.42
 2026-12-16T01:11:52.0171563+08:00 A05.6 main f4d0ef6 unittest discover -s tests -v exit=0
 - 2026-12-16T01:12:58.7751057+08:00 PR #10 已合并至 main f4d0ef63ade78f8b0b25df195c73273407d9ebab，PR CI 49598731791、主线 CI 49598992999 成功。本地复测见 worklog/A/evidence/A05.6/main.txt。未合并计数 0。
+2026-12-16T01:13:53.7430869+08:00 A06.1 .venv python -B -X utf8 -m unittest discover -s tests/acceptance -v exit=0 worklog/A/evidence/A06.1/unit.txt
+2026-12-16T01:14:04.4564611+08:00 A06.1 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A06.1/all.txt
+- 2026-12-16T01:14:20.8448569+08:00 A06.1 通过 33/51，test(app): 隔离试跑和完整实验路径并检查缺失依赖。unit 12/14 跳过2 all 179/181 跳过2，失败错误0。[证据](evidence/A06.1/all.txt) feat/a-m2 src/repolens/app/study.py tests/acceptance/test_requests.py
+2026-12-16T01:14:28.8743976+08:00 A06.1 feat/a-m2 2a706b9f31bfee87f22dba8b664818d9d000722a push verified
