@@ -61,6 +61,7 @@
 - 2026-12-16T01:14:20.8448569+08:00 A06.1 通过 33/51，test(app): 隔离试跑和完整实验路径并检查缺失依赖。unit 12/14 跳过2 all 179/181 跳过2，失败错误0。[证据](evidence/A06.1/all.txt)
 - 2026-12-16T01:16:25.4133304+08:00 A06.2 通过 34/51，feat(cli): 校验研究配置并串联注册预检运行和导出端口。unit 16/18 跳过2 all 183/185 跳过2，失败错误0。[证据](evidence/A06.2/all.txt)
 - 2026-12-16T01:24:56.9449533+08:00 A06.3 通过 35/51，feat(app): 冻结 Requests 引用并串联月表、窗口和季度结果。unit 18/20 跳过2 all 185/187 跳过2，失败错误0。[证据](evidence/A06.3/all.txt)
+- 2026-12-16T01:28:27.4352454+08:00 PR #11 已合并至 main 801d7baf0af074d3251d2a3ff3a664b72b29d081，PR CI 49602054800、主线 CI 49602349436 成功。本地复测见 worklog/A/evidence/A06.3/main.txt。未合并计数 0。
 - 恢复位置：A06.4 待 B05.2 与 C04.4 真实输入核对，未启动 Requests 批次
 - 正式交付：feat/a-m1 已推送 eb04a31、ff9c258，[PR #1](https://github.com/nywj07/RepoLens/pull/1) 已合并至 main，[99d9075](https://github.com/nywj07/RepoLens/commit/99d9075a3d8393d8f4af4fcc747d6600a37fecb4)。2026-12-13T20:15:29.5502730+08:00 本地 29/29，[主线 CI](https://github.com/nywj07/RepoLens/actions/runs/49108130724) 通过。
 - 个人备份：原摘要见 [c9364f4](https://github.com/nywj07/RepoLens/commit/c9364f4)，A00–A02 已补齐至 [backup_A](https://github.com/nywj07/RepoLens/tree/backup_A)，独立目录为同级 RepoLens-backup_A。

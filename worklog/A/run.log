@@ -1064,3 +1064,6 @@ print('cleanup OK')
 2026-12-16T01:24:56.9238719+08:00 A06.3 三方 227/227，Requests 仅预检，月表使用内存端口。
 - 2026-12-16T01:24:56.9449533+08:00 A06.3 通过 35/51，feat(app): 冻结 Requests 引用并串联月表、窗口和季度结果。unit 18/20 跳过2 all 185/187 跳过2，失败错误0。[证据](evidence/A06.3/all.txt) feat/a-m2 configs/study.toml src/repolens/app/study.py src/repolens/app/preflight.py src/repolens/app/pipeline.py src/repolens/app/bundle.py tests/acceptance/test_requests.py
 2026-12-16T01:25:05.2324731+08:00 A06.3 feat/a-m2 18c02aff440bf9a017baf7f35f38ec6fa59b3a2a push verified
+2026-12-16T01:25:13.7573868+08:00 A06.3 backup_A 7d15db2d7dd927b5a2f5e958165f228c882dd16a verified battery=0.36
+2026-12-16T01:27:27.4427889+08:00 A06.3 main 801d7ba unittest discover -s tests -v exit=0
+- 2026-12-16T01:28:27.4352454+08:00 PR #11 已合并至 main 801d7baf0af074d3251d2a3ff3a664b72b29d081，PR CI 49602054800、主线 CI 49602349436 成功。本地复测见 worklog/A/evidence/A06.3/main.txt。未合并计数 0。
