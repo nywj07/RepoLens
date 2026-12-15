@@ -400,3 +400,180 @@ def active_at(run_id: str, ctx: RunContext, seq: int) -> dict:
         return {"files": files, "functions": functions}
     finally:
         conn.close()
+
+
+_LAG3_STATUSES = {"hit", "miss", "censored", "unmapped", "not_applicable"}
+_MAPPING_SOURCES = {"explicit", "heuristic"}
+# C 的 cochange_rows() 输出中，回填到 change_summary 的字段及其存放目标。
+_LAG_FIELDS = (
+    "lag3_status", "lag3_distance", "lag3_match_sha", "lag3_mapping_source",
+    "matched_module", "source_path", "test_path",
+)
+_REASON_TAG = "[lag3]"
+
+
+def save_lag(run_id: str, rows, ctx: RunContext) -> None:
+    """在完整研究区间结束后，把 C 的 Lag-3 统计结果事务性回填。
+
+    rows 为 C 的 cochange_rows() 返回的 dict 记录列表，每条必须含
+    ``seq`` 与 ``sha``（完整 Git 对象 ID）。按 (run_id, seq) 定位对应的
+    非基线 change_summary，核对 SHA 后写入 lag3 字段与 reason。整批一个
+    事务，任意校验失败即整体回滚。不修改 S/T 等原始分析数据、不动
+    checkpoint。幂等：重复回填同一份结果不产生新增记录。
+    """
+    conn = _connect(ctx.db_path)
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+        _run_exists(conn, run_id)
+        _validate_rows(rows)
+        for row in rows:
+            seq = _to_positive_int(row["seq"], "seq")
+            sha = row["sha"]
+            _check_sha(sha)
+            _backfill_row(conn, run_id, seq, sha, row)
+        conn.execute("COMMIT")
+    except (sqlite3.Error, WriteConsistencyError, ValueError) as exc:
+        try:
+            conn.execute("ROLLBACK")
+        except sqlite3.Error:
+            pass
+        if isinstance(exc, (WriteConsistencyError, ValueError)):
+            raise
+        raise WriteConsistencyError(str(exc)) from exc
+    finally:
+        conn.close()
+
+
+def _run_exists(conn, run_id: str) -> None:
+    row = conn.execute(
+        "SELECT 1 FROM analysis_runs WHERE run_id=?", (run_id,)
+    ).fetchone()
+    if row is None:
+        raise WriteConsistencyError(f"运行不存在：{run_id}")
+
+
+def _to_positive_int(value, name: str) -> int:
+    if type(value) is not int or value <= 0:
+        raise WriteConsistencyError(f"{name} 必须是正整数，得到 {value!r}")
+    return value
+
+
+def _check_sha(sha) -> None:
+    if not isinstance(sha, str) or len(sha) not in (40, 64) or not sha.isascii():
+        raise WriteConsistencyError(f"非法提交 SHA：{sha!r}")
+    if not all(c in "0123456789abcdefABCDEF" for c in sha):
+        raise WriteConsistencyError(f"非法提交 SHA 字符：{sha!r}")
+
+
+def _validate_rows(rows) -> None:
+    if not isinstance(rows, (list, tuple)) or not rows:
+        raise WriteConsistencyError("rows 必须是非空记录列表")
+    seen_check = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            raise WriteConsistencyError(f"行不是记录：{row!r}")
+        if "seq" not in row or "sha" not in row:
+            raise WriteConsistencyError("行缺少 seq 或 sha 字段")
+        seq = _to_positive_int(row["seq"], "seq")
+        if seq in seen_check:
+            raise WriteConsistencyError(f"重复 seq：{seq}")
+        seen_check[seq] = True
+        status = row.get("lag3_status")
+        if status is None:
+            continue
+        _validate_lag_fields(status, row)
+
+
+def _validate_lag_fields(status, row) -> None:
+    if status not in _LAG3_STATUSES:
+        raise WriteConsistencyError(f"非法 lag3_status：{status!r}")
+    distance = row.get("lag3_distance")
+    match_sha = row.get("lag3_match_sha")
+    mapping = row.get("lag3_mapping_source")
+    module = row.get("matched_module")
+    source_path = row.get("source_path")
+    test_path = row.get("test_path")
+    if status == "hit":
+        if not (isinstance(distance, int) and 1 <= distance <= 3):
+            raise WriteConsistencyError(f"hit 距离必须在 1..3：{distance!r}")
+        if not (isinstance(match_sha, str) and match_sha):
+            raise WriteConsistencyError("hit 必须提供匹配 SHA")
+        if mapping not in _MAPPING_SOURCES:
+            raise WriteConsistencyError(f"hit 映射来源必须是 explicit/heuristic：{mapping!r}")
+        if not module or not source_path or not test_path:
+            raise WriteConsistencyError("hit 必须提供 module/source_path/test_path")
+    else:
+        for name, value in (
+            ("lag3_distance", distance), ("lag3_match_sha", match_sha),
+            ("lag3_mapping_source", mapping), ("matched_module", module),
+            ("source_path", source_path), ("test_path", test_path),
+        ):
+            if value is not None:
+                raise WriteConsistencyError(
+                    f"{status} 不应带 {name}：{value!r}"
+                )
+
+
+def _backfill_row(conn, run_id: str, seq: int, sha: str, row: dict) -> None:
+    """定位非基线 change_summary，核对 SHA 后写入 lag3 字段与 reason。"""
+    rec = conn.execute(
+        "SELECT is_baseline, sha FROM revisions WHERE run_id=? AND seq=?",
+        (run_id, seq),
+    ).fetchone()
+    if rec is None:
+        raise WriteConsistencyError(f"seq {seq} 在 run {run_id} 不存在")
+    if rec[0] == 1:
+        raise WriteConsistencyError(f"seq {seq} 是基线，不参与 Lag-3")
+    if rec[1] != sha:
+        raise WriteConsistencyError(
+            f"seq {seq} SHA 不一致：库里 {rec[1]}，输入 {sha}"
+        )
+    summary = conn.execute(
+        "SELECT reason FROM change_summary WHERE run_id=? AND seq=?",
+        (run_id, seq),
+    ).fetchone()
+    if summary is None:
+        raise WriteConsistencyError(f"seq {seq} 缺少 change_summary，需先写入变更摘要")
+
+    status = row.get("lag3_status")
+    if status is None:
+        # 无统计结果：只追加标记，不覆盖已有 lag 字段。
+        _note_reason(conn, run_id, seq, summary[0], explicit=None)
+        return
+    _validate_lag_fields(status, row)
+    values = {
+        "lag3_status": status,
+        "lag3_distance": row.get("lag3_distance"),
+        "lag3_match_sha": row.get("lag3_match_sha"),
+        "lag3_mapping_source": row.get("lag3_mapping_source"),
+        "matched_module": row.get("matched_module"),
+        "source_path": row.get("source_path"),
+        "test_path": row.get("test_path"),
+    }
+    reason = row.get("reason")
+    explicit = str(reason) if reason is not None else None
+    _note_reason(conn, run_id, seq, summary[0], explicit=explicit)
+    conn.execute(
+        "UPDATE change_summary SET lag3_status=?, lag3_distance=?, "
+        "lag3_match_sha=?, lag3_mapping_source=?, matched_module=?, "
+        "source_path=?, test_path=? WHERE run_id=? AND seq=?",
+        (values["lag3_status"], values["lag3_distance"], values["lag3_match_sha"],
+         values["lag3_mapping_source"], values["matched_module"],
+         values["source_path"], values["test_path"], run_id, seq),
+    )
+
+
+def _note_reason(conn, run_id, seq, existing_reason, explicit) -> None:
+    """把 Lag-3 标记合并进 reason：保留已有诊断，只追加 [lag3] 一次。"""
+    tag = _REASON_TAG
+    parts = list(existing_reason.split("+")) if existing_reason else []
+    pieces = [p for p in parts if p]
+    if explicit is not None and explicit and explicit not in pieces:
+        # 放最后：C 的 hit 用 "hit+sync_den=0" 之类，追加即可。
+        pieces.append(explicit)
+    if tag not in pieces:
+        pieces.append(tag)
+    conn.execute(
+        "UPDATE change_summary SET reason=? WHERE run_id=? AND seq=?",
+        ("+".join(pieces) or None, run_id, seq),
+    )
