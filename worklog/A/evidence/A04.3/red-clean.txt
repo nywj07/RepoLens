@@ -1,0 +1,194 @@
+.FFFFFFFFFFF..
+======================================================================
+FAIL: test_cc_v1 (tests.unit.analysis.test_metrics.MetricTests.test_cc_v1) (body='if xs and flag:\n    return [x for x in xs if x > 0]\nelif flag:\n    return []')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests\unit\analysis\test_metrics.py", line 71, in test_cc_v1
+    self.assertEqual((fn.cc, fn.depth), (cc, depth))
+AssertionError: Tuples differ: (3, 1) != (6, 1)
+
+First differing element 0:
+3
+6
+
+- (3, 1)
+?  ^
+
++ (6, 1)
+?  ^
+
+
+======================================================================
+FAIL: test_cc_v1 (tests.unit.analysis.test_metrics.MetricTests.test_cc_v1) (body='return a if a and b and c or d else b')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests\unit\analysis\test_metrics.py", line 71, in test_cc_v1
+    self.assertEqual((fn.cc, fn.depth), (cc, depth))
+AssertionError: Tuples differ: (1, 0) != (5, 0)
+
+First differing element 0:
+1
+5
+
+- (1, 0)
+?  ^
+
++ (5, 0)
+?  ^
+
+
+======================================================================
+FAIL: test_cc_v1 (tests.unit.analysis.test_metrics.MetricTests.test_cc_v1) (body='return {k:v for k in xs for v in k if a and b if c}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests\unit\analysis\test_metrics.py", line 71, in test_cc_v1
+    self.assertEqual((fn.cc, fn.depth), (cc, depth))
+AssertionError: Tuples differ: (1, 0) != (6, 0)
+
+First differing element 0:
+1
+6
+
+- (1, 0)
+?  ^
+
++ (6, 0)
+?  ^
+
+
+======================================================================
+FAIL: test_cc_v1 (tests.unit.analysis.test_metrics.MetricTests.test_cc_v1) (body='return {x for x in xs}, (y for y in ys if y)')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests\unit\analysis\test_metrics.py", line 71, in test_cc_v1
+    self.assertEqual((fn.cc, fn.depth), (cc, depth))
+AssertionError: Tuples differ: (1, 0) != (4, 0)
+
+First differing element 0:
+1
+4
+
+- (1, 0)
+?  ^
+
++ (4, 0)
+?  ^
+
+
+======================================================================
+FAIL: test_cc_v1 (tests.unit.analysis.test_metrics.MetricTests.test_cc_v1) (body='try:\n    with ctx: pass\nexcept A: pass\nexcept B: pass\nfinally: pass')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests\unit\analysis\test_metrics.py", line 71, in test_cc_v1
+    self.assertEqual((fn.cc, fn.depth), (cc, depth))
+AssertionError: Tuples differ: (1, 0) != (3, 2)
+
+First differing element 0:
+1
+3
+
+- (1, 0)
++ (3, 2)
+
+======================================================================
+FAIL: test_cc_v1 (tests.unit.analysis.test_metrics.MetricTests.test_cc_v1) (body='try: pass\nexcept* A: pass')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests\unit\analysis\test_metrics.py", line 71, in test_cc_v1
+    self.assertEqual((fn.cc, fn.depth), (cc, depth))
+AssertionError: Tuples differ: (1, 0) != (2, 1)
+
+First differing element 0:
+1
+2
+
+- (1, 0)
++ (2, 1)
+
+======================================================================
+FAIL: test_cc_v1 (tests.unit.analysis.test_metrics.MetricTests.test_cc_v1) (body='async with ctx:\n    async for x in xs:\n        while a: pass')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests\unit\analysis\test_metrics.py", line 71, in test_cc_v1
+    self.assertEqual((fn.cc, fn.depth), (cc, depth))
+AssertionError: Tuples differ: (1, 0) != (3, 3)
+
+First differing element 0:
+1
+3
+
+- (1, 0)
++ (3, 3)
+
+======================================================================
+FAIL: test_cc_v1 (tests.unit.analysis.test_metrics.MetricTests.test_cc_v1) (body='for x in xs: pass\nelse: pass')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests\unit\analysis\test_metrics.py", line 71, in test_cc_v1
+    self.assertEqual((fn.cc, fn.depth), (cc, depth))
+AssertionError: Tuples differ: (1, 0) != (2, 1)
+
+First differing element 0:
+1
+2
+
+- (1, 0)
++ (2, 1)
+
+======================================================================
+FAIL: test_cc_v1 (tests.unit.analysis.test_metrics.MetricTests.test_cc_v1) (body='match x:\n    case 1: pass\n    case _ if a or b: pass\n    case _ as name: pass')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests\unit\analysis\test_metrics.py", line 71, in test_cc_v1
+    self.assertEqual((fn.cc, fn.depth), (cc, depth))
+AssertionError: Tuples differ: (1, 0) != (5, 1)
+
+First differing element 0:
+1
+5
+
+- (1, 0)
++ (5, 1)
+
+======================================================================
+FAIL: test_cc_v1 (tests.unit.analysis.test_metrics.MetricTests.test_cc_v1) (body='match x:\n    case 1 | _: pass')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests\unit\analysis\test_metrics.py", line 71, in test_cc_v1
+    self.assertEqual((fn.cc, fn.depth), (cc, depth))
+AssertionError: Tuples differ: (1, 0) != (1, 1)
+
+First differing element 1:
+0
+1
+
+- (1, 0)
+?     ^
+
++ (1, 1)
+?     ^
+
+
+======================================================================
+FAIL: test_cc_v1 (tests.unit.analysis.test_metrics.MetricTests.test_cc_v1) (body='match x:\n    case value: pass')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests\unit\analysis\test_metrics.py", line 71, in test_cc_v1
+    self.assertEqual((fn.cc, fn.depth), (cc, depth))
+AssertionError: Tuples differ: (1, 0) != (1, 1)
+
+First differing element 1:
+0
+1
+
+- (1, 0)
+?     ^
+
++ (1, 1)
+?     ^
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.056s
+
+FAILED (failures=11)

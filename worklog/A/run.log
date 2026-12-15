@@ -981,3 +981,8 @@ print('cleanup OK')
 2026-12-16T00:39:42.2002564+08:00 A04.2 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A04.2/all.txt
 - 2026-12-16T00:39:56.2437150+08:00 A04.2 通过 22/51，feat(analysis): 统一作用域度量并排除空白物理行。unit 38/38 跳过0 all 157/159 跳过2，失败错误0。[证据](evidence/A04.2/all.txt) feat/a-m2 src/repolens/analysis/metrics.py src/repolens/analysis/parser.py tests/unit/analysis/test_metrics.py
 2026-12-16T00:40:03.1971587+08:00 A04.2 feat/a-m2 564f3ea20e600c88b4485df8926f414c32245876 push verified
+2026-12-16T00:40:40.4657337+08:00 A04.3 实现前 unittest tests.unit.analysis.test_metrics exit=1 原始输出 evidence/A04.3/red.txt
+2026-12-16T00:41:17.9108124+08:00 A04.3 .venv python -B -X utf8 -m unittest discover -s tests/unit/analysis -v exit=0 worklog/A/evidence/A04.3/unit.txt
+2026-12-16T00:41:24.8421556+08:00 A04.3 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A04.3/all.txt
+- 2026-12-16T00:42:05.2920464+08:00 A04.3 通过 23/51，feat(analysis): 实现 cc-v1 分支计分和语句块深度。unit 39/39 跳过0 all 158/160 跳过2，失败错误0。[证据](evidence/A04.3/all.txt) feat/a-m2 src/repolens/analysis/metrics.py src/repolens/analysis/parser.py tests/unit/analysis/test_metrics.py tests/unit/analysis/test_micro_metrics.py
+2026-12-16T00:42:13.6323909+08:00 A04.3 feat/a-m2 391904a37bc71c2e4decfaa5943e77244cf77e2f push verified
