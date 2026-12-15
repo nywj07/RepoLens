@@ -1,0 +1,10 @@
+test_missing_or_duplicate_key (test_cst_features.MonthEndInputs.test_missing_or_duplicate_key) ... ok
+test_month_counts_and_failure (test_cst_features.MonthEndInputs.test_month_counts_and_failure) ... ok
+test_nested_names_and_annotations (test_cst_features.MonthEndInputs.test_nested_names_and_annotations) ... ok
+test_real_syntax_failure_preserves_ast (test_cst_features.MonthEndInputs.test_real_syntax_failure_preserves_ast) ... ok
+test_shared_decorated_method (test_cst_features.MonthEndInputs.test_shared_decorated_method) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.216s
+
+OK

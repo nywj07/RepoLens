@@ -1,0 +1,10 @@
+test_all_four_equalities (test_metrics.MetricTests.test_all_four_equalities) ... ok
+test_cc_v1 (test_metrics.MetricTests.test_cc_v1) ... ok
+test_file_and_nested_scopes (test_metrics.MetricTests.test_file_and_nested_scopes) ... ok
+test_parameter_kinds (test_metrics.MetricTests.test_parameter_kinds) ... ok
+test_threshold_neighbors (test_metrics.MetricTests.test_threshold_neighbors) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.014s
+
+OK

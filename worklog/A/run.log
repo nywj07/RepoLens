@@ -997,3 +997,9 @@ print('cleanup OK')
 2026-12-16T00:48:22.0146281+08:00 A04.5 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A04.5/all.txt
 - 2026-12-16T00:48:39.1060249+08:00 A04.5 通过 25/51，feat(analysis): 按月末内容缓存 LibCST 并唯一对齐定义。unit 43/43 跳过0 all 162/164 跳过2，失败错误0。[证据](evidence/A04.5/all.txt) feat/a-m2 src/repolens/analysis/cst_features.py tests/unit/analysis/test_cst_features.py
 2026-12-16T00:48:46.0491500+08:00 A04.5 feat/a-m2 696d4bf7f5e1a63017e6f177368f4bd58638cd2e push verified
+2026-12-16T00:49:17.3442155+08:00 A04.6 python -B -X utf8 -m unittest discover -s tests/unit/analysis -p test_metrics.py -v exit=0
+2026-12-16T00:49:17.7180034+08:00 A04.6 python -B -X utf8 -m unittest discover -s tests/unit/analysis -p test_cst_features.py -v exit=0
+2026-12-16T00:49:18.7928127+08:00 A04.6 .venv python -B -X utf8 -m unittest discover -s tests/unit/analysis -v exit=0 worklog/A/evidence/A04.6/unit.txt
+2026-12-16T00:49:22.4368405+08:00 A04.6 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A04.6/all.txt
+- 2026-12-16T00:49:36.0983773+08:00 A04.6 通过 26/51，test(analysis): 验证 LibCST 解析失败保留 AST 与未知值。unit 44/44 跳过0 all 163/165 跳过2，失败错误0。[证据](evidence/A04.6/all.txt) feat/a-m2 tests/unit/analysis/test_cst_features.py
+2026-12-16T00:49:42.7008586+08:00 A04.6 feat/a-m2 d2f6496e22ec171902756e6f8129f4b113796db0 push verified

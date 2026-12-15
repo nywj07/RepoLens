@@ -1,0 +1,7 @@
+py3.12:ast-index-v3:exec:type_comments=0:cc-v1:fp-v1:max=2097152 libcst-1.9.0:docs-types-v1
+CstFeature(local_key='class:Catalog#1/def:find#1', cst_aligned=True, has_docstring=True, annotated_params=2, has_return_annotation=True, fully_annotated=True)
+CstFeature(local_key='class:Catalog#1/def:find#1', cst_aligned=False, has_docstring=None, annotated_params=None, has_return_annotation=None, fully_annotated=None)
+py3.12:ast-index-v3:exec:type_comments=0:cc-v1:fp-v1:max=2097152 libcst-1.9.0:docs-types-v1
+CstFeature(local_key='def:outer#1', cst_aligned=True, has_docstring=False, annotated_params=0, has_return_annotation=False, fully_annotated=False)
+CstFeature(local_key='def:outer#1/def:local#1', cst_aligned=True, has_docstring=False, annotated_params=0, has_return_annotation=True, fully_annotated=True)
+CstFeature(local_key='def:outer#1', cst_aligned=False, has_docstring=None, annotated_params=None, has_return_annotation=None, fully_annotated=None)
