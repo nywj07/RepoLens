@@ -2,6 +2,7 @@
 
 from dataclasses import replace
 from pathlib import Path
+from importlib.util import find_spec
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -169,11 +170,48 @@ class CliTests(unittest.TestCase):
                 self.assertIn(message, result.stderr)
                 self.assertEqual(result.stdout, "")
 
-    def test_unwired_run_produces_no_results(self):
+    def test_missing_configuration_produces_no_results(self):
         config = self.workdir / "研究 配置.toml"
         config.write_text("# CLI preflight only\n", encoding="utf-8")
         result = invoke_cli(self.workdir, "run", "--config", config.name, "--repo", "micro")
         self.assertEqual(result.returncode, 1, result.stderr)
-        self.assertIn("not connected", result.stderr)
+        modules = ("mining.history", "storage.writer", "statistics.cochange")
+        wired = all(find_spec(f"repolens.{module}") for module in modules)
+        self.assertIn("repositories" if wired else "not connected", result.stderr)
         self.assertEqual(result.stdout, "")
         self.assertEqual(list(self.workdir.iterdir()), [config])
+
+
+class PipelineTests(unittest.TestCase):
+    def test_order(self):
+        from repolens.app.pipeline import run_pipeline
+
+        calls = []
+
+        class Stats:
+            @staticmethod
+            def classify(changes):
+                calls.append(("classify", changes.revision.seq))
+                return False, True
+
+        class Store(MemoryStore):
+            def apply_revision(self, run_id, delta):
+                calls.append(("write", delta.changes.revision.seq))
+                super().apply_revision(run_id, delta)
+
+        rows = micro_contract()
+        spec = dict(run_id="micro", repo_id="micro", baseline_sha=rows[0].revision.sha,
+                    tip=rows[-1].revision.sha)
+        store = Store()
+        self.assertEqual(run_pipeline(spec, MicroMiner(), store, Stats()), "micro")
+        self.assertEqual(calls, [("write", 0)] + [
+            (op, seq) for seq in range(1, 5) for op in ("classify", "write")])
+        self.assertTrue(all(not row.facts.S and row.facts.T for row in store.changes("micro")))
+
+    def test_wrong_baseline_no_writes(self):
+        from repolens.app.pipeline import run_pipeline
+
+        store = MemoryStore()
+        with self.assertRaisesRegex(ValueError, "baseline"):
+            run_pipeline(dict(run_id="micro", baseline_sha="f" * 40), MicroMiner(), store, None)
+        self.assertFalse(store.deltas)
