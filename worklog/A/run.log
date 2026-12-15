@@ -973,3 +973,7 @@ print('cleanup OK')
 2026-12-15T21:49:22.7319048+08:00 A03-merge PR #6 创建，push CI 49552166046 成功，PR CI 49554995814 进行中，未合并。合并前 155 项通过153 跳过2。
 2026-12-15T21:50:13.5053274+08:00 A03-merge PR #6 clean 无审查意见，push/PR CI 成功，merge 482d7f3；test.py 482d7f3 unittest discover -s tests -v exit=0
 2026-12-15T22:01:30.9422326+08:00 A03-merge 本地 main 快进成功，首次 CI 查询 EOF，重试成功。- 2026-12-15T22:01:30.9377113+08:00 [PR #6](https://github.com/nywj07/RepoLens/pull/6) A03.3、A03.4 已合入 main 482d7f3。保留 a385894、8c74601。PR CI 49554995814、主线 CI 49555243215 成功。合并前后各 155 项通过 153，失败错误 0，缺 B 跳过 2。[主线复测](evidence/A03-merge/main.txt)。20/51。
+2026-12-16T00:37:55.9605851+08:00 A04.1 .venv python -B -X utf8 -m unittest discover -s tests/unit/analysis -v exit=0 worklog/A/evidence/A04.1/unit.txt
+2026-12-16T00:37:59.6108590+08:00 A04.1 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A04.1/all.txt
+- 2026-12-16T00:38:46.2265724+08:00 A04.1 通过 21/51，test(analysis): 覆盖四项等值阈值与双路径异步方法。unit 36/36 跳过0 all 155/157 跳过2，失败错误0。[证据](evidence/A04.1/all.txt) feat/a-m2 tests/unit/analysis/test_metrics.py tests/unit/analysis/test_cst_features.py
+2026-12-16T00:38:53.3671879+08:00 A04.1 feat/a-m2 ba438100f2264923182be05d3c9da7ebbf661843 push verified
