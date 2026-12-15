@@ -43,3 +43,51 @@ class CrossFileInputs(unittest.TestCase):
         self.assertEqual(index.old.content[fn.content_hash][0].ref, ref)
         self.assertEqual(index.new.structure[fn.struct_hash][0].ref.path, "b.py")
         self.assertEqual(index.new.names["b.py", "scale"][0].fn, new.definitions[0])
+
+
+def transition(start, end):
+    from repolens.contracts import FileChange, ChangeSet
+    from repolens.tracking.match import Previous, track
+    from tests.fixtures.contracts import micro_contract
+    from tests.unit.tracking.test_match import advance
+
+    state, before = Previous(), {}
+    for template, after in zip(micro_contract(), (parsed(start), parsed(end))):
+        files = []
+        for i, path in enumerate(sorted(before.keys() | after.keys()), 1):
+            old, new = before.get(path), after.get(path)
+            kind = "M" if old and new else "A" if new else "D"
+            files.append(FileChange(i, kind, path if old else None, path if new else None,
+                                    old and old.blob_oid, new and new.blob_oid,
+                                    old and "source", new and "source", 1, 1, None, False))
+        delta = track(state, ChangeSet(template.revision, tuple(files)), before, after,
+                      classification=(True, False) if before else None)
+        state = advance(state, delta)
+        before = after
+    return delta
+
+
+class CrossFileEvents(unittest.TestCase):
+    def test_move_and_replay(self):
+        delta = transition(START, MOVE)
+        self.assertEqual(delta, transition(START, MOVE))
+        event, = delta.events
+        self.assertEqual(event.flags, ("name_changed", "path_changed"))
+        self.assertEqual(event.lineage_id, "F0.1")
+        self.assertFalse(event.structural_change)
+
+    def test_copy_keeps_original(self):
+        original, copy = transition(START, COPY).events
+        self.assertEqual(original.lineage_id, "F0.1")
+        self.assertNotEqual(copy.lineage_id, original.lineage_id)
+        self.assertEqual(copy.match_method, "added")
+
+    def test_failed_path_cannot_feed_a_move(self):
+        gap, added = transition(START, {**GAP, **MOVE}).events
+        self.assertEqual((gap.match_method, added.match_method), ("gap", "added"))
+        self.assertNotEqual(gap.lineage_id, added.lineage_id)
+
+    def test_fan_out(self):
+        events = transition(START, {**MOVE, "c.py": SOURCE}).events
+        self.assertEqual([e.candidate_count for e in events], [2, 1, 1])
+        self.assertTrue(all(e.match_method == "ambiguous" for e in events))
