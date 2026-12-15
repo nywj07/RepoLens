@@ -297,6 +297,156 @@ class SaveLagTest(unittest.TestCase):
         self.assertIn("sync_den=0", reason)
         self.assertIn("[lag3]", reason)
 
+    # ---- 问题一：reason 幂等性 ----
+
+    def _dump_row(self, run, seq):
+        """完整导出一行 change_summary 供幂等性对比。"""
+        conn = sqlite3.connect(str(self.db))
+        conn.row_factory = sqlite3.Row
+        row = conn.execute(
+            "SELECT run_id, seq, S, T, lag3_status, lag3_distance, lag3_match_sha, "
+            "lag3_mapping_source, matched_module, source_path, test_path, reason "
+            "FROM change_summary WHERE run_id=? AND seq=?",
+            (run, seq),
+        ).fetchone()
+        conn.close()
+        return dict(row) if row else None
+
+    def test_reason_idempotent_multiple_runs(self):
+        """相同复合原因重复回填后，整行数据库记录保持一致。"""
+        shas = self._shas("run1", (1, 2, 3))
+        reason = "censored+lag3_den=0"
+        rows = [
+            {"run_id": "run1", "seq": 1, "sha": shas[1], "lag3_status": "censored",
+             "lag3_distance": None, "lag3_match_sha": None, "lag3_mapping_source": None,
+             "matched_module": None, "source_path": None, "test_path": None,
+             "reason": reason},
+            {"run_id": "run1", "seq": 2, "sha": shas[2], "lag3_status": "not_applicable"},
+            {"run_id": "run1", "seq": 3, "sha": shas[3], "lag3_status": "not_applicable"},
+        ]
+        save_lag("run1", rows, self.ctx)
+        first = self._dump_row("run1", 1)
+        reasons_seen = set()
+        for _ in range(3):
+            save_lag("run1", rows, self.ctx)
+            after = self._dump_row("run1", 1)
+            # 完整记录必须逐字段相等（不止行数）
+            self.assertEqual(first, after)
+            reasons_seen.add(after["reason"])
+        # 复合原因只保留一份，不叠加成 censored+lag3_den=0+[lag3]+censored+...
+        self.assertEqual(after["reason"], "censored+lag3_den=0+[lag3]")
+        self.assertEqual(len(reasons_seen), 1)
+
+    def test_reason_idempotent_repairs_legacy_dup(self):
+        """若历史数据已带重复 [lag3]，再次回填应修复为单一 [lag3]。"""
+        shas = self._shas("run1", (1,))
+        conn = sqlite3.connect(str(self.db))
+        conn.execute(
+            "UPDATE change_summary SET reason='censored+lag3_den=0+[lag3]+[lag3]+[lag3]' "
+            "WHERE run_id='run1' AND seq=1",
+        )
+        conn.commit()
+        conn.close()
+        rows = _hit_row("run1", 1, shas[1], "censored")
+        rows["reason"] = "censored+lag3_den=0"
+        save_lag("run1", [rows], self.ctx)
+        self.assertEqual(self._summary("run1", 1, "reason")[0],
+                         "censored+lag3_den=0+[lag3]")
+
+    def test_reason_none_and_empty(self):
+        """reason 为 None 或空串都不出错，且不追加空片段。"""
+        shas = self._shas("run1", (1, 2))
+        for seq, reason in ((1, None), (2, "")):
+            rows = _hit_row("run1", seq, shas[seq], "not_applicable")
+            rows["reason"] = reason
+            save_lag("run1", [rows], self.ctx)
+            self.assertEqual(self._summary("run1", seq, "reason")[0], "[lag3]")
+
+    # ---- 问题二：run_id 一致性 ----
+
+    def test_row_missing_run_id_rejected(self):
+        shas = self._shas("run1", (1,))
+        bad = _hit_row("run1", 1, shas[1], "not_applicable")
+        bad.pop("run_id")
+        with self.assertRaises(WriteConsistencyError):
+            save_lag("run1", [bad], self.ctx)
+
+    def test_row_wrong_run_id_rejected_and_rollback(self):
+        shas = self._shas("run1", (1, 2, 3))
+        rows = [
+            _hit_row("run1", 1, shas[1], "not_applicable"),
+            # 第 2 行 run_id 被篡改成别的运行，必须整批拒绝
+            _hit_row("run2bogus", 2, shas[2], "not_applicable"),
+            _hit_row("run1", 3, shas[3], "not_applicable"),
+        ]
+        with self.assertRaises(WriteConsistencyError):
+            save_lag("run1", rows, self.ctx)
+        # 整批回滚：seq1 未写入
+        self.assertIsNone(self._summary("run1", 1, "lag3_status")[0])
+        self.assertIsNone(self._summary("run1", 2, "lag3_status")[0])
+
+    def test_runcontext_run_id_mismatch_rejected(self):
+        """ctx.run_id 与 save_lag 的 run_id 参数不一致时拒绝。"""
+        shas = self._shas("run1", (1,))
+        wrong_ctx = RunContext("run_zzz", self.db)
+        rows = [_hit_row("run1", 1, shas[1], "not_applicable")]
+        with self.assertRaises(WriteConsistencyError):
+            save_lag("run1", rows, wrong_ctx)
+
+    def test_mixed_run_rows_rejected(self):
+        """同一批里混合两个运行的行，整批拒绝。"""
+        # 建 run2
+        ctx2 = RunContext("run2", self.db)
+        open_run(_spec("run2", self.db))
+        self._seed_run("run2", seqs=(1,), ctx=ctx2)
+        shas1 = self._shas("run1", (1,))
+        shas2 = self._shas("run2", (1,))
+        rows = [
+            _hit_row("run1", 1, shas1[1], "not_applicable"),
+            _hit_row("run2", 1, shas2[1], "not_applicable"),
+        ]
+        with self.assertRaises(WriteConsistencyError):
+            save_lag("run1", rows, self.ctx)
+        self.assertIsNone(self._summary("run1", 1, "lag3_status")[0])
+
+    # ---- 问题三：命中 SHA 与距离一致性 ----
+
+    def test_hit_wrong_target_sha_rejected(self):
+        """C1 声称命中 C3（distance=1 -> 应为 C2），SHA 不符则拒绝。"""
+        shas = self._shas("run1", (1, 2, 3))
+        bad = _hit_row("run1", 1, shas[1], "hit", 1, "heuristic", shas[3])
+        with self.assertRaises(WriteConsistencyError):
+            save_lag("run1", [bad], self.ctx)
+        self.assertIsNone(self._summary("run1", 1, "lag3_status")[0])
+
+    def test_hit_nonexistent_target_seq_rejected(self):
+        """distance 指向不存在的目标序号时拒绝。"""
+        shas = self._shas("run1", (1, 2, 3, 4))
+        # seq 4 distance 3 -> 目标 seq 7 不存在
+        bad = _hit_row("run1", 4, shas[4], "hit", 3, "heuristic", "0" * 40)
+        with self.assertRaises(WriteConsistencyError):
+            save_lag("run1", [bad], self.ctx)
+        self.assertIsNone(self._summary("run1", 4, "lag3_status")[0])
+
+    def test_hit_correct_target_sha_accepted(self):
+        shas = self._shas("run1", (1, 2, 3))
+        good = _hit_row("run1", 1, shas[1], "hit", 1, "explicit", shas[2])
+        save_lag("run1", [good], self.ctx)
+        self.assertEqual(self._summary("run1", 1, "lag3_match_sha")[0], shas[2])
+
+    def test_hit_bad_distance_rolls_back_batch(self):
+        """整批中一行距离错误，整批回滚。"""
+        shas = self._shas("run1", (1, 2, 3))
+        rows = [
+            _hit_row("run1", 1, shas[1], "hit", 1, "explicit", shas[2]),
+            # 第 2 行：seq2 distance=1 目标是 seq3，但声称匹配 seq4 的 SHA，
+            # 造成目标 SHA 不一致，触发整批回滚。
+            _hit_row("run1", 2, shas[2], "hit", 1, "heuristic", "f" * 40),
+        ]
+        with self.assertRaises(WriteConsistencyError):
+            save_lag("run1", rows, self.ctx)
+        self.assertIsNone(self._summary("run1", 1, "lag3_status")[0])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
