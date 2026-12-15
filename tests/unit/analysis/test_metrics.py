@@ -69,3 +69,19 @@ def outer(self):
                 source = "async def f():\n    " + body.replace("\n", "\n    ")
                 fn = parse_blob(as_blob(source.encode())).definitions[0]
                 self.assertEqual((fn.cc, fn.depth), (cc, depth))
+
+    def test_threshold_neighbors(self):
+        from repolens.analysis.smells import DEFAULTS, count_hits, interval_hits, smell_hits
+
+        for rule, field, limit in (("S01", "sloc", 50), ("S02", "params", 5),
+                                   ("S03", "depth", 4), ("S04", "cc", 10)):
+            for offset in (-1, 0, 1):
+                metrics = dict(DEFAULTS, **{field: limit + offset})
+                self.assertEqual(smell_hits(metrics, DEFAULTS),
+                                 [(rule, limit, limit + 1)] if offset == 1 else [])
+        fn, = parse_blob(as_blob(BOUNDARY.encode())).definitions
+        hits = interval_hits("F1", fn, {k: v-1 for k, v in DEFAULTS.items()})
+        self.assertEqual(count_hits(hits), (4, 1))
+        self.assertEqual(count_hits(hits + interval_hits("F2", fn, dict(DEFAULTS, cc=8))),
+                         (5, 2))
+        self.assertEqual(count_hits([]), (0, 0))

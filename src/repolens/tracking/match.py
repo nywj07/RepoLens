@@ -4,6 +4,7 @@ from collections import defaultdict
 from collections.abc import Mapping
 from dataclasses import dataclass, field, replace
 
+from repolens.analysis.smells import DEFAULTS, interval_hits
 from repolens.contracts import (
     ChangeFacts, ChangeSet, CloseFile, CloseFunction, Diagnostic, FileChange,
     FunctionDef, FunctionEvent, FunctionRef, OpenFile, OpenFunction,
@@ -98,7 +99,7 @@ def _churn(files: tuple[FileChange, ...]) -> int | None:
 
 def track(previous: Previous, changes: ChangeSet,
           old_defs: Mapping[str, ParsedBlob], new_defs: Mapping[str, ParsedBlob],
-          *, classification: tuple[bool, bool] | None = None) -> RevisionDelta:
+          *, thresholds=DEFAULTS, classification: tuple[bool, bool] | None = None) -> RevisionDelta:
     """Return an atomic delta without mutating previous. Input maps use Git paths.
 
     Baseline has no classification. Non-baseline S/T come from the caller.
@@ -109,6 +110,7 @@ def track(previous: Previous, changes: ChangeSet,
         raise ValueError("classification is required only for non-baseline revisions")
     seq = rev.seq
     opens, closes, events, diagnostics = [], [], [], []
+    hits = []
     parsed = {}
     incomplete = set()
     unknown = set()
@@ -150,6 +152,8 @@ def track(previous: Previous, changes: ChangeSet,
                 if identity is None:
                     identity = f"F{seq}.{number}"
                 opens.append(OpenFunction(identity, new_ref, file.new_role, link.method))
+                if file.new_role == 'source':
+                    hits.extend(interval_hits(identity, b, thresholds))
 
             flags = []
             structural = None
@@ -186,4 +190,4 @@ def track(previous: Previous, changes: ChangeSet,
                             None if "test" in unknown else test_changed,
                             rev.parent_count > 1)
     return RevisionDelta(changes, tuple(parsed.values()), tuple(closes), tuple(opens),
-                         tuple(events), (), facts, tuple(diagnostics))
+                         tuple(events), tuple(hits), facts, tuple(diagnostics))
