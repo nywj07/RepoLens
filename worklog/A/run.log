@@ -977,3 +977,7 @@ print('cleanup OK')
 2026-12-16T00:37:59.6108590+08:00 A04.1 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A04.1/all.txt
 - 2026-12-16T00:38:46.2265724+08:00 A04.1 通过 21/51，test(analysis): 覆盖四项等值阈值与双路径异步方法。unit 36/36 跳过0 all 155/157 跳过2，失败错误0。[证据](evidence/A04.1/all.txt) feat/a-m2 tests/unit/analysis/test_metrics.py tests/unit/analysis/test_cst_features.py
 2026-12-16T00:38:53.3671879+08:00 A04.1 feat/a-m2 ba438100f2264923182be05d3c9da7ebbf661843 push verified
+2026-12-16T00:39:38.8967385+08:00 A04.2 .venv python -B -X utf8 -m unittest discover -s tests/unit/analysis -v exit=0 worklog/A/evidence/A04.2/unit.txt
+2026-12-16T00:39:42.2002564+08:00 A04.2 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A04.2/all.txt
+- 2026-12-16T00:39:56.2437150+08:00 A04.2 通过 22/51，feat(analysis): 统一作用域度量并排除空白物理行。unit 38/38 跳过0 all 157/159 跳过2，失败错误0。[证据](evidence/A04.2/all.txt) feat/a-m2 src/repolens/analysis/metrics.py src/repolens/analysis/parser.py tests/unit/analysis/test_metrics.py
+2026-12-16T00:40:03.1971587+08:00 A04.2 feat/a-m2 564f3ea20e600c88b4485df8926f414c32245876 push verified
