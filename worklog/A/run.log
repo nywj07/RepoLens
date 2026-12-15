@@ -968,3 +968,8 @@ print('cleanup OK')
 2026-12-15T21:37:10.8077946+08:00 A03.5 .venv python -B -X utf8 worklog/A/evidence/A03.5/combined.py discover -s tests -v exit=0 worklog/A/evidence/A03.5/all.txt
 2026-12-15T21:37:35.0231199+08:00 A03.5 python -B worklog/A/evidence/A03.5/check.py exit=0
 2026-12-15T21:37:47.0357636+08:00 A03.5 A03.5 微仓验收通过，20/51。main 71af17b + B 5c4fdcd + C（已合入）+ A 8c74601。专项 11/11、全套 195/195，失败错误跳过均0。T02/T06 实跑，五版四行，单一身份，结构变化一次，同步 1/3、结构同步 0/1、Lag-3 1/1，删失 1。T01 月末、T11 中断恢复、T15 跨月、T16 全部边界未作完整端到端签收。功能分支已核对，无正式改动，待 PR。 证据 worklog/A/evidence/A03.5，下一步 A04.1
+2026-12-15T21:48:14.5123566+08:00 A03-merge 已授权合并 A03.3–4；fetch 核实 main 71af17b feat/a-m1 8c74601，仅 2 提交 3 文件。
+2026-12-15T21:48:17.3820543+08:00 A03-merge test.py 71af17b 8c74601 unittest discover -s tests -v exit=0
+2026-12-15T21:49:22.7319048+08:00 A03-merge PR #6 创建，push CI 49552166046 成功，PR CI 49554995814 进行中，未合并。合并前 155 项通过153 跳过2。
+2026-12-15T21:50:13.5053274+08:00 A03-merge PR #6 clean 无审查意见，push/PR CI 成功，merge 482d7f3；test.py 482d7f3 unittest discover -s tests -v exit=0
+2026-12-15T22:01:30.9422326+08:00 A03-merge 本地 main 快进成功，首次 CI 查询 EOF，重试成功。- 2026-12-15T22:01:30.9377113+08:00 [PR #6](https://github.com/nywj07/RepoLens/pull/6) A03.3、A03.4 已合入 main 482d7f3。保留 a385894、8c74601。PR CI 49554995814、主线 CI 49555243215 成功。合并前后各 155 项通过 153，失败错误 0，缺 B 跳过 2。[主线复测](evidence/A03-merge/main.txt)。20/51。
