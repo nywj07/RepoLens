@@ -53,6 +53,7 @@
 - 2026-12-16T00:53:46.8910753+08:00 A05.1 通过 27/51，test(tracking): 固定跨文件候选与季度事件预期。unit 156/156 跳过0 all 165/167 跳过2，失败错误0。[证据](evidence/A05.1/all.txt)
 - 2026-12-16T00:55:39.5579694+08:00 A05.2 通过 28/51，feat(tracking): 索引整次变更的引用、双指纹和路径证据。unit 12/12 跳过0 all 166/168 跳过2，失败错误0。[证据](evidence/A05.2/all.txt)
 - 2026-12-16T00:57:27.1743075+08:00 A05.3 通过 29/51，feat(tracking): 跨文件延续唯一身份并隔离缺口及歧义。unit 16/16 跳过0 all 170/172 跳过2，失败错误0。[证据](evidence/A05.3/all.txt)
+- 2026-12-16T01:01:15.4943609+08:00 PR #9 已合并至 main ac6e5bec0f31ecbd91292ca817cef9e7d80294b2，PR CI 49596036065、主线 CI 49596472540 成功。本地复测见 worklog/A/evidence/A05.3/main.txt。未合并计数 0。
 - 恢复位置：A05.4
 - 正式交付：feat/a-m1 已推送 eb04a31、ff9c258，[PR #1](https://github.com/nywj07/RepoLens/pull/1) 已合并至 main，[99d9075](https://github.com/nywj07/RepoLens/commit/99d9075a3d8393d8f4af4fcc747d6600a37fecb4)。2026-12-13T20:15:29.5502730+08:00 本地 29/29，[主线 CI](https://github.com/nywj07/RepoLens/actions/runs/49108130724) 通过。
 - 个人备份：原摘要见 [c9364f4](https://github.com/nywj07/RepoLens/commit/c9364f4)，A00–A02 已补齐至 [backup_A](https://github.com/nywj07/RepoLens/tree/backup_A)，独立目录为同级 RepoLens-backup_A。

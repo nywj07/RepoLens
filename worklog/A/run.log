@@ -1018,3 +1018,6 @@ print('cleanup OK')
 2026-12-16T00:57:11.2521232+08:00 A05.3 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A05.3/all.txt
 - 2026-12-16T00:57:27.1743075+08:00 A05.3 通过 29/51，feat(tracking): 跨文件延续唯一身份并隔离缺口及歧义。unit 16/16 跳过0 all 170/172 跳过2，失败错误0。[证据](evidence/A05.3/all.txt) feat/a-m2 src/repolens/tracking/match.py tests/unit/tracking/test_cross_file.py
 2026-12-16T00:57:35.3717274+08:00 A05.3 feat/a-m2 e3b6d462298adb9a43248f51005d981e765a217a push verified
+2026-12-16T00:57:43.6443074+08:00 A05.3 backup_A f8284b7fc53016e40390ab1734876d7432fcfd43 verified battery=0.47
+2026-12-16T01:00:29.7523460+08:00 A05.3 main ac6e5be unittest discover -s tests -v exit=0
+- 2026-12-16T01:01:15.4943609+08:00 PR #9 已合并至 main ac6e5bec0f31ecbd91292ca817cef9e7d80294b2，PR CI 49596036065、主线 CI 49596472540 成功。本地复测见 worklog/A/evidence/A05.3/main.txt。未合并计数 0。
