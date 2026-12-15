@@ -986,3 +986,6 @@ print('cleanup OK')
 2026-12-16T00:41:24.8421556+08:00 A04.3 .venv python -B -X utf8 -m unittest discover -s tests -v exit=0 worklog/A/evidence/A04.3/all.txt
 - 2026-12-16T00:42:05.2920464+08:00 A04.3 通过 23/51，feat(analysis): 实现 cc-v1 分支计分和语句块深度。unit 39/39 跳过0 all 158/160 跳过2，失败错误0。[证据](evidence/A04.3/all.txt) feat/a-m2 src/repolens/analysis/metrics.py src/repolens/analysis/parser.py tests/unit/analysis/test_metrics.py tests/unit/analysis/test_micro_metrics.py
 2026-12-16T00:42:13.6323909+08:00 A04.3 feat/a-m2 391904a37bc71c2e4decfaa5943e77244cf77e2f push verified
+2026-12-16T00:42:23.2988051+08:00 A04.3 backup_A a846f533e116cea539360fdf82460d17a1b1c62c verified battery=0.53
+2026-12-16T00:44:32.6290278+08:00 A04.3 main 03dce52 unittest discover -s tests -v exit=0
+- 2026-12-16T00:45:35.4623934+08:00 PR #7 已合并至 main 03dce52f058c70cb2d63b522257383bba51ec7b1，PR CI 49592693076、主线 CI 49592971320 成功。本地复测见 worklog/A/evidence/A04.3/main.txt。未合并计数 0。

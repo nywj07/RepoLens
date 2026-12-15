@@ -45,6 +45,7 @@
 - 2026-12-16T00:38:46.2265724+08:00 A04.1 通过 21/51，test(analysis): 覆盖四项等值阈值与双路径异步方法。unit 36/36 跳过0 all 155/157 跳过2，失败错误0。[证据](evidence/A04.1/all.txt)
 - 2026-12-16T00:39:56.2437150+08:00 A04.2 通过 22/51，feat(analysis): 统一作用域度量并排除空白物理行。unit 38/38 跳过0 all 157/159 跳过2，失败错误0。[证据](evidence/A04.2/all.txt)
 - 2026-12-16T00:42:05.2920464+08:00 A04.3 通过 23/51，feat(analysis): 实现 cc-v1 分支计分和语句块深度。unit 39/39 跳过0 all 158/160 跳过2，失败错误0。[证据](evidence/A04.3/all.txt)
+- 2026-12-16T00:45:35.4623934+08:00 PR #7 已合并至 main 03dce52f058c70cb2d63b522257383bba51ec7b1，PR CI 49592693076、主线 CI 49592971320 成功。本地复测见 worklog/A/evidence/A04.3/main.txt。未合并计数 0。
 - 恢复位置：A04.4
 - 正式交付：feat/a-m1 已推送 eb04a31、ff9c258，[PR #1](https://github.com/nywj07/RepoLens/pull/1) 已合并至 main，[99d9075](https://github.com/nywj07/RepoLens/commit/99d9075a3d8393d8f4af4fcc747d6600a37fecb4)。2026-12-13T20:15:29.5502730+08:00 本地 29/29，[主线 CI](https://github.com/nywj07/RepoLens/actions/runs/49108130724) 通过。
 - 个人备份：原摘要见 [c9364f4](https://github.com/nywj07/RepoLens/commit/c9364f4)，A00–A02 已补齐至 [backup_A](https://github.com/nywj07/RepoLens/tree/backup_A)，独立目录为同级 RepoLens-backup_A。
