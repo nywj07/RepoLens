@@ -26,6 +26,7 @@
 - C05：`comparison.py` 同期对照、`sample_starts`、`experiments/cochange/audit.py`、合成 `audit.csv`；11 用例；`2ea7e3f`、`374d707`
 - 全量测试：**144 项全部通过**，exit 0
 - 分支覆盖率：**95%**（1241 statements / 470 branches；目标 80%）
+- 2026-12-15 检查 B 更新：`feat/b-m1` 到 `922e88d`（已合 `main`、适配 contracts）。临时 worktree 合并 C+B：无冲突，**158/158 测试通过**；用 B 的真实 B0–C4 微仓 + `MinerImpl` 跑 C 的 `cochange_rows`，得到 hit/not_applicable/censored/not_applicable、同步率 1/3、Lag-3 1/1，符合预期；发现 `FileChange.added/deleted` 为 None 导致 `source_churn` 为空
 
 ## 当前可用接口
 
@@ -41,6 +42,8 @@
 - **A06.4 Requests 基准包缺失**：C02.5 的真实映射依据、C04.5 的 10 次提交核验、Requests 正式运行和 M2 签收都无法完成
 - **A07 Flask/Click 双库结果缺失**：C05.2 的真实映射、C05.3 的另外 20 次核验、C05.4/C05.5 三库对照无法完成
 - `tests/acceptance/test_micro_repo.py` 尚未由 A03 提供；M1 真实联调待输入
+- B 的 `feat/b-m1` 已更新到 `922e88d` 但尚未合并到 `main`；B 分支还没有 Reader 实现（B04），C 的正式读取仍需等待
+- B 的 `FileChange.added/deleted` 目前为 None，`source_churn` 无法计算；需 B 补齐或 app 层组装 ChangeFacts 时计算
 - `feat/c-m1` 已推送，尚未创建 PR；等待 A 评审与合并
 - `experiments/cochange/requests.csv`、`audit.csv` 是合成样例，不能作为正式实验结论
 
@@ -54,4 +57,4 @@
 
 - 目录：`D:\.aaa_Lesson_Homework\大三上\开源软件基础\RepoLens-backup_C`
 - 分支：`backup_C`
-- 状态：C01–C05 记录待同步（本轮提交后更新远端 SHA）
+- 状态：C01–C05 记录已同步，远端 `backup_C` = `f49e2a8`（本地新增本行后，下一次备份会追上）

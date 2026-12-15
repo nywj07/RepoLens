@@ -1,0 +1,31 @@
+2026-12-15 B 分支更新与 C 侧联调检查（只读/临时 worktree，无正式分支改动）
+
+远端更新:
+  feat/b-m1: 1303bda -> 922e88d
+    f0f5a26 Merge remote-tracking branch 'origin/main' into feat/b-m1
+    922e88d feat(mining,storage): 适配正式公共协议并兼容 Python 3.12
+  main / feat/a-m1 / backup_A / backup_B 未变
+  A03 验收测试、A06.4 基准包仍未出现
+
+临时集成检查:
+  在 RepoLens-tmp-int worktree 合并 origin/feat/c-m1(374d707) 与 origin/feat/b-m1(922e88d)
+  合并无冲突；运行全量测试:
+    Ran 158 tests in 18.316s, OK, exit 0
+  检查后已删除临时 worktree 和临时分支，正式工作区保持 feat/c-m1 374d707
+
+真实微仓验证（B 的 tests/fixtures/git/build.py + MinerImpl）:
+  生成 B0–C4 五版 Git 仓库，经 MinerImpl.iter_changes 得到 5 个 ChangeSet
+  用 C 的 classify 生成 ChangeFacts 后调用 cochange_rows:
+    seq 1: S=1 T=0 hit d=1 heuristic calc src/pkg/calc.py tests/test_calc.py
+    seq 2: S=1 T=1 not_applicable
+    seq 3: S=1 T=0 censored
+    seq 4: S=0 T=1 not_applicable
+    sync 1/3, lag3 1/1
+
+发现:
+  B 的 FileChange.added/deleted 当前为 None，导致 ChangeFacts.source_churn 只能为 None，
+  cochange_rows 的 source_churn 列会为空。需要 B 补齐增删量，或由 app 层在组装 ChangeFacts 时计算。
+  B 分支目前没有 Reader 实现（storage 只有 writer），C 的 monthly/cochange 正式读取仍需 B04。
+
+结论:
+  B 的 M1 代码与 C 的代码可合并、测试全绿；M1 真实验收仍等 A03，M2 真实运行仍等 A06.4。

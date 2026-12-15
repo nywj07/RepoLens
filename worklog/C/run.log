@@ -162,3 +162,22 @@
   evidence: worklog/C/evidence/C05.6/test-run.txt
   pending: A07 双库结果；audit.csv 的 independent_*/verified 为空；M1 验收测试待 A03
   next: 等 A06.4 / A07；不启动 Flask/Click 正式扩库
+
+[2026-12-14] backup_C 同步 C02–C05 记录
+  branch: backup_C  sha: f49e2a8
+  cmd: git -C RepoLens-backup_C push -u origin HEAD:refs/heads/backup_C
+  exit: 0
+  result: 本地与远端 backup_C 均为 f49e2a8a204c30237d0ec6aa09d9c2ab2c5d16dc
+  note: 新增 C02.5、C03.6、C04.6、C05.6 证据与更新后的 progress/run.log，已脱敏
+  next: 等上游输入；C02.5/C04.5/C05.2–C05.5 保持 pending
+
+[2026-12-15] B 分支更新联调检查（无正式分支改动）
+  branch: feat/c-m1  sha: 374d707
+  cmd: git fetch origin；临时 worktree 合并 origin/feat/c-m1 + origin/feat/b-m1；unittest discover -s tests
+  exit: 0
+  test: Ran 158, passed 158, failed 0, errors 0, skipped 0
+  result: B 的 feat/b-m1 到 922e88d（合 main + 适配 contracts），与 C 合并无冲突；
+          B0–C4 真实微仓经 MinerImpl + C classify/cochange_rows：同步 1/3、Lag-3 1/1
+  finding: B 的 FileChange.added/deleted 为 None → source_churn 为空；B 尚无 Reader
+  evidence: worklog/C/evidence/2026-12-15-integration-check.txt
+  next: 等 A03 / A06.4；提醒 B 补增删量与 Reader
