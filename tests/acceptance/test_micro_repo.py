@@ -183,6 +183,8 @@ class CliTests(unittest.TestCase):
                                            env=dict(os.environ, GIT_AUTHOR_DATE="2023-01-05T12:00:00Z",
                                                     GIT_COMMITTER_DATE="2023-01-05T12:00:00Z")).strip()
 
+        # B fixture has both an if and a short-circuit or under cc-v1.
+        self.assertIn("if price < 0 or count < 0:", git("show", "HEAD:src/pkg/calc.py"))
         if merge:
             # Merge the two side commits C3 and C4 into C2 in one first-parent step.
             ids["M"] = git("-c", "user.name=Fixture", "-c", "user.email=test@example.com",
@@ -243,7 +245,7 @@ baseline_sha="{ids['B0']}"
             if seq == 0:
                 identity = active[0][0]
             self.assertEqual(active[0], (identity, "total" if seq < 2 else "subtotal",
-                                         1 if seq < 3 else 2))
+                                         1 if seq < 3 else 3))
         events = "SELECT * FROM function_events WHERE run_id='probe' ORDER BY seq,event_no"
         before = db.execute(events).fetchall()
         self.assertEqual(query("SELECT seq FROM function_events WHERE run_id='probe' "
