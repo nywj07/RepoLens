@@ -240,3 +240,13 @@
   evidence: worklog/C/evidence/2026-12-16-pr12-merge.txt
   backup: 已同步（推完后核对 SHA）
   next: 等 A06.4 基准包 / A07 双库结果；等 B 补 added/deleted 与 Reader
+
+[2026-12-16] 检查 B 合入与 b-m2 更新
+  branch: main  sha: fa07061（已同步；PR #3 feat/b-m1 合入）
+  cmd: git fetch；unittest discover -s tests；acceptance test_micro_repo.py；临时 worktree 合并 origin/feat/b-m2
+  test(main): Ran 227, OK, exit 0；验收 11/11 OK（real micro/merge 通过，无跳过）
+  test(main+b-m2 f2ca5de): Ran 237, OK, exit 0；临时 worktree 已清理
+  result: M1 真实验收在 main 全绿；b-m2 有 Reader/save_cst/save_month/性能脚本但未合并
+  note: added/deleted 仍为 None；storage/study.py 尚无 completed/export 端口；A06.4 仍待 b-m2 合入与 A 执行
+  evidence: worklog/C/evidence/2026-12-16-b-m1-b-m2-check.txt
+  next: 等 b-m2 合并；等 A06.4 基准包 / A07

@@ -1,0 +1,29 @@
+2026-12-16 B 分支更新与 main 验证
+
+远端更新:
+  main: 38c63d1 -> fa07061（Merge pull request #3 from nywj07/feat/b-m1）
+    ec99267 Merge origin/main into feat/b-m1
+    d4953c6 / 5c4fdcd / cbd27fe / 922e88d / f0f5a26 / 1303bda / fbb7d08
+  新分支 feat/b-m2 = f2ca5de（3 提交）:
+    4852ec3 feat(storage): 实现持久化写入接口
+    3590b5b feat(storage): 实现数据库只读 Reader 与统计读取
+    f2ca5de feat(perf): 新增 Requests 预检、全量扫描与性能计时脚本及持久化测试
+    b-m2 新增: src/repolens/storage/{reader,study}.py、writer.py 扩展、
+               experiments/perf/{timing,full_scan,preflight_requests}.py、
+               tests/integration/storage/test_persistence.py
+
+本地 main 同步 fa07061 后:
+  python -m unittest discover -s tests: Ran 227 tests, OK, exit 0（无跳过）
+  tests/acceptance/test_micro_repo.py -v: Ran 11 tests, OK, exit 0
+    test_real_micro ok；test_real_merge ok
+  => M1 真实微仓验收已在 main 全绿（B 的 M1 合入后不再跳过）
+
+临时 worktree 合并 origin/main(fa07061) + origin/feat/b-m2(f2ca5de):
+  合并无冲突；Ran 237 tests, OK, exit 0
+  临时 worktree 与分支已清理
+
+复查:
+  B 的 FileChange.added/deleted 仍为 None（mining/history.py:237,254 未改）
+  b-m2 的 storage/study.py 提供 open_run/finish（Reader/writer 端口），
+    但未提供 A 的 export 命令需要的 completed/export 端口；C04.4 的导出适配器仍待接入
+  b-m2 尚未合并到 main；A06.4 的 Requests 真实运行需等 b-m2 合入及 A 执行
