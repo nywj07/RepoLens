@@ -65,7 +65,8 @@
 - 2026-12-16T21:36:33.8691027+08:00 A06.4 真实运行 0b5f1b05，七表与图通过，242/242 测试通过。B abde48d，PR #13 待 B 合并。
 - 2026-12-16T21:38:36.0846201+08:00 A06.4 通过 36/51，dfb7116，CI 49809363675 通过，Requests v2 Release 0b5f1b05 已核对。未合并 1 步。
 - 2026-12-16T21:41:50.7478797+08:00 A06.5 通过 37/51，独立标签 5 个函数、2 个提交上下文、6 条关联边，原始抽样重放及两份 SQLite 核对均无差异。未合并 2 步。
-- 恢复位置：A06.6 Requests 验收。
+- 2026-12-16T21:46:41.4378681+08:00 A06.6 本地通过，联合验收待输入，37/51。Requests 10/10，微仓 11/11，全量 243/243，均无失败或跳过。两步已完成未合并。
+- 恢复位置：从 A06.6 补核 B05 同版冷热数据、两份快照和 C04.5 的 10 条记录。PR #13 等 B 合并，未进入 A06.7。
 - 正式交付：feat/a-m1 已推送 eb04a31、ff9c258，[PR #1](https://github.com/nywj07/RepoLens/pull/1) 已合并至 main，[99d9075](https://github.com/nywj07/RepoLens/commit/99d9075a3d8393d8f4af4fcc747d6600a37fecb4)。2026-12-13T20:15:29.5502730+08:00 本地 29/29，[主线 CI](https://github.com/nywj07/RepoLens/actions/runs/49108130724) 通过。
 - 个人备份：原摘要见 [c9364f4](https://github.com/nywj07/RepoLens/commit/c9364f4)，A00–A02 已补齐至 [backup_A](https://github.com/nywj07/RepoLens/tree/backup_A)，独立目录为同级 RepoLens-backup_A。
 
