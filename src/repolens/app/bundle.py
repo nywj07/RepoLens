@@ -32,6 +32,18 @@ def _end_month(start):
     return datetime(start.year + (start.month == 12), start.month % 12 + 1, 1, tzinfo=UTC)
 
 
+def mapping_rules(config, repo_id):
+    repo, = (r for r in config["repositories"] if r["id"] == repo_id)
+    mapping = config.get("effective_map", {}).get(repo_id, {})
+    options = config["cochange"]
+    return MappingRules(
+        repo=repo_id, roots=tuple(repo["source_roots"] + repo["test_roots"]),
+        source_maps={repo_id: mapping.get("source", {})},
+        test_maps={repo_id: mapping.get("test", {})},
+        **{k: options[k] for k in ("test_name_prefixes", "test_name_suffixes",
+                                   "shared_test_globs", "allow_unique_basename")})
+
+
 class StudyRun:
     """The writer adapter binds the run context; reads see only committed revisions."""
 
@@ -46,16 +58,7 @@ class StudyRun:
         self.end = datetime.fromtimestamp(spec["end_utc"], UTC)
         self.month = self.start
         self.cache = {}
-        repo_id = spec["repo_id"]
-        repo, = (r for r in config["repositories"] if r["id"] == repo_id)
-        mapping = config.get("effective_map", {}).get(repo_id, {})
-        options = config["cochange"]
-        self.rules = MappingRules(
-            repo=repo_id, roots=tuple(repo["source_roots"] + repo["test_roots"]),
-            source_maps={repo_id: mapping.get("source", {})},
-            test_maps={repo_id: mapping.get("test", {})},
-            **{k: options[k] for k in ("test_name_prefixes", "test_name_suffixes",
-                                       "shared_test_globs", "allow_unique_basename")})
+        self.rules = mapping_rules(config, spec["repo_id"])
         self.checkpoint = store.read_checkpoint(self.run_id)
         if not -1 <= self.checkpoint <= spec["change_count"]:
             raise ValueError("checkpoint outside frozen history")

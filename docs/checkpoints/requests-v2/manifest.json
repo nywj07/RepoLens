@@ -1,0 +1,155 @@
+{
+  "adjusted": 0,
+  "baseline_sha": "ec553c275fe915ab8c179a530907b564892d2922",
+  "chain_digest": "cb9d0263193db73e0dabbec98600f17d38875087980226e7456a71db48bc2af1",
+  "change_count": 135,
+  "config_digest": "9ccdb0d6271fd081c51f726c64bf770ae94a8c61269572c05446014fb2e7fc38",
+  "cst_key": "libcst-1.9.0:docs-types-v1",
+  "end_utc": 1767225600,
+  "limit": null,
+  "object_format": "sha1",
+  "parser_key": "py3.12:ast-index-v3:exec:type_comments=0:cc-v1:fp-v1:max=2097152",
+  "ref_sha": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+  "repo_id": "requests",
+  "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+  "samples": {
+    "382fc2c0c6c0ef0874bc65bc1175f97c073e5086": {
+      "source_roots": [
+        "src/requests/"
+      ],
+      "test_roots": [
+        "tests/"
+      ]
+    },
+    "70298332899f25826e35e42f8d83425124f755a5": {
+      "source_roots": [
+        "src/requests/"
+      ],
+      "test_roots": [
+        "tests/"
+      ]
+    },
+    "ec553c275fe915ab8c179a530907b564892d2922": {
+      "source_roots": [
+        "requests/"
+      ],
+      "test_roots": [
+        "tests/"
+      ]
+    }
+  },
+  "start_utc": 1672531200,
+  "study_id": "python-evolution-2023-2025-v2",
+  "tip": "70298332899f25826e35e42f8d83425124f755a5",
+  "url": "https://github.com/psf/requests.git",
+  "python": "3.12.4",
+  "versions": {
+    "libcst": "1.9.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "module_map": "no overrides",
+  "code_sha": "ce789de90fcb759593736c4a4b5bcaccca206c0d",
+  "excluded": 5,
+  "counts": {
+    "revisions": 136,
+    "function_events": 6632,
+    "monthly_metrics": 36,
+    "quarterly_functions": 2858,
+    "cochange": 135,
+    "comparison": 1,
+    "diagnostics": 0
+  },
+  "artifacts": [
+    {
+      "rel_path": "cochange.csv",
+      "sha256": "e79726de9626c5a708859d26c57ef16dc472e75472b64b8fb321c0e454f70660",
+      "kind": "csv"
+    },
+    {
+      "rel_path": "comparison.csv",
+      "sha256": "267c792cdd4e531dc01b9fb8576a495eb65a2a68d78abee8a355f3b4d3a1b4c7",
+      "kind": "csv"
+    },
+    {
+      "rel_path": "config.resolved.toml",
+      "sha256": "77e3e49eb77216a5081224e8332a135765d8ac235b7260cbc6b7ba27132ac29a",
+      "kind": "toml"
+    },
+    {
+      "rel_path": "diagnostics.csv",
+      "sha256": "26d0fdf5af296a99d1d864bd1937f0a826bbb45a56bddd10fc27e6ac5151918b",
+      "kind": "csv"
+    },
+    {
+      "rel_path": "effective.json",
+      "sha256": "6310a5cc8955d9c8b26634063874e22d12c796ae89fb6e77481328352525612f",
+      "kind": "json"
+    },
+    {
+      "rel_path": "figures/complexity.csv",
+      "sha256": "d37178e08e8237a1600cb768fae755240daaa114c90172eff1aee4391e3867b7",
+      "kind": "csv"
+    },
+    {
+      "rel_path": "figures/complexity.png",
+      "sha256": "76a5b0f278acdf3b8adc32656291ffebb696e5528ae65a413f1e67aa9f2d5472",
+      "kind": "png"
+    },
+    {
+      "rel_path": "figures/complexity.svg",
+      "sha256": "3b5d1322b4a59067e3e59acdfbd0887bef80bafb6a11388789fb58455ccfdf58",
+      "kind": "svg"
+    },
+    {
+      "rel_path": "figures/rates.csv",
+      "sha256": "0bcb7eef9745b7c8ff9a69a10b0dd18796ed94739f3b8ffa033bf03aebd685a9",
+      "kind": "csv"
+    },
+    {
+      "rel_path": "figures/rates.png",
+      "sha256": "64e7fce815807f46f2a7e69dd28e193ff4c6bb1bfabdb810827eb7d957d7eb30",
+      "kind": "png"
+    },
+    {
+      "rel_path": "figures/rates.svg",
+      "sha256": "aa06bf727dbf65a6dd8c273c376ff646f1408757fab2617855eb7ace82c17eb8",
+      "kind": "svg"
+    },
+    {
+      "rel_path": "first-parent.txt",
+      "sha256": "4be4cd1baadc33c2a038d87807fd4fae4cf6484bf63eb4ab4b8c41bcaba920e4",
+      "kind": "txt"
+    },
+    {
+      "rel_path": "freeze.json",
+      "sha256": "f7eceeaff15c3f6a50f33efd8633f9944e962419e4b98034179e0aed450180cf",
+      "kind": "json"
+    },
+    {
+      "rel_path": "function_events.csv",
+      "sha256": "1f01fd913d268764abadaa8a8565bd136fe6e4a090b1b31e0ea2ac9c75f5bfbd",
+      "kind": "csv"
+    },
+    {
+      "rel_path": "monthly_metrics.csv",
+      "sha256": "949d9d37890a21e4b27f16c6d2b1562ebb036f41f0f0c75c6bee5e92a5d80064",
+      "kind": "csv"
+    },
+    {
+      "rel_path": "quarterly_functions.csv",
+      "sha256": "3b26b914feeee43aee8431f021730873444e27e92bc219636f0c59a5035911c6",
+      "kind": "csv"
+    },
+    {
+      "rel_path": "revisions.csv",
+      "sha256": "6ac278b9e1d70a93b73b29733cf5dbf09c50c1e710461faed7f5e7e5fb517d93",
+      "kind": "csv"
+    },
+    {
+      "rel_path": "summary.json",
+      "sha256": "265eba91287c838cea6f7d1de30ea28d3147371a27eea7832455c050734541bb",
+      "kind": "json"
+    }
+  ]
+}

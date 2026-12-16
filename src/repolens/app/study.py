@@ -89,6 +89,9 @@ def dispatch(args, ports=None):
             if find_spec("repolens.storage") and find_spec("repolens.storage.study"):
                 from repolens.storage.study import study_ports
                 ports.update(study_ports())
+                if args.command == "export":
+                    from .publication import completed, publish
+                    ports.update(completed=completed, export=publish)
     if args.command == "register":
         run_paths(".", "local", args.repo)
         require_ports(ports, "register")
@@ -121,6 +124,12 @@ def dispatch(args, ports=None):
             from .bundle import run
             if native:
                 from .preflight import _persist
+                from importlib.metadata import version
+                import subprocess
+                revision = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True)
+                code = revision.stdout.strip() or version("repolens")
+                if not (paths.directory / "code-sha.txt").exists():
+                    _persist(paths.directory / "code-sha.txt", code)
                 stream = ScopedMiner(stream, repo, cfg["analysis"])
                 _persist(paths.directory / "config.resolved.toml", args.config.read_text(encoding="utf8"))
                 spec.update(ref_name=repo["ref"], upstream_url=f"https://github.com/psf/{repo['id']}.git"
