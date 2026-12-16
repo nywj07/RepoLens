@@ -11,25 +11,42 @@ from pathlib import Path
 import sys
 
 
-def main(argv=None) -> int:
+def main(argv=None, *, ports=None) -> int:
     parser = argparse.ArgumentParser(prog="python -m repolens", allow_abbrev=False)
     commands = parser.add_subparsers(dest="command", required=True)
     run = commands.add_parser("run", help="Analyze repository history", allow_abbrev=False)
     run.add_argument("--config", type=Path, required=True, help="Study TOML file")
     run.add_argument("--repo", help="Limit the study to a registered repository")
+    run.add_argument("--limit", type=int, help="Isolated short trial")
+    register = commands.add_parser("register", allow_abbrev=False)
+    register.add_argument("repo")
+    register.add_argument("path", type=Path)
+    check = commands.add_parser("preflight", allow_abbrev=False)
+    check.add_argument("--config", type=Path, required=True)
+    check.add_argument("--repo")
+    export = commands.add_parser("export", allow_abbrev=False)
+    export.add_argument("--study", required=True)
+    export.add_argument("--repo")
+    export.add_argument("--out", type=Path, required=True)
 
     try:
         args = parser.parse_args(argv)
     except SystemExit as exc:
         return exc.code
 
-    if not args.config.is_file():
+    if hasattr(args, "config") and not args.config.is_file():
         print(f"repolens: configuration file not found: {args.config}", file=sys.stderr)
         return 2
 
     try:
-        run_id = _run_micro(args.config.resolve(), args.repo)
-    except (ValueError, KeyError, TypeError, OSError, RuntimeError,
+        if args.command == "run" and args.repo == "micro":
+            if args.limit is not None:
+                raise ValueError("micro requires the full fixture")
+            run_id = _run_micro(args.config.resolve(), args.repo)
+        else:
+            from .app.study import dispatch
+            run_id = dispatch(args, ports)
+    except (ValueError, KeyError, TypeError, OSError, RuntimeError, ImportError,
             sqlite3.Error, subprocess.CalledProcessError) as exc:
         print(f"repolens: {exc}", file=sys.stderr)
         return 1
@@ -72,6 +89,17 @@ def _run_micro(config: Path, repo_id):
     if spec["start_utc"] >= spec["end_utc"]:
         raise ValueError("invalid study window")
     miner = MinerImpl(RunContext(repo_path=path, object_format=spec["object_format"]))
+    if not hasattr(writer, "save_lag"):
+        raise RuntimeError("storage.save_lag is not connected")
     ctx = writer.open_run(spec)
-    store = SimpleNamespace(apply_revision=partial(writer.apply_revision, ctx=ctx))
+
+    def source_paths_at(run_id, seq):
+        active = writer.active_at(run_id=run_id, ctx=ctx, seq=seq)
+        return tuple(row[0] for row in active["files"] if row[1] == "source")
+
+    store = SimpleNamespace(
+        apply_revision=partial(writer.apply_revision, ctx=ctx),
+        source_paths_at=source_paths_at,
+        save_lag=partial(writer.save_lag, ctx=ctx),
+    )
     return run_pipeline(spec, miner, store, cochange)

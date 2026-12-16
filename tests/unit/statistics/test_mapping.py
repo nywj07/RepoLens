@@ -150,22 +150,28 @@ class PairTests(unittest.TestCase):
 
 
 class ConfigTests(unittest.TestCase):
-    def test_demo_config_loads(self):
+    def test_requests_config_has_no_explicit_overrides(self):
         rules = load_rules(
             str(ROOT / "configs" / "module_map.toml"),
-            roots=("src/requests/", "requests/", "tests/"),
+            roots=("requests/", "src/requests/", "tests/"),
+        )
+        self.assertIsNone(
+            rules.explicit("requests", "source", "requests/utils.py")
+        )
+        self.assertIsNone(
+            rules.explicit("requests", "test", "tests/test_utils.py")
         )
         self.assertEqual(
-            rules.explicit("requests", "source", "requests/legacy_client.py"),
-            "http.client",
+            rules.module_for("source", "requests/utils.py"),
+            "utils",
         )
         self.assertEqual(
-            rules.explicit("requests", "test", "tests/test_transport.py"),
-            "http.client",
+            rules.module_for("source", "src/requests/utils.py"),
+            "utils",
         )
         self.assertEqual(
-            rules.module_for("source", "src/requests/http/client.py"),
-            "http.client",
+            rules.module_for("test", "tests/test_utils.py"),
+            "utils",
         )
 
 

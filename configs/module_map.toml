@@ -1,10 +1,23 @@
-# C02 demo data only. These paths illustrate the override format and are not
-# evidence about the real Requests layout; replace them after reading the
-# frozen Git trees in C02.5.
+# Explicit module overrides for Requests.
+#
+# Verified against the upstream psf/requests history in the study window
+# 2023-01-01..2026-01-01:
+#   ec553c275fe915ab8c179a530907b564892d2922  2022-12-31  requests/
+#   72eccc8dd8b7c272e520f22b0256386c80864e94  2024-01-01  src/requests/
+#   70298332899f25826e35e42f8d83425124f755a5  2025-12-31  src/requests/
+# Migration commit: d63e94f552ebf77ccf45d97e5863ac46500fa2c7
+# ("Move to src directory", #6506, 2023-08-13).
+#
+# source_roots ["requests/", "src/requests/"] normalize both layouts to the
+# same module names, so no explicit source or test overrides are required.
+# The earlier demo paths (requests/legacy_client.py, src/requests/http/client.py,
+# tests/test_transport.py) do not exist in these trees and were removed.
+#
+# Tests without a single module counterpart (test_requests.py, test_lowlevel.py,
+# test_testserver.py, tests/testserver/**) stay unmapped; no guessing.
+# Shared helper files (tests/compat.py, tests/utils.py, tests/testserver/**) are
+# handled through shared_test_globs in study.toml, not through this map.
 
 [requests.source]
-"requests/legacy_client.py" = "http.client"
-"src/requests/http/client.py" = "http.client"
 
 [requests.test]
-"tests/test_transport.py" = "http.client"
