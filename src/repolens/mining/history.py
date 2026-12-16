@@ -138,7 +138,7 @@ def _parse_diff_raw(raw: bytes, object_len: int) -> list[dict]:
         old_oid = _clean_oid(fields[2], object_len)
         new_oid = _clean_oid(fields[3], object_len)
         status_field = fields[4]
-        if len(old_oid) == 0 and len(new_oid) == 0 and (old_mode, new_mode) == ("000000", "000000"):
+        if not old_oid and not new_oid and (old_mode, new_mode) == ("000000", "000000"):
             idx += 1
             continue
 
@@ -147,8 +147,8 @@ def _parse_diff_raw(raw: bytes, object_len: int) -> list[dict]:
             idx += 1
             continue
         rename_score = None
-        is_double = kind in ("R", "C") or kind == "T"
-        if is_double and "/" in status_field:
+        is_double = kind == "R"
+        if is_double:
             try:
                 rename_score = int(status_field[1:].split("/")[0])
             except ValueError:
@@ -163,13 +163,13 @@ def _parse_diff_raw(raw: bytes, object_len: int) -> list[dict]:
             idx += 2
         else:
             p = _decode(tokens[idx]) if idx < len(tokens) and tokens[idx] else None
-            old_path = p
-            new_path = p
+            old_path = None if kind == "A" else p
+            new_path = None if kind == "D" else p
             idx += 1
 
         # 普通 blob 模式之外类型改变无关计数，跳过符号链接/子模块。
         mode_only = (old_oid == new_oid and old_oid and old_mode in _BLOB_MODES
-                     and new_mode in _BLOB_MODES and old_mode == new_mode)
+                     and new_mode in _BLOB_MODES and old_mode != new_mode)
         old_role = _classify_role(old_path) if old_path else None
         new_role = _classify_role(new_path) if new_path else None
         changes.append({
@@ -181,6 +181,18 @@ def _parse_diff_raw(raw: bytes, object_len: int) -> list[dict]:
             "new_mode": new_mode if new_oid else None,
         })
     return changes
+
+
+def _numstat(raw):
+    fields = iter(raw.rstrip(b"\0").split(b"\0") if raw else ())
+    result = {}
+    for field in fields:
+        added, deleted, path = field.split(b"\t", 2)
+        if not path:
+            next(fields)  # rename source
+            path = next(fields)
+        result[_decode(path)] = tuple(None if n == b"-" else int(n) for n in (added, deleted))
+    return result
 
 
 def _clean_oid(oid: str, object_len: int) -> Optional[str]:
@@ -212,6 +224,13 @@ class MinerImpl:
         bucket_times(chain)
         if not chain:
             raise PreflightError("chain", "仓库没有提交，缺少基线")
+
+        baseline = spec.get("baseline_sha")
+        if baseline:
+            start = next((i for i, rec in enumerate(chain) if rec["sha"] == baseline), None)
+            if start is None:
+                raise PreflightError("chain", "baseline outside first-parent chain")
+            chain = chain[start:]
 
         for index, rec in enumerate(chain):
             seq = index
@@ -245,13 +264,18 @@ class MinerImpl:
                     "-M50%", "-z", "--no-ext-diff", "--no-textconv",
                     first_parent, rec["sha"],
                 )
+                counts = _numstat(_git(
+                    repo, "diff-tree", "-r", "--no-commit-id", "--numstat",
+                    "-M50%", "-z", "--no-ext-diff", "--no-textconv", first_parent, rec["sha"],
+                ))
                 for i, ch in enumerate(_parse_diff_raw(raw, self._oid_len)):
+                    added, deleted = counts[ch["new_path"] or ch["old_path"]]
                     files.append(FileChange(
                         change_no=i, kind=ch["kind"],
                         old_path=ch["old_path"], new_path=ch["new_path"],
                         old_oid=ch["old_oid"], new_oid=ch["new_oid"],
                         old_role=ch["old_role"], new_role=ch["new_role"],
-                        added=None, deleted=None,
+                        added=added, deleted=deleted,
                         rename_score=ch["rename_score"], mode_only=ch["mode_only"],
                         old_mode=ch["old_mode"], new_mode=ch["new_mode"],
                     ))

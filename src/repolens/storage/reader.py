@@ -18,6 +18,10 @@ from repolens.contracts import (
 from repolens.contracts.ports import SnapshotFile, SnapshotFunction, SnapshotInputs
 
 
+def _flag(value):
+    return None if value is None else bool(value)
+
+
 class StorageReader:
     """按 contracts.Reader 实现的数据库只读读取器。"""
 
@@ -82,8 +86,8 @@ class StorageReader:
                     changes=ChangeSet(revision, file_changes),
                     facts=ChangeFacts(
                         S=bool(facts[0]), T=bool(facts[1]), source_churn=facts[2],
-                        ast_complete=bool(facts[3]), structural_change=facts[4],
-                        test_def_changed=facts[5], is_merge=bool(facts[6]),
+                        ast_complete=bool(facts[3]), structural_change=_flag(facts[4]),
+                        test_def_changed=_flag(facts[5]), is_merge=bool(facts[6]),
                     ),
                 )
                 rows.append(row)
@@ -92,7 +96,7 @@ class StorageReader:
             conn.close()
 
     def source_paths_at(self, run_id: str, seq: int):
-        """起点全部生产路径（活动区间，删项补查第一父）。"""
+        """指定版本活动的生产路径。"""
         if run_id != self.run_id:
             raise KeyError(run_id)
         conn = self._connect()
@@ -100,19 +104,10 @@ class StorageReader:
             rows = conn.execute(
                 "SELECT DISTINCT path FROM file_intervals WHERE run_id=? AND "
                 "role='source' AND start_seq<=? AND "
-                "(end_seq IS NULL OR ?>end_seq) ORDER BY path",
+                "(end_seq IS NULL OR ?<end_seq) ORDER BY path",
                 (run_id, seq, seq),
             ).fetchall()
-            # 包含当前序号修改中新增的生产路径
-            added = conn.execute(
-                "SELECT DISTINCT new_path FROM file_changes WHERE run_id=? AND "
-                "new_role='source' AND new_path IS NOT NULL AND seq<=? "
-                "ORDER BY new_path",
-                (run_id, seq),
-            ).fetchall()
-            paths = {p for (p,) in rows}
-            paths.update(p for (p,) in added if p)
-            return sorted(paths)
+            return [path for (path,) in rows]
         finally:
             conn.close()
 
@@ -127,7 +122,7 @@ class StorageReader:
                 "FROM file_intervals f LEFT JOIN blob_analysis a "
                 "ON f.analysis_id=a.analysis_id "
                 "WHERE f.run_id=? AND f.start_seq<=? AND "
-                "(f.end_seq IS NULL OR ?>f.end_seq) ORDER BY f.path, f.start_seq",
+                "(f.end_seq IS NULL OR ?<f.end_seq) ORDER BY f.path, f.start_seq",
                 (run_id, seq, seq),
             ).fetchall()
             # 同一路径只保留最近一次开启的区间，避免重复文件行。
@@ -142,11 +137,11 @@ class StorageReader:
                 "d.content_hash, d.struct_hash, d.cc, d.depth, d.sloc, d.params, "
                 "d.test_candidate, d.cst_aligned, d.has_docstring, d.annotated_params, "
                 "d.has_return_annotation, d.fully_annotated, "
-                "d.analysis_id, d.local_key "
+                "d.analysis_id, d.local_key, i.start_seq "
                 "FROM function_intervals AS i JOIN function_defs AS d "
                 "ON d.analysis_id=i.analysis_id AND d.local_key=i.local_key "
                 "WHERE i.run_id=? AND i.start_seq<=? AND "
-                "(i.end_seq IS NULL OR ?>i.end_seq) "
+                "(i.end_seq IS NULL OR ?<i.end_seq) "
                 "ORDER BY i.path, d.qualified_name, i.lineage_id",
                 (run_id, seq, seq),
             ).fetchall()
@@ -157,7 +152,7 @@ class StorageReader:
                  end_line, signature, content_hash, struct_hash, cc, depth, sloc,
                  params, test_candidate, cst_aligned, has_docstring,
                  annotated_params, has_return_annotation, fully_annotated,
-                 analysis_id, local_key) = row
+                 analysis_id, local_key, start_seq) = row
                 # 同一 lineage 的多段活动区间只保留最近一次开启（最后一条）。
                 if lineage_id in seen_lineage:
                     continue
@@ -172,18 +167,17 @@ class StorageReader:
                 # 该 lineage 当前活动区间的异味命中（最近一次开启的区间）。
                 smell_rows = conn.execute(
                     "SELECT rule_id, threshold, observed FROM smell_hits "
-                    "WHERE run_id=? AND lineage_id=? ORDER BY start_seq DESC "
-                    "LIMIT 20",
-                    (run_id, lineage_id),
+                    "WHERE run_id=? AND lineage_id=? AND start_seq=? ORDER BY rule_id",
+                    (run_id, lineage_id, start_seq),
                 ).fetchall()
                 cst = None
                 if cst_aligned is not None:
                     cst = CstFeature(
                         local_key=local_key, cst_aligned=bool(cst_aligned),
-                        has_docstring=has_docstring,
+                        has_docstring=_flag(has_docstring),
                         annotated_params=annotated_params,
-                        has_return_annotation=has_return_annotation,
-                        fully_annotated=fully_annotated,
+                        has_return_annotation=_flag(has_return_annotation),
+                        fully_annotated=_flag(fully_annotated),
                     )
                 functions.append(SnapshotFunction(
                     lineage_id=lineage_id, path=path, role=role,
@@ -234,7 +228,7 @@ class StorageReader:
                     old_ref=old_ref, new_ref=new_ref,
                     flags=tuple(json.loads(flags_json)) if flags_json else (),
                     match_method=match_method, candidate_count=candidate_count,
-                    structural_change=structural_change,
+                    structural_change=_flag(structural_change),
                 ))
             return events
         finally:

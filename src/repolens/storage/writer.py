@@ -661,11 +661,11 @@ def get_blob(key, ctx: RunContext):
     conn = _connect(ctx.db_path)
     try:
         row = conn.execute(
-            "SELECT cst_status FROM blob_analysis WHERE object_format=? AND "
+            "SELECT cst_status, cst_key FROM blob_analysis WHERE object_format=? AND "
             "blob_oid=? AND parser_key=?",
             (object_format, blob_oid, parser_key),
         ).fetchone()
-        if row is None or row[0] == "not_run":
+        if row is None or row[1] != cst_key or row[0] == "not_run":
             return None
         if row[0] == "pending":
             return ("not_run", None)
@@ -753,7 +753,9 @@ def save_month(run_id: str, rows, ctx: RunContext, active_at_fn=None) -> None:
             if not isinstance(row, dict) or "month" not in row:
                 raise WriteConsistencyError(f"非法月份行：{row!r}")
             month = row["month"]
-            seq = _to_positive_int(row.get("seq"), "seq")
+            seq = row.get("seq")
+            if type(seq) is not int or seq < 0:
+                raise WriteConsistencyError("invalid month sequence")
             conn.execute(
                 "INSERT INTO snapshots(run_id, month, seq, source_files, "
                 "parsed_files, source_sloc, source_functions, test_sloc, test_defs, "
