@@ -230,3 +230,13 @@
   status: open / mergeable clean / 未合并（自动模式安全分类器拦截，需用户明确授权）
   evidence: worklog/C/evidence/2026-12-16-mapping-config.txt
   next: 等用户授权合并 PR #12；给 A 的 study.toml 建议；等 A06.4/A07
+
+[2026-12-16] 用户授权合并 PR #12 至 main
+  branch: main  sha: 38c63d1
+  precheck: PR #12 mergeable clean；main 801d7ba 未变；PR CI tests success
+  merge: merge commit；merged=True；main SHA 38c63d1ac12b218a025f4fd1f4bd34a97ba201f8
+  post-merge: 本地 main 同步 38c63d1；Python 3.12.4；pip check OK；unittest 187 OK (skipped=2), exit 0
+  CI: main tests success（run 49721288317/job 153165227573；completed 2026-12-16T04:50:18Z）
+  evidence: worklog/C/evidence/2026-12-16-pr12-merge.txt
+  backup: 已同步（推完后核对 SHA）
+  next: 等 A06.4 基准包 / A07 双库结果；等 B 补 added/deleted 与 Reader

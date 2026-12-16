@@ -1,0 +1,24 @@
+PR #12 合并记录（2026-12-16）
+
+授权: 用户在对话中明确回复「授权合并 PR #12」
+PR: #12 https://github.com/nywj07/RepoLens/pull/12
+head: feat/c-m2 = a1392ce7976b414c3eac964c5b22a6ef8947d6a8
+base: main
+合并前 main: 801d7baf0af074d3251d2a3ff3a664b72b29d081
+合并方式: merge commit
+合并结果: merged=True, sha=38c63d1ac12b218a025f4fd1f4bd34a97ba201f8
+PR 检查: tests completed success（run 49719267048 / job 153158560626）
+
+合并后验证:
+  git fetch origin; git switch main; git merge --ff-only origin/main
+  本地 HEAD = 38c63d1ac12b218a025f4fd1f4bd34a97ba201f8
+  Python 3.12.4；pip check: No broken requirements found. (exit 0)
+  python -m unittest discover -s tests: Ran 187 tests, OK (skipped=2), exit 0
+  main GitHub Actions: tests completed success
+    https://github.com/nywj07/RepoLens/actions/runs/49721288317/job/153165227573
+    completed_at 2026-12-16T04:50:18Z
+
+当前远端:
+  main = 38c63d1ac12b218a025f4fd1f4bd34a97ba201f8
+  feat/c-m2 = a1392ce7976b414c3eac964c5b22a6ef8947d6a8（保留，不删除）
+  feat/b-m1 = d4953c6（仍未合并）
