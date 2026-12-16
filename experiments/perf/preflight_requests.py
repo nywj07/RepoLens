@@ -26,7 +26,7 @@ def preflight_requests(repo_path, *, config=None) -> dict:
     if not checks["is_git"]:
         return {"ok": False, "checks": checks, "issues": ["not a git repository"]}
 
-    checks["shallow"] = _git(repo, "rev-parse", "--is-shallow-repository") == "false"
+    checks["shallow"] = _git(repo, "rev-parse", "--is-shallow-repository") == "true"
     checks["object_format"] = _git(repo, "rev-parse", "--show-object-format")
     tip = _git(repo, "rev-parse", "--verify", "--end-of-options", "HEAD^{commit}")
     checks["tip_sha"] = tip
@@ -37,10 +37,11 @@ def preflight_requests(repo_path, *, config=None) -> dict:
     checks["roots"] = [b for b in baseline]
 
     # 统计生产/测试根目录是否存在请求源码
+    paths = _git(repo, "ls-tree", "-r", "--name-only", tip).splitlines()
     for root_dir in ("requests", "src/requests", "tests"):
         checks[f"has_{root_dir.replace('/', '_')}"] = any(
-            line.split("\t")[-1] == root_dir
-            for line in _git(repo, "ls-tree", "-r", "--name-only", tip).splitlines()
+            line.startswith(root_dir + "/") and line.endswith(".py")
+            for line in paths
         )
 
     issues = []
@@ -49,9 +50,11 @@ def preflight_requests(repo_path, *, config=None) -> dict:
     ):
         if not ok:
             issues.append(f"{name} 未通过")
-    if checks.get("shallow") and checks["is_git"]:
+    if not checks["shallow"] and checks["is_git"]:
         if checks["first_parent_count"] < 200:
             issues.append("历史过短：建议使用完整克隆")
+    if not (checks["has_requests"] or checks["has_src_requests"]) or not checks["has_tests"]:
+        issues.append("missing Requests source or test roots")
     checks["issues"] = issues
     return {"ok": not issues, "checks": checks, "issues": issues}
 
