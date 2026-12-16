@@ -13,19 +13,25 @@ from .reader import StorageReader
 
 
 def study_ports():
-    from functools import partial
+    from pathlib import Path
+    from types import SimpleNamespace
+    from repolens.mining.history import MinerImpl, RunContext
 
-    def _bind_store(ctx, spec):
-        from types import SimpleNamespace
-        from functools import partial
+    def git(spec):
+        repo = spec["repo_id"]
+        if not repo or not all(c.isalnum() or c in "-_." for c in repo):
+            raise ValueError("invalid repository id")
+        path = spec.get("repo_path")
+        if not path:
+            path = (Path(".repolens/registry") / (repo + ".txt")).read_text(encoding="utf8")
+        return MinerImpl(RunContext(Path(path), spec["object_format"]))
 
-        ac = partial(writer.apply_revision, ctx=ctx)
-        def apply_revision(run_id=None, delta=None):
-            return ac(run_id or ctx.run_id, delta)
+    def _bind_store(ctx, reader):
+        def apply_revision(run_id, delta):
+            writer.apply_revision(run_id, ctx, delta)
 
-        la = partial(writer.save_lag, ctx=ctx)
-        def save_lag(run_id=None, rows=None):
-            return la(run_id or ctx.run_id, rows)
+        def save_lag(run_id, rows):
+            writer.save_lag(run_id, rows=rows, ctx=ctx)
 
         return SimpleNamespace(
             run_id=ctx.run_id,
@@ -34,6 +40,7 @@ def study_ports():
             revision_sha=lambda run_id=None, seq=None: writer.revision_sha(
                 run_id or ctx.run_id, ctx, seq),
             apply_revision=apply_revision,
+            source_paths_at=reader.source_paths_at,
             get_blob=lambda key: writer.get_blob(key, ctx),
             save_cst=lambda key, features, status: writer.save_cst(
                 key, features, status, ctx),
@@ -43,13 +50,16 @@ def study_ports():
         )
 
     def open_run(spec):
-        ctx = writer.open_run(spec)
-        store = _bind_store(ctx, spec)
-        reader = StorageReader(spec["run_id"], ctx.db_path)
-        return (store, reader)
+        params = dict(spec)
+        params.setdefault("tip_sha", params["tip"])
+        params.setdefault("repo_path", str(params["miner"].ctx.repo_path))
+        ctx = writer.open_run(params)
+        reader = StorageReader(ctx.run_id, ctx.db_path)
+        return _bind_store(ctx, reader), reader
 
-    def finish(spec, run_id, quarterly_rows, summary_rows):
-        # quarterly() 返回 (rows, summary)；这里校验 run 已完成即可。
+    def finish(run_id, quarterly_rows, summary_rows):
+        if any(row.run_id != run_id for row in (*quarterly_rows, *summary_rows)):
+            raise ValueError("quarterly result belongs to another run")
         return run_id
 
-    return {"open_run": open_run, "finish": finish}
+    return {"git": git, "open_run": open_run, "finish": finish}
