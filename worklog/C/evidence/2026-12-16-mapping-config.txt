@@ -1,0 +1,44 @@
+2026-12-16 A06.4 回应：Requests 真实映射核对 + C04.4 接口确认
+
+远端/本地基线:
+  main = 801d7baf0af074d3251d2a3ff3a664b72b29d081（A 的 PR #11，feat/a-m2）
+  feat/b-m1 = d4953c6（未合并到 main）
+  本地新建 feat/c-m2 从 origin/main 801d7ba
+
+Requests 真实历史核对:
+  clone: repos/requests（忽略目录，psf/requests，HEAD 76dfda3 2026-12-03）
+  快照:
+    ec553c275fe915ab8c179a530907b564892d2922  2022-12-31  requests/ 布局，源码 18，测试 14
+    72eccc8dd8b7c272e520f22b0256386c80864e94  2024-01-01  src/requests/ 布局，源码 18，测试 14
+    70298332899f25826e35e42f8d83425124f755a5  2025-12-31  src/requests/ 布局，源码 18，测试 15
+  迁移提交: d63e94f552ebf77ccf45d97e5863ac46500fa2c7（Move to src directory, #6506, 2023-08-13）
+  旧演示路径 requests/legacy_client.py、src/requests/http/client.py、tests/test_transport.py 在三个树中均不存在
+
+用 C 的 mapping.resolve 按 study.toml roots（requests/, src/requests/, tests/）核对:
+  迁移前后模块名一致，无显式覆盖需求
+  2022/2024: confirmed 8, skipped 1(conftest), other 5
+  2025:      confirmed 9, skipped 1, other 5
+  未映射测试: tests/test_requests.py、test_lowlevel.py、test_testserver.py、
+              tests/testserver/__init__.py、tests/testserver/server.py（无单一模块对应，保持 miss）
+  辅助文件误命中风险: tests/compat.py -> compat、tests/utils.py -> utils 会被判 confirmed
+    （B 的 _classify_role 把 tests/ 下非 conftest 文件都标 test）
+    建议 A 在 study.toml 的 shared_test_globs 增加 tests/compat.py、tests/utils.py、tests/testserver/**
+  study.toml 当前没有 [cochange].module_map 键；如需显式覆盖由 A 加 module_map = "module_map.toml"
+
+变更（feat/c-m2）:
+  configs/module_map.toml：删除演示条目，写入核对 SHA 与迁移说明，[requests.source]/[requests.test] 为空表
+  tests/unit/statistics/test_mapping.py：ConfigTests 改为验证真实配置无显式覆盖、迁移前后模块名一致
+
+测试:
+  Python 3.12.4；全量 unittest: Ran 187 tests, OK (skipped=2), exit 0
+  映射专项: 16/16 OK；报告专项: 9/9 OK
+  C04.4 接口确认: app.bundle.check_columns(cochange_rows) 通过；
+    export_tables 产出 7 表后 check_export 通过；render_figures 生成 SVG/PNG/图源示例成功
+
+PR:
+  #12 https://github.com/nywj07/RepoLens/pull/12
+  head feat/c-m2 = a1392ce7976b414c3eac964c5b22a6ef8947d6a8
+  CI: tests completed success（run 49719267048 / job 153158560626）
+  状态: open / mergeable clean / 未合并
+  未合并原因: 自动模式安全分类器拦截（本轮未获得合并 PR #12 的明确授权；上次授权只覆盖 PR #4）
+  恢复条件: 用户明确授权合并 PR #12，或由 A 评审后合并

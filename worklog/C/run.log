@@ -215,3 +215,18 @@
   note: B 的 added/deleted 仍为 None；Reader 仍缺（B04）；A06.4/A07 未出现；临时 worktree 已清理
   evidence: worklog/C/evidence/2026-12-15-a03-integration.txt
   next: 等 A 合并 feat/b-m1；等 A06.4/A07
+
+[2026-12-16] C02.5 Requests 真实映射核对 + C04.4 接口确认
+  branch: feat/c-m2  sha: a1392ce
+  cmd: git switch -c feat/c-m2 origin/main；clone psf/requests 到 repos/requests；
+       ls-tree/resolve 三个真实快照；unittest；app.bundle.check_columns/check_export
+  exit: 0
+  test: 全量 Ran 187, OK (skipped=2)；映射 16/16；报告 9/9
+  result: Requests 迁移 d63e94f（requests/ -> src/requests/）由 roots 归一化，无显式覆盖；
+          演示路径不存在已删除；helper 文件 tests/compat.py、tests/utils.py 建议加入 shared_test_globs
+  changed: configs/module_map.toml、tests/unit/statistics/test_mapping.py
+  commit: a1392ce fix(config): 清理 Requests 演示映射并记录真实路径依据
+  PR: #12 https://github.com/nywj07/RepoLens/pull/12；CI success（run 49719267048/job 153158560626）
+  status: open / mergeable clean / 未合并（自动模式安全分类器拦截，需用户明确授权）
+  evidence: worklog/C/evidence/2026-12-16-mapping-config.txt
+  next: 等用户授权合并 PR #12；给 A 的 study.toml 建议；等 A06.4/A07
