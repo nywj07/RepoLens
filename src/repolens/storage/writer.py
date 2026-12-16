@@ -848,3 +848,52 @@ def mark_cst_not_run(run_id: str, ctx: RunContext, key) -> None:
         conn.commit()
     finally:
         conn.close()
+
+
+def finish_run(ctx, expected):
+    """Mark a complete history only after the Lag pass has committed."""
+    conn = _connect(ctx.db_path)
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+        result = conn.execute("""
+            UPDATE analysis_runs SET status='complete', finished_at=coalesce(finished_at,?)
+            WHERE run_id=? AND checkpoint_seq=? AND status IN ('running','complete')
+              AND tip_sha=(SELECT sha FROM revisions WHERE run_id=? AND seq=?)
+              AND (SELECT count(*) FROM change_summary WHERE run_id=?
+                   AND lag3_status IS NOT NULL)=?
+        """, (int(time.time()), ctx.run_id, expected, ctx.run_id, expected, ctx.run_id, expected))
+        if result.rowcount != 1:
+            raise WriteConsistencyError("incomplete study")
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def register_artifacts(study_id, items, *, ctx):
+    """Register a validated batch atomically. Exact replay is idempotent."""
+    import re
+    from pathlib import PureWindowsPath
+
+    conn = _connect(ctx.db_path)
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+        if not conn.execute("SELECT 1 FROM analysis_runs WHERE run_id=? AND study_id=? "
+                            "AND status='complete'", (ctx.run_id, study_id)).fetchone():
+            raise WriteConsistencyError("study not complete")
+        for item in items:
+            path, digest, kind = item["rel_path"], item["sha256"], item["kind"]
+            if (PureWindowsPath(path).anchor or "\\" in path or not kind
+                    or any(p in ("", ".", "..") for p in path.split("/"))
+                    or not re.fullmatch("[0-9a-f]{64}", digest)):
+                raise ValueError("invalid artifact")
+            key = study_id, ctx.run_id, path
+            old = conn.execute("SELECT kind,sha256 FROM artifacts WHERE study_id=? "
+                               "AND run_id=? AND rel_path=?", key).fetchone()
+            if old and old != (kind, digest):
+                raise WriteConsistencyError("artifact changed")
+            if not old:
+                conn.execute("INSERT INTO artifacts(study_id,run_id,rel_path,kind,sha256,"
+                             "created_at) VALUES(?,?,?,?,?,?)", (*key, kind, digest, int(time.time())))
+        conn.commit()
+    finally:
+        conn.close()

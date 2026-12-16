@@ -17,6 +17,8 @@ def study_ports():
     from types import SimpleNamespace
     from repolens.mining.history import MinerImpl, RunContext
 
+    bound = {}
+
     def git(spec):
         repo = spec["repo_id"]
         if not repo or not all(c.isalnum() or c in "-_." for c in repo):
@@ -54,12 +56,14 @@ def study_ports():
         params.setdefault("tip_sha", params["tip"])
         params.setdefault("repo_path", str(params["miner"].ctx.repo_path))
         ctx = writer.open_run(params)
+        bound[ctx.run_id] = ctx, spec["change_count"]
         reader = StorageReader(ctx.run_id, ctx.db_path)
         return _bind_store(ctx, reader), reader
 
     def finish(run_id, quarterly_rows, summary_rows):
         if any(row.run_id != run_id for row in (*quarterly_rows, *summary_rows)):
             raise ValueError("quarterly result belongs to another run")
+        writer.finish_run(*bound[run_id])
         return run_id
 
     return {"git": git, "open_run": open_run, "finish": finish}
