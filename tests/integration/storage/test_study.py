@@ -47,7 +47,22 @@ class StudyPortsTests(unittest.TestCase):
             with sqlite3.connect(spec["db_path"]) as db:
                 self.assertEqual(db.execute("select count(*) from revisions").fetchone(), (5,))
                 self.assertEqual(db.execute("select count(*) from snapshots").fetchone(), (3,))
+                self.assertEqual(db.execute("select status from analysis_runs").fetchone(), ("complete",))
             db.close()
+            from repolens.storage import writer
+            ctx = writer.RunContext("window", spec["db_path"])
+            with self.assertRaises(writer.WriteConsistencyError):
+                writer.finish_run(ctx, 5)
+            item = dict(rel_path="tables/a.csv", kind="csv", sha256="a"*64)
+            with self.assertRaises(ValueError):
+                writer.register_artifacts("study", [item, dict(item, rel_path="../b")], ctx=ctx)
+            with sqlite3.connect(ctx.db_path) as db:
+                self.assertEqual(db.execute("select count(*) from artifacts").fetchone(), (0,))
+            db.close()
+            for _ in range(2):
+                writer.register_artifacts("study", [item], ctx=ctx)
+            with self.assertRaises(writer.WriteConsistencyError):
+                writer.register_artifacts("study", [dict(item, sha256="b"*64)], ctx=ctx)
             (repo / "new.py").write_text("x = 1\n", encoding="utf8")
             (repo / "src/pkg/calc.py").unlink()
             for args in (["add", "-A"], ["-c", "user.name=Fixture", "-c", "user.email=test@example.org",
