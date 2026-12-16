@@ -14,9 +14,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from repolens.contracts import (
-    BlobInput, ChangeFacts, CloseFile, CloseFunction, Diagnostic, FileChange,
-    FunctionEvent, ObjectFormat, OpenFile, OpenFunction, Revision, RevisionDelta,
-    SmellHit,
+    CstFeature, BlobInput, ChangeFacts, CloseFile, CloseFunction, Diagnostic,
+    FileChange, FunctionEvent, ObjectFormat, OpenFile, OpenFunction, Revision,
+    RevisionDelta, SmellHit,
 )
 
 _MIGRATION = Path(__file__).resolve().parent / "migrations" / "001_initial.sql"
@@ -633,3 +633,216 @@ def _note_reason(conn, run_id, seq, existing_reason, explicit) -> None:
         "UPDATE change_summary SET reason=? WHERE run_id=? AND seq=?",
         (joined or None, run_id, seq),
     )
+
+
+def revision_sha(run_id: str, ctx: RunContext, seq: int) -> str:
+    """返回 run 内某一序号的完整提交 SHA。"""
+    conn = _connect(ctx.db_path)
+    try:
+        row = conn.execute(
+            "SELECT sha FROM revisions WHERE run_id=? AND seq=?", (run_id, seq)
+        ).fetchone()
+        if row is None:
+            raise WriteConsistencyError(f"seq {seq} 在 run {run_id} 不存在")
+        return row[0]
+    finally:
+        conn.close()
+
+
+def get_blob(key, ctx: RunContext):
+    """读取 blob_analysis 缓存行，返回 (status, features) 或 None。
+
+    key 为 (object_format, blob_oid, parser_key, cst_key)。未做过 CST 分析
+    时返回 None；显式标记未运行返回 ("not_run", None)。
+    """
+    if len(key) != 4:
+        raise ValueError("expected (object_format, blob_oid, parser_key, cst_key)")
+    object_format, blob_oid, parser_key, cst_key = key
+    conn = _connect(ctx.db_path)
+    try:
+        row = conn.execute(
+            "SELECT cst_status FROM blob_analysis WHERE object_format=? AND "
+            "blob_oid=? AND parser_key=?",
+            (object_format, blob_oid, parser_key),
+        ).fetchone()
+        if row is None or row[0] == "not_run":
+            return None
+        if row[0] == "pending":
+            return ("not_run", None)
+        # 已对齐/部分：组装该 blob 内各函数的 CstFeature。
+        features = conn.execute(
+            "SELECT local_key, cst_aligned, has_docstring, annotated_params, "
+            "has_return_annotation, fully_annotated FROM function_defs WHERE "
+            "analysis_id=(SELECT analysis_id FROM blob_analysis WHERE "
+            "object_format=? AND blob_oid=? AND parser_key=?) "
+            "ORDER BY local_key",
+            (object_format, blob_oid, parser_key),
+        ).fetchall()
+        cst_features = [
+            CstFeature(local_key, bool(cst_aligned), has_docstring,
+                       annotated_params, has_return_annotation, fully_annotated)
+            for (local_key, cst_aligned, has_docstring, annotated_params,
+                 has_return_annotation, fully_annotated) in features
+        ]
+        return (row[0], tuple(cst_features))
+    finally:
+        conn.close()
+
+
+def save_cst(key, features, status, ctx: RunContext) -> None:
+    """持久化月末 LibCST 特征到 blob_analysis 与 function_defs。"""
+    if len(key) != 4:
+        raise ValueError("expected (object_format, blob_oid, parser_key, cst_key)")
+    object_format, blob_oid, parser_key, cst_key = key
+    if status not in ("ok", "partial", "failed"):
+        raise ValueError(f"非法 CST 状态：{status!r}")
+    conn = _connect(ctx.db_path)
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+        row = conn.execute(
+            "SELECT analysis_id, cst_status FROM blob_analysis WHERE object_format=?"
+            " AND blob_oid=? AND parser_key=?",
+            (object_format, blob_oid, parser_key),
+        ).fetchone()
+        if row is None:
+            raise WriteConsistencyError(
+                f"blob 尚未登记：{object_format}/{blob_oid}/{parser_key}"
+            )
+        analysis_id, existing_status = row
+        if existing_status not in ("pending", None, "not_run"):
+            # 已有有效 CST 结果，幂等跳过（不覆盖、不重复）。
+            conn.execute("ROLLBACK")
+            return
+        conn.execute(
+            "UPDATE blob_analysis SET cst_key=?, cst_status=?, cst_error=NULL "
+            "WHERE analysis_id=?",
+            (cst_key, status, analysis_id),
+        )
+        for feature in features:
+            conn.execute(
+                "UPDATE function_defs SET cst_aligned=?, has_docstring=?, "
+                "annotated_params=?, has_return_annotation=?, fully_annotated=? "
+                "WHERE analysis_id=? AND local_key=?",
+                (int(feature.cst_aligned), feature.has_docstring,
+                 feature.annotated_params, feature.has_return_annotation,
+                 feature.fully_annotated, analysis_id, feature.local_key),
+            )
+        conn.execute("COMMIT")
+    except sqlite3.IntegrityError as exc:
+        try:
+            conn.execute("ROLLBACK")
+        except sqlite3.Error:
+            pass
+        raise WriteConsistencyError(str(exc)) from exc
+    except Exception as exc:
+        try:
+            conn.execute("ROLLBACK")
+        except sqlite3.Error:
+            pass
+        raise
+    finally:
+        conn.close()
+
+
+def save_month(run_id: str, rows, ctx: RunContext, active_at_fn=None) -> None:
+    """按 (run_id, month) 幂等写入月末快照到 snapshots 表。"""
+    conn = _connect(ctx.db_path)
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+        for row in rows:
+            if not isinstance(row, dict) or "month" not in row:
+                raise WriteConsistencyError(f"非法月份行：{row!r}")
+            month = row["month"]
+            seq = _to_positive_int(row.get("seq"), "seq")
+            conn.execute(
+                "INSERT INTO snapshots(run_id, month, seq, source_files, "
+                "parsed_files, source_sloc, source_functions, test_sloc, test_defs, "
+                "cc_median, cc_p90, high_cc_count, smell_count, smelly_functions, "
+                "parse_ratio, cst_aligned_count, doc_count, annotated_count, "
+                "quality_note) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) "
+                "ON CONFLICT(run_id, month) DO UPDATE SET "
+                "seq=excluded.seq, source_files=excluded.source_files, "
+                "parsed_files=excluded.parsed_files, source_sloc=excluded.source_sloc, "
+                "source_functions=excluded.source_functions, "
+                "test_sloc=excluded.test_sloc, test_defs=excluded.test_defs, "
+                "cc_median=excluded.cc_median, cc_p90=excluded.cc_p90, "
+                "high_cc_count=excluded.high_cc_count, "
+                "smell_count=excluded.smell_count, "
+                "smelly_functions=excluded.smelly_functions, "
+                "parse_ratio=excluded.parse_ratio, "
+                "cst_aligned_count=excluded.cst_aligned_count, "
+                "doc_count=excluded.doc_count, annotated_count=excluded.annotated_count, "
+                "quality_note=excluded.quality_note",
+                (run_id, month, seq, _i(row.get("source_files")),
+                 _i(row.get("parsed_files")), _i(row.get("sloc")),
+                 _i(row.get("functions")), _ni(row.get("test_sloc")),
+                 _ni(row.get("test_defs")), row.get("cc_median"),
+                 row.get("cc_p90"), _i(row.get("cc_gt_10")),
+                 row.get("smell_entries"), _i(row.get("smell_functions")),
+                 row.get("parse_rate"), _i(row.get("aligned")),
+                 row.get("doc_functions"), row.get("fully_annotated"),
+                 _sn(row.get("quality_note"))),
+            )
+        conn.execute("COMMIT")
+    except sqlite3.IntegrityError as exc:
+        try:
+            conn.execute("ROLLBACK")
+        except sqlite3.Error:
+            pass
+        raise WriteConsistencyError(str(exc)) from exc
+    except WriteConsistencyError:
+        conn.execute("ROLLBACK")
+        raise
+    finally:
+        conn.close()
+
+
+def active_at_sql(run_id, conn, seq, source_only=True):
+    """直接以连接查询活动文件/函数，供 save_month 复用。"""
+    files = conn.execute(
+        "SELECT f.path, f.role, f.blob_oid, a.status, a.file_sloc "
+        "FROM file_intervals f LEFT JOIN blob_analysis a "
+        "ON f.analysis_id=a.analysis_id "
+        "WHERE f.run_id=? AND f.start_seq<=? AND "
+        "(f.end_seq IS NULL OR ?<f.end_seq) ORDER BY f.path",
+        (run_id, seq, seq),
+    ).fetchall()
+    functions = conn.execute(
+        "SELECT i.lineage_id, i.path, d.qualified_name, d.cc, d.sloc "
+        "FROM function_intervals AS i JOIN function_defs AS d "
+        "ON d.analysis_id=i.analysis_id AND d.local_key=i.local_key "
+        "WHERE i.run_id=? AND i.role='source' AND i.start_seq<=? AND "
+        "(i.end_seq IS NULL OR ?<i.end_seq) "
+        "ORDER BY i.path, d.qualified_name, i.lineage_id",
+        (run_id, seq, seq),
+    ).fetchall()
+    if source_only:
+        files = [f for f in files if f[1] == "source"]
+    return files, functions
+
+
+def _i(v) -> int:
+    return 0 if v is None else int(v)
+
+
+def _ni(v):
+    return None if v is None else int(v)
+
+
+def _sn(v):
+    return None if v in (None, "") else str(v)
+
+
+def mark_cst_not_run(run_id: str, ctx: RunContext, key) -> None:
+    """把未运行的 CST 状态登记为 not_run，避免后续误判重复解析。"""
+    object_format, blob_oid, parser_key, _cst_key = key
+    conn = _connect(ctx.db_path)
+    try:
+        conn.execute(
+            "UPDATE blob_analysis SET cst_status='not_run' WHERE object_format=? "
+            "AND blob_oid=? AND parser_key=? AND cst_status='pending'",
+            (object_format, blob_oid, parser_key),
+        )
+        conn.commit()
+    finally:
+        conn.close()
