@@ -34,11 +34,11 @@ class MicroMetricTests(unittest.TestCase):
             fn, = read("def f(a, b):\n    if a: return 1\n" + tail).definitions
             self.assertEqual((fn.cc, fn.depth), (3, expected))
 
-    def test_only_if_in_micro_version(self):
+    def test_cc_v1_invalidates_micro_cache(self):
         result = read("def f(x):\n    return 1 if x and x.a else 0\n")
-        self.assertEqual(metrics(result.definitions[0]), (1, 0, 2, 1))
-        self.assertIn("micro", result.parser_key)
-        self.assertNotIn(":cc-v1:", result.parser_key)
+        self.assertEqual(metrics(result.definitions[0]), (3, 0, 2, 1))
+        self.assertNotIn("cc-micro", result.parser_key)
+        self.assertIn(":cc-v1:", result.parser_key)
 
     def test_nested_scopes_and_decorators(self):
         result = read("""@outer_tag

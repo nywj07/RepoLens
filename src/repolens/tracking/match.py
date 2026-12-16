@@ -1,12 +1,13 @@
-"""M1 exact tracking within a file. The caller supplies active intervals and S/T."""
+"""Exact tracking across an entire revision. The caller supplies active intervals and S/T."""
 
-from collections import defaultdict
+from .events import Entry, RevisionIndex
 from collections.abc import Mapping
 from dataclasses import dataclass, field, replace
 
+from repolens.analysis.smells import DEFAULTS, interval_hits
 from repolens.contracts import (
     ChangeFacts, ChangeSet, CloseFile, CloseFunction, Diagnostic, FileChange,
-    FunctionDef, FunctionEvent, FunctionRef, OpenFile, OpenFunction,
+    FunctionEvent, FunctionRef, OpenFile, OpenFunction,
     ParsedBlob, RevisionDelta,
 )
 
@@ -21,17 +22,10 @@ class Previous:
 
 @dataclass(frozen=True)
 class _Link:
-    old: FunctionDef | None
-    new: FunctionDef | None
+    old: Entry | None
+    new: Entry | None
     method: str
     candidates: int = 0
-
-
-def _group(defs, attribute):
-    groups = defaultdict(list)
-    for fn in defs:
-        groups[getattr(fn, attribute)].append(fn)
-    return groups
 
 
 def _unpaired(left, right, method):
@@ -42,38 +36,51 @@ def _unpaired(left, right, method):
         yield _Link(None, fn, method, len(left))
 
 
-def _match(old, new):
-    if any(blob is not None and blob.status != "ok" for blob in (old, new)):
-        left = old.definitions if old and old.status == "ok" else ()
-        right = new.definitions if new and new.status == "ok" else ()
-        yield from _unpaired(left, right, "gap")
-        return
+def _match(index):
+    before, after = index.old, index.new
+    left, right = set(before.entries), set(after.entries)
+    for side, pending, old in ((before, left, True), (after, right, False)):
+        for entry in side.entries.values():
+            if entry.gap:
+                pending.remove(entry.ref)
+                yield _Link(entry if old else None, None if old else entry, "gap")
 
-    before = _group(old.definitions if old else (), "qualified_name")
-    after = _group(new.definitions if new else (), "qualified_name")
-    pending_old, pending_new = [], []
-    for name in sorted(before.keys() | after.keys()):
-        a, b = before[name], after[name]
-        if len(a) > 1 or len(b) > 1:
-            yield from _unpaired(a, b, "ambiguous")
-        elif a and b:
+    groups = {(index.paths.get(path), name) for path, name in before.names if path in index.paths}
+    groups.update(after.names)
+    reverse = {new: old for old, new in index.paths.items()}
+    for path, name in sorted(groups):
+        a = before.names.get((reverse.get(path), name), ())
+        b = after.names.get((path, name), ())
+        if len(a) == len(b) == 1:
             yield _Link(a[0], b[0], "qualified_name", 1)
+        elif len(a) > 1 or len(b) > 1:
+            yield from _unpaired(a, b, "ambiguous")
         else:
-            pending_old.extend(a)
-            pending_new.extend(b)
+            continue
+        left.difference_update(e.ref for e in a)
+        right.difference_update(e.ref for e in b)
 
-    before = _group(pending_old, "struct_hash")
-    after = _group(pending_new, "struct_hash")
-    for digest in sorted(before.keys() | after.keys()):
-        a, b = before[digest], after[digest]
+    for (path, _), items in before.names.items():
+        if path not in index.paths and len(items) > 1:
+            yield from _unpaired(items, (), "ambiguous")
+            left.difference_update(e.ref for e in items)
+
+    for digest in sorted(before.structure.keys() | after.structure.keys()):
+        a = [e for e in before.structure[digest] if e.ref in left]
+        b = [e for e in after.structure[digest] if e.ref in right]
         if not a or not b:
             yield from _unpaired(a, b, "deleted" if a else "added")
         elif len(a) == len(b) == 1 and all(
-            getattr(fn, "rename_eligible", False) for fn in (a[0], b[0])
+            getattr(e.fn, "rename_eligible", False) for e in (a[0], b[0])
         ):
             yield _Link(a[0], b[0], "struct_hash", 1)
         else:
             yield from _unpaired(a, b, "ambiguous")
+
+
+def _order(link):
+    entry = link.old or link.new
+    return entry.ref.path, entry.ref.local_key, link.old is None
 
 
 def _input(parsed, path, oid, role):
@@ -98,7 +105,7 @@ def _churn(files: tuple[FileChange, ...]) -> int | None:
 
 def track(previous: Previous, changes: ChangeSet,
           old_defs: Mapping[str, ParsedBlob], new_defs: Mapping[str, ParsedBlob],
-          *, classification: tuple[bool, bool] | None = None) -> RevisionDelta:
+          *, thresholds=DEFAULTS, classification: tuple[bool, bool] | None = None) -> RevisionDelta:
     """Return an atomic delta without mutating previous. Input maps use Git paths.
 
     Baseline has no classification. Non-baseline S/T come from the caller.
@@ -109,16 +116,17 @@ def track(previous: Previous, changes: ChangeSet,
         raise ValueError("classification is required only for non-baseline revisions")
     seq = rev.seq
     opens, closes, events, diagnostics = [], [], [], []
+    hits = []
     parsed = {}
     incomplete = set()
     unknown = set()
     source_changed = test_changed = False
 
+    index = RevisionIndex()
     for file in changes.files:
         old = _input(old_defs, file.old_path, file.old_oid, file.old_role)
         new = _input(new_defs, file.new_path, file.new_oid, file.new_role)
-        if old and new and old.parser_key != new.parser_key:
-            raise ValueError("parser versions differ")
+        index.collect(file, old, new, previous)
         if file.old_path is not None:
             closes.append(CloseFile(file.old_path, previous.files[file.old_path]))
         if file.new_path is not None:
@@ -136,48 +144,52 @@ def track(previous: Previous, changes: ChangeSet,
                 diagnostics.append(Diagnostic("tracking", "gap", "unparsed revision",
                                               True, path, seq))
 
-        for link in _match(old, new):
-            a, b = link.old, link.new
-            old_ref = new_ref = None
-            identity = None
-            number = len(events) + 1
-            if a:
-                old_ref = FunctionRef(file.old_path, old.blob_oid, old.parser_key, a.local_key)
-                identity, start = previous.functions[old_ref]
-                closes.append(CloseFunction(identity, start))
-            if b:
-                new_ref = FunctionRef(file.new_path, new.blob_oid, new.parser_key, b.local_key)
-                if identity is None:
-                    identity = f"F{seq}.{number}"
-                opens.append(OpenFunction(identity, new_ref, file.new_role, link.method))
-
-            flags = []
-            structural = None
-            if a and b:
-                structural = a.struct_hash != b.struct_hash
-                if a.qualified_name != b.qualified_name:
-                    flags.append("name_changed")
-                if old_ref.path != new_ref.path:
-                    flags.append("path_changed")
-                if a.doc_hash != b.doc_hash:
-                    flags.append("doc_changed")
-                if structural:
-                    flags.append("structural_change")
-                    source_changed |= "source" in roles
-            else:
-                flags.append(link.method)
-            if link.method == "ambiguous":
-                unknown.update(roles)
-                ref = old_ref or new_ref
-                diagnostics.append(Diagnostic("tracking", "ambiguous",
-                                              f"{ref.local_key}: {link.candidates} candidates",
-                                              True, ref.path, seq))
-            if link.method in ("added", "deleted") or structural:
-                test_changed |= bool((a and file.old_role == "test" and a.test_candidate)
-                                     or (b and file.new_role == "test" and b.test_candidate))
-            events.append(FunctionEvent(seq, number, identity, old_ref, new_ref,
-                                        tuple(flags), link.method, link.candidates, structural))
-
+    links = sorted(_match(index), key=_order)
+    for side in ("old", "new"):
+        refs = [getattr(link, side).ref for link in links if getattr(link, side)]
+        if len(refs) != len(set(refs)) or set(refs) != set(getattr(index, side).entries):
+            raise ValueError("non-unique or incomplete revision mapping")
+    for link in links:
+        a, b = link.old and link.old.fn, link.new and link.new.fn
+        old_ref, new_ref = link.old and link.old.ref, link.new and link.new.ref
+        roles = {e.role for e in (link.old, link.new) if e}
+        identity = None
+        number = len(events) + 1
+        if a:
+            identity, start = link.old.previous
+            closes.append(CloseFunction(identity, start))
+        if b:
+            if identity is None:
+                identity = f"F{seq}.{number}"
+            opens.append(OpenFunction(identity, new_ref, link.new.role, link.method))
+            if link.new.role == 'source':
+                hits.extend(interval_hits(identity, b, thresholds))
+        flags = []
+        structural = None
+        if a and b:
+            structural = a.struct_hash != b.struct_hash
+            if a.qualified_name != b.qualified_name:
+                flags.append("name_changed")
+            if old_ref.path != new_ref.path:
+                flags.append("path_changed")
+            if a.doc_hash != b.doc_hash:
+                flags.append("doc_changed")
+            if structural:
+                flags.append("structural_change")
+                source_changed |= "source" in roles
+        else:
+            flags.append(link.method)
+        if link.method == "ambiguous":
+            unknown.update(roles)
+            ref = old_ref or new_ref
+            diagnostics.append(Diagnostic("tracking", "ambiguous",
+                                          f"{ref.local_key}: {link.candidates} candidates",
+                                          True, ref.path, seq))
+        if link.method in ("added", "deleted") or structural:
+            test_changed |= bool((a and link.old.role == "test" and a.test_candidate)
+                                 or (b and link.new.role == "test" and b.test_candidate))
+        events.append(FunctionEvent(seq, number, identity, old_ref, new_ref,
+                                    tuple(flags), link.method, link.candidates, structural))
     facts = None
     if classification is not None:
         s, t = classification
@@ -186,4 +198,4 @@ def track(previous: Previous, changes: ChangeSet,
                             None if "test" in unknown else test_changed,
                             rev.parent_count > 1)
     return RevisionDelta(changes, tuple(parsed.values()), tuple(closes), tuple(opens),
-                         tuple(events), (), facts, tuple(diagnostics))
+                         tuple(events), tuple(hits), facts, tuple(diagnostics))
