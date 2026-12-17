@@ -1,0 +1,17 @@
+2026-12-17 B 分支更新检查
+
+远端:
+  feat/b-m2: f6929eb -> 1290e26
+  1290e26 test(storage): 新增 test_bench 三档计时与全扫一致性核对
+    tests/integration/storage/test_bench.py (+72)
+  main = 9c3001e 未变；feat/a-m2 = 2afdca0 未变；feat/b-m2 尚未合并
+
+临时 worktree 合并 origin/main(9c3001e) + origin/feat/b-m2(1290e26):
+  合并无冲突；Ran 249 tests in 68.326s, OK, exit 0
+  临时 worktree 与临时分支已清理，正式仓库仍在 main 9c3001e
+
+复查:
+  b-m2 的 storage/study.py 仍返回 {"git","open_run","finish"}，
+  尚未提供 export 命令需要的 completed/export 端口
+  b-m2 含 numstat 修复（FileChange.added/deleted）、Reader、save_cst/save_month
+  A07 Flask/Click 结果仍未出现
