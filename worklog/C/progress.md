@@ -4,10 +4,10 @@
 
 ## 当前状态
 
-- **C01–C05 已合并至 main**（PR #4）；**PR #12 已合并至 main**（合并提交 `38c63d1`）；当前 `main` = `fa07061`（B 的 PR #3 `feat/b-m1` 已合入，M1 真实验收在 main 全绿），本地当前分支 `feat/c-m2` @ `a54b967`（PR #14 待合并）
+- **C01–C05 已合并至 main**（PR #4）；**PR #12、PR #14 已合并至 main**；当前 `main` = `9c3001e`，本地在 `main` 且已同步
 - A 的 `feat/a-m2` 更新到 `2afdca0`（A06.4 发布冻结 Requests v2 基准包，标签 `requests-v2-0b5f1b05`；A06.5 audit），尚未合入 main
 - B 的 `feat/b-m2` 更新到 `f6929eb`（Reader/save_cst/save_month/性能脚本 + 修复），尚未合并
-- **C04.5 Requests 首批 10 条独立核验已完成**：PR #14 CI success，mergeable clean，待授权合并
+- **C04.5 Requests 首批 10 条独立核验已完成并合入 main**（PR #14，合并提交 `9c3001e`）
 - 下一步：
   - 等 A 合并 `feat/a-m2` 与 B 的 `feat/b-m2`，A06.4 基准包（含 SQLite Release）到位后做 M2 正式运行
   - 等 A07 的 Flask/Click 双库结果 → C05.2 真实映射、C05.3 另外 20 条核验、C05.4/C05.5 三库对照
@@ -37,6 +37,7 @@
 - 2026-12-16 B 的 PR #3 合入 main（main 到 `fa07061`）：main 全量 **227/227 通过**，验收 **11/11 全过（无跳过）**；临时合并 `feat/b-m2`（`f2ca5de`）后 **237/237 通过**，临时 worktree 已清理
 - 2026-12-17 A/B 更新：A `feat/a-m2` 到 `2afdca0`（A06.4 冻结 Requests v2 基准包 + A06.5 audit）；B `feat/b-m2` 到 `f6929eb`
 - 2026-12-17 C04.5：独立审计脚本从 Git 原文重算冻结 Requests v2 全链 136 提交，同步 13/46、Lag-3 2/33 与基准包一致；种子 20261217 抽样 10 条（sync 3 / source_only_merge 3 / source_only_nonmerge 2 / migration 1 / tail 1）**10/10 verified=match**；新增 `requests_audit.py`、真实 `audit.csv`、5 个单测；全量 232/232 通过；提交 `d4cf32f`、`a54b967`，PR #14 CI success
+- 2026-12-17 用户授权后合并 PR #14（merge commit）：main `fa07061` → `9c3001e`；PR CI 与 main CI 均 success；合并后 main 全量 232/232 通过
 
 ## 当前可用接口
 
@@ -54,7 +55,6 @@
 - `tests/acceptance/test_micro_repo.py` 在 main 上 **11/11 全过（无跳过）**（B 的 M1 已合入 main）
 - B 的 `feat/b-m2`（`f6929eb`，含 Reader、save_cst/save_month、性能脚本与修复）尚未合并到 main；`storage/study.py` 的 `completed`/`export` 端口需复核
 - `FileChange.added/deleted` 在 b-m2 已接入 numstat；b-m1（已合入 main）仍为 None，合入 b-m2 后生效
-- **PR #14 待授权合并**：`feat/c-m2`（`a54b967`）CI success、mergeable clean
 - `experiments/cochange/requests.csv` 仍是导出器合成样例（仅用于测试）；`audit.csv` 已替换为 10 条真实 Requests 核验记录
 
 ## 正式交付
@@ -68,11 +68,13 @@
   - PR CI：tests success；main CI：tests success（run 49721288317 / job 153165227573）
   - 合并后 main 全量 187 tests OK（skipped=2）
 - 证据：`worklog/C/evidence/2026-12-16-mapping-config.txt`、`worklog/C/evidence/2026-12-16-pr12-merge.txt`
-- **新交付 PR #14**：https://github.com/nywj07/RepoLens/pull/14 （feat/c-m2，`a54b967`）C04.5 Requests 10 条独立核验，CI success、mergeable clean、**尚未合并**（等待用户授权或 A 评审）
-  - 证据：`worklog/C/evidence/C04.5/audit-result.txt`
+- **PR #14 已合并入 main**：https://github.com/nywj07/RepoLens/pull/14 （feat/c-m2，`a54b967`），合并提交 `9c3001ebf3886238108400c7f793c8ffa9c84e0c`
+  - PR CI：tests success；main CI：tests success（run 49981773421 / job 154064289037）
+  - 合并后 main 全量 232/232 通过
+  - 证据：`worklog/C/evidence/C04.5/audit-result.txt`、`worklog/C/evidence/2026-12-17-pr14-merge.txt`
 
 ## 个人备份
 
 - 目录：`D:\.aaa_Lesson_Homework\大三上\开源软件基础\RepoLens-backup_C`
 - 分支：`backup_C`
-- 状态：已同步，远端 `backup_C` = `11cc330`（本地新增本行后，下一次备份会追上）
+- 状态：本轮 PR #14 合并记录待同步；推完后核对远端 SHA

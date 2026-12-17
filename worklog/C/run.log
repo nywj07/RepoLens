@@ -267,3 +267,13 @@
   status: open / mergeable clean / 未合并（需用户明确授权）
   evidence: worklog/C/evidence/C04.5/audit-result.txt
   next: 等用户授权合并 PR #14；等 A 合 a-m2、B 合 b-m2、A07
+
+[2026-12-17] 用户授权合并 PR #14 至 main
+  branch: main  sha: 9c3001e
+  precheck: PR #14 mergeable clean；main fa07061 未变；PR CI tests success
+  merge: merge commit；merged=True；main SHA 9c3001ebf3886238108400c7f793c8ffa9c84e0c
+  post-merge: 本地 main 同步 9c3001e；Python 3.12.4；pip check OK；unittest 232 OK, exit 0
+  CI: main tests success（run 49981773421/job 154064289037）
+  evidence: worklog/C/evidence/2026-12-17-pr14-merge.txt
+  backup: 本轮同步中（推完后核对 SHA）
+  next: 等 A 合 a-m2、B 合 b-m2；等 A07 双库结果；之后 C05
