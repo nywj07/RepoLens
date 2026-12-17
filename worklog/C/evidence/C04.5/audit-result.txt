@@ -1,0 +1,70 @@
+C04.5 Requests 首批 10 条提交独立核验（2026-12-17）
+
+基准（A06.4 冻结，标签 requests-v2-0b5f1b05 / commit dfb7116）:
+  study_id: python-evolution-2023-2025-v2
+  run_id: 0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159
+  baseline: ec553c275fe915ab8c179a530907b564892d2922
+  tip: 70298332899f25826e35e42f8d83425124f755a5
+  ref_sha: 76dfda3dbbe33933fa68700320ad889a3b97aa6a（本地 repos/requests 完整克隆匹配）
+  first-parent.txt: 136 行，与 git rev-list --first-parent 完全一致
+  freeze: 135 changes, sync 13/46, Lag-3 2/33
+
+独立脚本（不导入 repolens 分类/映射/统计代码）:
+  experiments/cochange/requests_audit.py
+  命令: python experiments/cochange/requests_audit.py --repo repos/requests \
+        --baseline tmp/requests-v2 --out experiments/cochange/audit.csv \
+        --seed 20261217 --n 10
+  实现: git diff-tree --raw -M50% -z 解析双侧路径与模式变化；skills 遵循冻结 config.resolved.toml
+        的 source_roots/test_roots/exclude_dirs 范围；独立实现模块名归一化、共享辅助排除、
+        完整名/唯一末段映射、Lag-3 窗口和来源判定
+
+审计过程发现:
+  初次按 B 的基础角色规则未套 source_roots/test_roots 范围，独立分母 54/41，与程序 46/33 不符，
+  差异来自根目录 setup.py 等（如 seq=18 b639e66 diff: .github/workflows、requirements-dev.txt、setup.py）。
+  A 的 ScopedMiner 用冻结 roots 把根目录 .py 归 other；独立脚本按冻结配置补上范围后完全一致。
+  这不是程序错误，而是审计必须使用冻结配置的根范围。
+
+最终结果:
+  chain: 136 commits (baseline + 135 changes), verified against git
+  sample: seed=20261217, n=10,
+          strata={migration:1, tail:1, sync:3, source_only_merge:3, source_only_nonmerge:2},
+          source_candidates=46
+  independent rates: sync=13/46, lag3=2/33
+  program rates:     sync=13/46, lag3=2/33
+  sampled rows: 10, matched=10, mismatched=0
+  抽样 10 条:
+    14 87d63de8 2023-04 S=1 T=0 miss    (source_only_nonmerge)
+    20 74ea7cf7 2023-05 S=1 T=1 not_applicable (sync)
+    39 d63e94f5 2023-08 S=1 T=0 hit d=1 heuristic help (migration)
+    68 382fc2c0 2024-02 S=1 T=1 not_applicable (sync)
+    72 eea3bbf9 2024-02 S=1 T=0 miss    (source_only_merge)
+    74 eeafb6ab 2024-03 S=1 T=1 not_applicable (sync)
+    82 0c030f78 2024-05 S=1 T=0 miss    (source_only_merge)
+    84 d6ebc4a2 2024-05 S=1 T=0 miss    (source_only_nonmerge)
+    88 145b5399 2024-05 S=1 T=0 miss    (source_only_merge)
+    131 b25c87d7 2025-08 S=1 T=0 miss   (tail)
+
+变更:
+  experiments/cochange/requests_audit.py  新增独立审计脚本
+  experiments/cochange/audit.csv          替换为 10 条真实 Requests 记录（含 program/independent 双列和 verified）
+  experiments/cochange/README.md          更新基准与复现命令
+  tests/unit/statistics/test_requests_audit.py  5 个纯函数用例
+
+测试:
+  Python 3.12.4
+  tests/unit/statistics/test_requests_audit.py: Ran 5 tests, OK
+  python -m unittest discover -s tests: Ran 232 tests, OK, exit 0
+  独立审计脚本 exit 0
+
+提交/PR:
+  d4cf32f feat(audit): 独立核验 Requests 首批 10 条提交
+  a54b967 test(audit): 覆盖冻结根范围与映射归一化
+  branch: feat/c-m2
+  PR #14: https://github.com/nywj07/RepoLens/pull/14
+  CI: tests completed success（run 49981128069 / job 154062204175，completed 2026-12-17T05:09:16Z；
+      另 push run 49980981430 / job 154061731691 success）
+  状态: open / mergeable clean / 未合并（需用户明确授权后再合并）
+
+尚未完成:
+  C05 还需 Flask/Click 各 10 条（总计 30 条），等 A07 双库结果
+  A06.4/A06.5 代码与基准包目前在 feat/a-m2（标签 requests-v2-0b5f1b05），尚未合入 main

@@ -250,3 +250,20 @@
   note: added/deleted 仍为 None；storage/study.py 尚无 completed/export 端口；A06.4 仍待 b-m2 合入与 A 执行
   evidence: worklog/C/evidence/2026-12-16-b-m1-b-m2-check.txt
   next: 等 b-m2 合并；等 A06.4 基准包 / A07
+
+[2026-12-17] A06.4 基准包核对 + C04.5 Requests 10 条独立核验
+  branch: feat/c-m2  sha: a54b967
+  cmd: python experiments/cochange/requests_audit.py --repo repos/requests \
+       --baseline tmp/requests-v2 --out experiments/cochange/audit.csv --seed 20261217 --n 10
+  exit: 0
+  test: chain 136 verified；independent sync=13/46 lag3=2/33 = program；
+        sampled 10, matched 10, mismatched 0；全量 unittest 232 tests OK
+  result: 初始未套冻结 roots 时分母 54/41，补上 source_roots/test_roots 范围后与程序一致
+  changed: experiments/cochange/requests_audit.py、audit.csv、README.md、
+           tests/unit/statistics/test_requests_audit.py
+  commits: d4cf32f feat(audit): 独立核验 Requests 首批 10 条提交
+           a54b967 test(audit): 覆盖冻结根范围与映射归一化
+  PR: #14 https://github.com/nywj07/RepoLens/pull/14；CI success（run 49981128069/job 154062204175）
+  status: open / mergeable clean / 未合并（需用户明确授权）
+  evidence: worklog/C/evidence/C04.5/audit-result.txt
+  next: 等用户授权合并 PR #14；等 A 合 a-m2、B 合 b-m2、A07
