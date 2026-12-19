@@ -1,4 +1,4 @@
-# Explicit module overrides for Requests.
+# Explicit module overrides for Requests, Flask and Click.
 #
 # Verified against the upstream psf/requests history in the study window
 # 2023-01-01..2026-01-01:
@@ -21,3 +21,29 @@
 [requests.source]
 
 [requests.test]
+
+# Flask: verified against pallets/flask snapshots in the same window:
+#   74e5263c88e51bb442879ab863a5d03292fc0a33  2022-12-31  src/flask/
+#   708d62d7172a30c5b0ace1d212c5a3bc2b53b98c  2024-01-01  src/flask/
+#   ad68a12645d96fe51558da13e18544ba458d7af0  2025-12-31  src/flask/
+# The move to src/flask/ happened before the window (ca278a8, 2019-06-01).
+# source_roots ["flask/", "src/flask/"] normalize both layouts to the same
+# module names; no explicit overrides are required. Tests without a single
+# module counterpart (test_basic.py, test_apps/**, typing/**) stay unmapped.
+
+[flask.source]
+
+[flask.test]
+
+# Click: verified against pallets/click snapshots in the same window:
+#   5e75fe7f9c1b820d71f482599cd6996523332d06  2022-12-31  src/click/
+#   cab9483a30379f9b8e3ddb72d5a4e88f88d517b6  2024-01-01  src/click/
+#   cdab890e57a30a9f437b88ce9652f7bfce980c1f  2025-12-31  src/click/
+# The move to src/click/ happened before the window (079f91a, 2020-03-06).
+# source_roots ["click/", "src/click/"] normalize both layouts to the same
+# module names; no explicit overrides are required. Tests with no single
+# module counterpart (test_basic.py, test_commands.py, typing/**) stay unmapped.
+
+[click.source]
+
+[click.test]
