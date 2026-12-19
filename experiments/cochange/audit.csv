@@ -1,4 +1,11 @@
-run_id,seq,sha,month,S,T,is_merge,lag3_status,stratum,independent_S,independent_T,independent_status,verified,note
-micro,1,9f5d669f37e0ef702a8114995be4f2af23f166d7,2023-01,1,0,0,hit,hit,,,,,
-micro,2,bc22d8fda08c07016bf6e36b8c53eb3d64297379,2023-01,1,1,0,not_applicable,not_applicable,,,,,
-micro,3,7ceddf48bfb7a39e94d2f6c42768de1d7fd22bd9,2023-01,1,0,0,censored,censored,,,,,
+run_id,repo_id,seq,sha,month,is_merge,stratum,program_S,program_T,independent_S,independent_T,program_lag3_status,independent_lag3_status,program_distance,independent_distance,program_match_sha,independent_match_sha,program_mapping_source,independent_mapping_source,program_module,independent_module,program_source_path,independent_source_path,program_test_path,independent_test_path,verified,note
+0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159,requests,14,87d63de8739263bbe17034fba2285c79780da7e8,2023-04,0,source_only_nonmerge,1,0,1,0,miss,miss,,,,,,,,,,,,,match,
+0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159,requests,20,74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5,2023-05,0,sync,1,1,1,1,not_applicable,not_applicable,,,,,,,,,,,,,match,
+0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159,requests,39,d63e94f552ebf77ccf45d97e5863ac46500fa2c7,2023-08,0,migration,1,0,1,0,hit,hit,1,1,005571d1180835eb5266a3fdbdbe8fdae57d90c2,005571d1180835eb5266a3fdbdbe8fdae57d90c2,heuristic,heuristic,help,help,requests/help.py,requests/help.py,tests/test_help.py,tests/test_help.py,match,
+0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159,requests,68,382fc2c0c6c0ef0874bc65bc1175f97c073e5086,2024-02,1,sync,1,1,1,1,not_applicable,not_applicable,,,,,,,,,,,,,match,
+0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159,requests,72,eea3bbf9ac635f465ee6c9903dc57c677952dafd,2024-02,1,source_only_merge,1,0,1,0,miss,miss,,,,,,,,,,,,,match,
+0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159,requests,74,eeafb6ab3a54ab01cbf864d452ea30f5fdb67ce8,2024-03,1,sync,1,1,1,1,not_applicable,not_applicable,,,,,,,,,,,,,match,
+0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159,requests,82,0c030f78d24f29a459dbf39b28b4cc765e2153d7,2024-05,1,source_only_merge,1,0,1,0,miss,miss,,,,,,,,,,,,,match,
+0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159,requests,84,d6ebc4a2f1f68b7e355fb7e4dd5ffc0845547f9f,2024-05,0,source_only_nonmerge,1,0,1,0,miss,miss,,,,,,,,,,,,,match,
+0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159,requests,88,145b5399486b56e00250204f033441f3fdf2f3c9,2024-05,1,source_only_merge,1,0,1,0,miss,miss,,,,,,,,,,,,,match,
+0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159,requests,131,b25c87d7cb8d6a18a37fa12442b5f883f9e41741,2025-08,0,tail,1,0,1,0,miss,miss,,,,,,,,,,,,,match,
