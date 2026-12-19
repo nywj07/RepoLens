@@ -1,4 +1,4 @@
-"""Publish verified full studies from a consistent SQLite snapshot."""
+"""Publish verified studies and isolated trials from a consistent SQLite snapshot."""
 from contextlib import closing
 import csv
 from dataclasses import asdict
@@ -20,7 +20,7 @@ from repolens.statistics.comparison import compare
 from repolens.statistics.monthly import monthly
 from repolens.storage import writer
 from repolens.storage.reader import StorageReader
-from .bundle import mapping_rules
+from .bundle import mapping_rules, reporting_window
 from .preflight import _digest
 from .study import run_paths
 
@@ -29,15 +29,15 @@ def read_db(path):
     return closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True))
 
 
-def completed(study_id, repo_id):
+def completed(study_id, repo_id, limit=None):
     if not repo_id:
         raise ValueError("choose a repository with --repo")
-    paths = run_paths(".repolens", study_id, repo_id)
+    paths = run_paths(".repolens", study_id, repo_id, limit)
     directory = paths.directory
     spec = json.loads((directory / "freeze.json").read_bytes())
     cfg = json.loads((directory / "effective.json").read_bytes())
     run_id = spec.pop("run_id")
-    if (_digest(spec) != run_id or _digest(cfg) != spec["config_digest"]
+    if (spec["limit"] != limit or _digest(spec) != run_id or _digest(cfg) != spec["config_digest"]
             or (spec["study_id"], spec["repo_id"]) != (study_id, repo_id)):
         raise ValueError("invalid frozen inputs")
     with read_db(paths.database) as db:
@@ -80,11 +80,13 @@ def collect(record, database):
     if (_digest(chain) != record["chain_digest"] or chain !=
             (record["paths"].directory / "first-parent.txt").read_text().splitlines()):
         raise ValueError("history differs from freeze")
-    start, end = (datetime.fromtimestamp(record[k], UTC) for k in ("start_utc", "end_utc"))
+    start, quarter_start = reporting_window(record)
+    end = datetime.fromtimestamp(record["end_utc"], UTC)
     if len(months) != (end.year-start.year)*12 + end.month-start.month:
         raise ValueError("missing snapshots")
     minimum = cfg["analysis"]["min_parse_ratio"]
-    quarters = rq2.rows(reader, rq2.QuarterSpec(rid, repo, start, end, minimum))
+    quarters = (rq2.rows(reader, rq2.QuarterSpec(rid, repo, quarter_start, end, minimum))
+                if quarter_start < end else [])
     rows = cochange.cochange_rows(reader, cochange.CochangeSpec(rid, repo, mapping_rules(cfg, repo)))
     if len(saved) != len(chain)-1 or len(rows) != len(saved) or any(
             any(row[k] != v for k, v in stored.items()) for stored, row in zip(saved, rows)):
@@ -175,7 +177,8 @@ def publish(record, out_dir):
         items = [dict(rel_path=p.relative_to(stage).as_posix(), sha256=checksum(p),
                       kind=p.suffix[1:]) for p in sorted(stage.rglob("*")) if p.is_file()]
         manifest = json.loads((stage / "freeze.json").read_bytes())
-        manifest.update(url=record["url"], python=platform.python_version(),
+        manifest.update(mode="trial" if record["limit"] else "full",
+                        url=record["url"], python=platform.python_version(),
                         versions={k: version(k) for k in ("libcst", "scipy", "matplotlib")},
                         module_map=cfg.get("effective_map", "no overrides"),
                         code_sha=(local / "code-sha.txt").read_text().strip(),

@@ -83,7 +83,7 @@ def dispatch(args, ports=None):
     native = ports is None
     if ports is None:
         from .preflight import preflight, register
-        ports = {"register": register, "preflight": lambda *values: preflight(values)}
+        ports = {"register": register, "preflight": lambda *values: preflight(values, experiment_id=getattr(args, "experiment_id", None))}
         if args.command in ("run", "export"):
             from importlib.util import find_spec
             if find_spec("repolens.storage") and find_spec("repolens.storage.study"):
@@ -100,7 +100,7 @@ def dispatch(args, ports=None):
         require_ports(ports, "completed", "export")
         from .bundle import export_study
         return export_study(args.study, args.out, completed=ports["completed"],
-                            export=ports["export"], repo_id=args.repo)
+                            export=ports["export"], repo_id=args.repo, limit=args.limit)
     cfg = load_config(args.config)
     selected = [r for r in cfg["repositories"] if args.repo is None or r["id"] == args.repo]
     if not selected:
