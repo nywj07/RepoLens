@@ -103,6 +103,23 @@ test_roots=["tests/"]
             self.assertEqual(self.invoke(*self.export)[0], 1)
         self.assertEqual(self.calls, [])
 
+
+    def test_explicit_trial_export(self):
+        self.ports["completed"] = lambda study, repo, n: {"status": "complete", "limit": n}
+        self.assertEqual(self.invoke(*self.export, "--limit", "100")[0], 0)
+        self.ports["completed"] = lambda *args: {"status": "complete", "limit": 500}
+        self.assertEqual(self.invoke(*self.export, "--limit", "100")[0], 1)
+
+    def test_partial_quarter(self):
+        from datetime import UTC, datetime
+        from repolens.app.bundle import reporting_window
+        start = datetime(2023, 1, 1, tzinfo=UTC)
+        cut = datetime(2023, 8, 15, tzinfo=UTC)
+        spec = dict(start_utc=start.timestamp(), slice_start_utc=cut.timestamp(),
+                    partial_history=True)
+        self.assertEqual(reporting_window(spec), (cut.replace(day=1), start.replace(month=10)))
+        self.assertEqual(reporting_window(dict(start_utc=start.timestamp())), (start, start))
+
     def test_preflight_rejects_invalid_config(self):
         original = self.cfg.read_text(encoding="utf-8")
         for before, after in (("2026", "2022"), ("cc=10", "cc=-1"), ("tests/", "src/t/"),
@@ -194,3 +211,24 @@ class StudyPipeline(TestCase):
         path.write_text(",".join(reversed(COCHANGE_COLUMNS)), encoding="utf-8")
         with self.assertRaises(ValueError):
             check_export(root)
+
+
+class FrozenRequests(TestCase):
+    def test_august_contributions_and_figure(self):
+        import csv
+        import json
+
+        folder = Path(__file__).resolve().parents[2] / "docs/checkpoints/requests-v2"
+
+        def read(name):
+            with (folder / name).open(encoding="utf8", newline="") as stream:
+                return [row for row in csv.DictReader(stream) if row["month"] == "2023-08"]
+
+        changes = read("cochange.csv")
+        points = {p["label"]: float(p["value"]) for p in read("figures/rates.csv")}
+        summary = json.loads((folder/"summary.json").read_bytes())["rates"]["2023-08"]
+        for index, prefix in enumerate(("sync", "lag3")):
+            n, d = [sum(int(r[prefix + suffix]) for r in changes) for suffix in ("_num", "_den")]
+            self.assertEqual([n, d, n/d], summary[index])
+            self.assertEqual(points[prefix], n/d)
+        self.assertEqual(points, {"sync": 1/3, "lag3": 1/2})

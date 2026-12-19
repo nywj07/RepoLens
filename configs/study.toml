@@ -1,5 +1,5 @@
 [study]
-id = "python-evolution-2023-2025"
+id = "python-evolution-2023-2025-v2"
 start_utc = "2023-01-01T00:00:00Z"
 end_utc = "2026-01-01T00:00:00Z"
 history = "first_parent"
@@ -27,7 +27,7 @@ mapping_rule_version = "path-v1"
 test_name_prefixes = ["test_"]
 test_name_suffixes = ["_test"]
 allow_unique_basename = true
-shared_test_globs = ["**/conftest.py", "tests/helpers/**"]
+shared_test_globs = ["**/conftest.py", "tests/helpers/**", "tests/compat.py", "tests/utils.py", "tests/testserver/**"]
 
 [thresholds]
 sloc = 50
