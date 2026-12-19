@@ -4,10 +4,10 @@
 
 ## 当前状态
 
-- **C01–C05 已合并至 main**（PR #4）；**PR #12、PR #14 已合并至 main**；A 的 PR #15（`feat/a-m2`，含 A06.4/A06.5 与 B 的 b-m2 存储/Reader/性能提交）已合入，当前 `main` = `146c401`，本地在 `main` 且已同步
-- A 的 Requests v2 基准包已在 main：`docs/checkpoints/requests-v2/`（标签 `requests-v2-0b5f1b05`）
+- **C01–C05 已合并至 main**（PR #4）；**PR #12、PR #14、PR #17 已合并至 main**；当前 `main` = `a4e671b`，本地在 `main` 且已同步
+- A 的 PR #15 已合入：Requests v2 基准包在 `docs/checkpoints/requests-v2/`（标签 `requests-v2-0b5f1b05`）
 - B 的 `feat/b-m2` 还剩 `1290e26`（test_bench）和 `5dca643`（full_scan 根目录口径）未合入 main
-- **C05.2 准备完成**：Flask/Click 上游真实树核对 + `configs/module_map.toml` 空覆盖表；本地分支 `feat/c-m3` @ `a596e5c`，PR #17 CI 进行中，待合并
+- **C05.2 准备已合入 main**（PR #17，合并提交 `a4e671b`）：Flask/Click 上游真实树核对 + `configs/module_map.toml` 空覆盖表
 - A07 的 Flask/Click 双库结果尚未出现
 - 下一步：
   - 等 A 合并 `feat/a-m2` 与 B 的 `feat/b-m2`，A06.4 基准包（含 SQLite Release）到位后做 M2 正式运行
@@ -42,6 +42,7 @@
 - 2026-12-17 检查 B 更新：`feat/b-m2` 到 `1290e26`（新增 test_bench）；临时合并 main+b-m2：**249/249 通过**，临时 worktree 已清理；study.py 仍无 completed/export 端口
 - 2026-12-19 A 的 PR #15 合入 main（main `9c3001e` → `146c401`）：含 A06.4/A06.5、Requests v2 基准包，以及 B 的 b-m2 存储/Reader/性能提交；main 全量 **250/250 通过**；B 的 b-m2 剩 `1290e26`、`5dca643` 未合入
 - 2026-12-19 C05.2 准备：用 pallets/flask、pallets/click 的三个窗口快照核对布局（迁移分别在 2019/2020，窗口内均为 `src/`），解析无 ambiguous；补充 `configs/module_map.toml` 的 Flask/Click 空覆盖表和注释；`test_mapping.py` 17/17，全量 **251/251**；提交 `e180d80`、`a596e5c` 到 `feat/c-m3`，PR #17
+- 2026-12-19 用户授权后合并 PR #17（merge commit）：main `146c401` → `a4e671b`；PR CI 与 main CI 均 success；合并后 main 全量 251/251 通过
 
 ## 当前可用接口
 
@@ -58,7 +59,6 @@
 - **A07 Flask/Click 双库结果缺失**：C05.2 的正式映射结论、C05.3 的另外 20 次核验、C05.4/C05.5 三库对照无法完成；`configs/study.toml` 目前只有 requests，A07 接入时需增加 flask/click 仓库与 roots
 - `tests/acceptance/test_micro_repo.py` 在 main 上 **11/11 全过（无跳过）**（B 的 M1 已合入 main）
 - B 的 `feat/b-m2` 大部分已随 PR #15 进入 main；剩余 `1290e26`（test_bench）、`5dca643`（full_scan 根目录口径）未合并；`storage/study.py` 仍无 `completed`/`export` 端口
-- **PR #17 待授权合并**：`feat/c-m3`（`a596e5c`）Flask/Click 映射配置，CI success、mergeable clean
 - `experiments/cochange/requests.csv` 仍是导出器合成样例（仅用于测试）；`audit.csv` 已替换为 10 条真实 Requests 核验记录
 
 ## 正式交付
@@ -76,11 +76,13 @@
   - PR CI：tests success；main CI：tests success（run 49981773421 / job 154064289037）
   - 合并后 main 全量 232/232 通过
   - 证据：`worklog/C/evidence/C04.5/audit-result.txt`、`worklog/C/evidence/2026-12-17-pr14-merge.txt`
-- **新交付 PR #17**：https://github.com/nywj07/RepoLens/pull/17 （feat/c-m3，`a596e5c`）Flask/Click 映射配置，CI success、mergeable clean、**尚未合并**（等待用户授权或 A 评审）
-  - 证据：`worklog/C/evidence/C05.2/mapping-prep.txt`
+- **PR #17 已合并入 main**：https://github.com/nywj07/RepoLens/pull/17 （feat/c-m3，`a596e5c`），合并提交 `a4e671b6cb1184c303158d546c81a7cfe9325d68`
+  - PR CI：tests success；main CI：tests success（run 50489564505 / job 155788995708）
+  - 合并后 main 全量 251/251 通过
+  - 证据：`worklog/C/evidence/C05.2/mapping-prep.txt`、`worklog/C/evidence/2026-12-19-pr17-merge.txt`
 
 ## 个人备份
 
 - 目录：`D:\.aaa_Lesson_Homework\大三上\开源软件基础\RepoLens-backup_C`
 - 分支：`backup_C`
-- 状态：已同步，远端 `backup_C` = `2357d6d`（本地新增本行后，下一次备份会追上）
+- 状态：本轮 PR #17 合并记录待同步；推完后核对远端 SHA

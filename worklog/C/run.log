@@ -301,3 +301,13 @@
   status: open / mergeable clean / 未合并（需用户明确授权）
   evidence: worklog/C/evidence/C05.2/mapping-prep.txt
   next: 等授权合并 PR #17；等 A07；等 B 合 b-m2 剩余
+
+[2026-12-19] 用户授权合并 PR #17 至 main
+  branch: main  sha: a4e671b
+  precheck: PR #17 mergeable clean；main 146c401 未变；PR CI tests success
+  merge: merge commit；merged=True；main SHA a4e671b6cb1184c303158d546c81a7cfe9325d68
+  post-merge: 本地 main 同步 a4e671b；Python 3.12.4；pip check OK；unittest 251 OK, exit 0
+  CI: main tests success（run 50489564505/job 155788995708）
+  evidence: worklog/C/evidence/2026-12-19-pr17-merge.txt
+  backup: 本轮同步中（推完后核对 SHA）
+  next: 等 A07 双库结果；等 feat/a-m2 87fe318、b-m2 剩余提交合入
