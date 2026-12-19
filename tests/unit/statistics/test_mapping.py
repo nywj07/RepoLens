@@ -174,6 +174,24 @@ class ConfigTests(unittest.TestCase):
             "utils",
         )
 
+    def test_flask_and_click_configs_have_no_explicit_overrides(self):
+        path = str(ROOT / "configs" / "module_map.toml")
+        flask = load_rules(
+            path, repo="flask", roots=("flask/", "src/flask/", "tests/"),
+        )
+        click = load_rules(
+            path, repo="click", roots=("click/", "src/click/", "tests/"),
+        )
+        self.assertIsNone(flask.explicit("flask", "source", "src/flask/app.py"))
+        self.assertIsNone(flask.explicit("flask", "test", "tests/test_config.py"))
+        self.assertEqual(flask.module_for("source", "src/flask/app.py"), "app")
+        self.assertEqual(flask.module_for("source", "flask/app.py"), "app")
+        self.assertEqual(flask.module_for("test", "tests/test_config.py"), "config")
+        self.assertIsNone(click.explicit("click", "source", "src/click/core.py"))
+        self.assertIsNone(click.explicit("click", "test", "tests/test_parser.py"))
+        self.assertEqual(click.module_for("source", "src/click/core.py"), "core")
+        self.assertEqual(click.module_for("test", "tests/test_parser.py"), "parser")
+
 
 if __name__ == "__main__":
     unittest.main()
