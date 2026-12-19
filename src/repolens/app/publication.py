@@ -177,8 +177,9 @@ def publish(record, out_dir):
         items = [dict(rel_path=p.relative_to(stage).as_posix(), sha256=checksum(p),
                       kind=p.suffix[1:]) for p in sorted(stage.rglob("*")) if p.is_file()]
         manifest = json.loads((stage / "freeze.json").read_bytes())
-        manifest.update(mode="trial" if record["limit"] else "full",
-                        url=record["url"], python=platform.python_version(),
+        if record["limit"] is not None:
+            manifest["mode"] = "trial"
+        manifest.update(url=record["url"], python=platform.python_version(),
                         versions={k: version(k) for k in ("libcst", "scipy", "matplotlib")},
                         module_map=cfg.get("effective_map", "no overrides"),
                         code_sha=(local / "code-sha.txt").read_text().strip(),

@@ -32,3 +32,14 @@ B05.3 仍需由 B 控制预热、计时、资源采样和重复实验。热跑�
 - 三档终点均为 70298332899f25826e35e42f8d83425124f755a5，序列均与冻结主线尾段相符，七表、图和清单已导出并验摘要。
 - 100 档自 2023-08 开始，100 次变更、29 个月末。首月计数只覆盖切片，首个不完整季度不入组。500 档实际 135 次变更、36 个月末，去掉 run_id 后七表一致。完整档 135 次变更，七表与基准逐字节一致。
 - C04.5 已核实 10 条真实样本与基准一致。A06.6 等待 B05.3、B05.4 实测。此处记录功能验证，不能用于报告冷热加速比。
+
+## 领取检查
+
+同步 main 后直接查看 docs/checkpoints/requests-v2。results/requests 是本地输出，空目录不影响运行。先对照 README 的 SHA-256 核实下载的 SQLite。不要直接写入原库。可在 RepoLens 根目录运行以下命令复核，第二条只在临时副本中重新登记本机产物并逐字节比较七表。
+
+~~~powershell
+python docs/checkpoints/requests-audit/check.py requests-v2.sqlite
+python docs/checkpoints/requests-audit/reexport.py requests-v2.sqlite
+~~~
+
+确认当前环境的 python -c "import repolens; print(repolens.__file__)" 指向本次同步的 src。完整 Git 历史中的所有分支提交数不等于冻结窗口内的 135 次第一父变更。B05 驱动 bench.py 由 B 编写，缺少该文件不影响上述直接命令。
