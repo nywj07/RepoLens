@@ -19,6 +19,10 @@ with tempfile.TemporaryDirectory() as tmp:
         if counts != (1,3,1,2):
             raise ValueError(counts)
         print("August 2023", counts)
+        # Only the disposable copy gets a fresh artifact registry. Environment-specific
+        # manifest and figure hashes can differ across Python versions.
+        db.execute('DELETE FROM artifacts WHERE run_id=?', (m['run_id'],))
+        db.commit()
     start=time.perf_counter()
     from contextlib import chdir
     from repolens.cli import main
