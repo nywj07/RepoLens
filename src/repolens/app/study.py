@@ -80,14 +80,18 @@ def load_config(path):
 
 
 def dispatch(args, ports=None):
+    native = ports is None
     if ports is None:
         from .preflight import preflight, register
-        ports = {"register": register, "preflight": lambda *values: preflight(values)}
+        ports = {"register": register, "preflight": lambda *values: preflight(values, experiment_id=getattr(args, "experiment_id", None))}
         if args.command in ("run", "export"):
             from importlib.util import find_spec
             if find_spec("repolens.storage") and find_spec("repolens.storage.study"):
                 from repolens.storage.study import study_ports
                 ports.update(study_ports())
+                if args.command == "export":
+                    from .publication import completed, publish
+                    ports.update(completed=completed, export=publish)
     if args.command == "register":
         run_paths(".", "local", args.repo)
         require_ports(ports, "register")
@@ -96,7 +100,7 @@ def dispatch(args, ports=None):
         require_ports(ports, "completed", "export")
         from .bundle import export_study
         return export_study(args.study, args.out, completed=ports["completed"],
-                            export=ports["export"], repo_id=args.repo)
+                            export=ports["export"], repo_id=args.repo, limit=args.limit)
     cfg = load_config(args.config)
     selected = [r for r in cfg["repositories"] if args.repo is None or r["id"] == args.repo]
     if not selected:
@@ -118,6 +122,18 @@ def dispatch(args, ports=None):
         stream = ports["git"](spec)
         if "open_run" in ports:
             from .bundle import run
+            if native:
+                from .preflight import _persist
+                from importlib.metadata import version
+                import subprocess
+                revision = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True)
+                code = revision.stdout.strip() or version("repolens")
+                if not (paths.directory / "code-sha.txt").exists():
+                    _persist(paths.directory / "code-sha.txt", code)
+                stream = ScopedMiner(stream, repo, cfg["analysis"])
+                _persist(paths.directory / "config.resolved.toml", args.config.read_text(encoding="utf8"))
+                spec.update(ref_name=repo["ref"], upstream_url=f"https://github.com/psf/{repo['id']}.git"
+                            if repo["id"] == "requests" else "")
             results.append(run(dict(spec, miner=stream, config=cfg, db_path=paths.database,
                                     open_run=ports["open_run"], finish=ports["finish"])))
             continue
@@ -127,3 +143,36 @@ def dispatch(args, ports=None):
         ports["finish"](spec, run_id, stats)
         results.append(run_id)
     return "\n".join(results)
+
+
+class ScopedMiner:
+    """Apply the frozen roots independently to both sides of moves."""
+
+    def __init__(self, miner, repo, analysis):
+        from functools import lru_cache
+        self.miner = miner
+        self.ctx = miner.ctx
+        self.read_blob = lru_cache(maxsize=128)(miner.read_blob)
+        self.excluded = set(analysis["exclude_dirs"])
+        self.source, self.tests = (
+            tuple(p.rstrip("/") + "/" for p in repo[k])
+            for k in ("source_roots", "test_roots")
+        )
+
+    def role(self, path, original):
+        if not path or not path.endswith(".py") or original == "excluded":
+            return original
+        if self.excluded.intersection(path.split("/")[:-1]):
+            return "excluded"
+        if path.startswith(self.source):
+            return "source"
+        if path.startswith(self.tests):
+            return "support" if original == "support" else "test"
+        return "other"
+
+    def iter_changes(self, spec):
+        from dataclasses import replace
+        for change in self.miner.iter_changes(spec):
+            yield replace(change, files=tuple(
+                replace(f, old_role=self.role(f.old_path, f.old_role),
+                        new_role=self.role(f.new_path, f.new_role)) for f in change.files))

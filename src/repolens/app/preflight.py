@@ -38,7 +38,7 @@ def _digest(value):
     return sha256(json.dumps(value, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
-def preflight(spec):
+def preflight(spec, *, experiment_id=None):
     cfg, repo, paths, limit = spec
     analysis, cochange = cfg["analysis"], cfg["cochange"]
     if (analysis["metric_version"] != "cc-v1" or analysis["matching"] != "exact"
@@ -71,6 +71,7 @@ def preflight(spec):
     lo, hi = bisect_left(times, start), bisect_left(times, end)
     if not lo or lo == hi or hi == len(times):
         raise ValueError("missing baseline, study changes or end coverage")
+    original_lo = lo
     if limit:
         lo = max(lo, hi-limit)
     chain = commits[lo-1:hi]
@@ -89,6 +90,14 @@ def preflight(spec):
                   start_utc=start, end_utc=end, chain_digest=_digest(chain),
                   change_count=len(chain)-1, adjusted=adjusted, samples=samples,
                   config_digest=_digest(cfg), cst_key=CST_KEY, parser_key=ParserRules().parser_key)
+    if limit:
+        frozen["slice_start_utc"] = times[lo] if lo > original_lo else start
+        frozen["partial_history"] = lo > original_lo
+    if experiment_id is not None:
+        if not 1 <= len(experiment_id) <= 64 or not all(
+                c.isascii() and (c.isalnum() or c in "-_.") for c in experiment_id):
+            raise ValueError("invalid experiment id")
+        frozen["experiment_id"] = experiment_id
     frozen["run_id"] = _digest(frozen)
     _persist(paths.directory / "freeze.json", json.dumps(frozen, indent=2, sort_keys=True))
     _persist(paths.directory / "effective.json", json.dumps(cfg, indent=2, sort_keys=True))
