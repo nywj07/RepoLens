@@ -1,0 +1,43 @@
+C05.2 Flask/Click 映射依据准备（2026-12-19，等 A07 双库输出）
+
+上游仓库（克隆到被忽略的 repos/）:
+  pallets/flask HEAD 49943b5（2026-10-30）
+    快照: 74e5263c 2022-12-31 / 708d62d7 2024-01-01 / ad68a126 2025-12-31
+    迁移: ca278a8 "move to src directory" 2019-06-01（窗口之前），窗口内均为 src/flask/
+  pallets/click HEAD 656c391（2026-12-09）
+    快照: 5e75fe7f 2022-12-31 / cab9483a 2024-01-01 / cdab890e 2025-12-31
+    迁移: 079f91a "move to src directory" 2020-03-06（窗口之前），窗口内均为 src/click/
+
+按 study 全局配置解析（roots = source_roots + test_roots，shared_test_globs 同 study.toml）:
+  Flask 2025-12-31: source 24, tests 41; confirmed 9, skipped 1(conftest), other 31, ambiguous 0
+    confirmed: test_blueprints->blueprints, test_cli->cli, test_config->config,
+               test_helpers->helpers, test_logging->logging, test_signals->signals,
+               test_templating->templating, test_testing->testing, test_views->views（全 heuristic）
+    其他测试无数单一模块对应（test_basic/test_appctx/test_request/test_apps/**/typing 等）保持 other
+  Click 2025-12-31: source 17, tests 30; confirmed 7, skipped 1(conftest), other 22, ambiguous 0
+    confirmed: test_formatting, test_parser, test_shell_completion, test_termui,
+               test_testing, test_types, test_utils（全 heuristic）
+    其他测试无数单一模块对应（test_basic/test_commands/test_options/typing/** 等）保持 other
+
+结论:
+  source_roots ["flask/","src/flask/"] / ["click/","src/click/"] 归一化后模块名一致；
+  两库都不需要显式覆盖；configs/module_map.toml 增加 [flask.source]/[flask.test]/[click.source]/[click.test] 空表并写入核对 SHA/迁移注释
+  未修改 A 的 configs/study.toml；A07 接入两库时需在 [[repositories]] 增加 flask/click 及 roots
+
+变更:
+  configs/module_map.toml
+  tests/unit/statistics/test_mapping.py（新增 Flask/Click 配置加载与归一化用例）
+
+测试:
+  Python 3.12.4
+  tests/unit/statistics/test_mapping.py: Ran 17 tests, OK
+  python -m unittest discover -s tests: Ran 251 tests, OK, exit 0
+
+提交/PR:
+  e180d80 feat(config): 补充 Flask/Click 映射核对与空覆盖表
+  a596e5c test(mapping): 覆盖 Flask/Click 配置加载与归一化
+  branch: feat/c-m3
+  PR #17: https://github.com/nywj07/RepoLens/pull/17
+  CI: tests completed success（run 50484189435 / job 155772567806，completed 2026-12-19T11:56:34Z；
+      另 push run 50484140090 / job 155772415583 success）
+  状态: open / mergeable clean / 未合并（需用户明确授权后再合并）

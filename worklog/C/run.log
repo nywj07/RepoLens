@@ -285,3 +285,19 @@
   note: study.py 仍无 completed/export 端口；A07 未出现
   evidence: worklog/C/evidence/2026-12-17-b-m2-check.txt
   next: 等 A 合 a-m2、B 合 b-m2；等 A07
+
+[2026-12-19] A PR #15 合入 main + C05.2 Flask/Click 映射准备
+  branch: feat/c-m3  sha: a596e5c（基于 main 146c401）
+  main: 146c401（PR #15 feat/a-m2，含 A06.4/A06.5 与 B b-m2 存储/Reader/性能提交）
+  test(main): Ran 250, OK, exit 0
+  cmd: clone pallets/flask、pallets/click 到 repos/；三个快照 ls-tree + resolve 核对
+  result: Flask 窗口内均 src/flask/（迁移 2019）；Click 均 src/click/（迁移 2020）；
+          confirmed Flask 9 / Click 7，skipped 1+1，ambiguous 0；无需显式覆盖
+  changed: configs/module_map.toml、tests/unit/statistics/test_mapping.py
+  test(branch): mapping 17/17；全量 Ran 251, OK, exit 0
+  commits: e180d80 feat(config): 补充 Flask/Click 映射核对与空覆盖表
+           a596e5c test(mapping): 覆盖 Flask/Click 配置加载与归一化
+  PR: #17 https://github.com/nywj07/RepoLens/pull/17；CI success（run 50484189435/job 155772567806）
+  status: open / mergeable clean / 未合并（需用户明确授权）
+  evidence: worklog/C/evidence/C05.2/mapping-prep.txt
+  next: 等授权合并 PR #17；等 A07；等 B 合 b-m2 剩余
