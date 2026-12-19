@@ -1,0 +1,4 @@
+100 trial 100 16e641a3ca0ef65f7f0a6c506dd144daafd2ba29ad7a12309e3bdc5a03572799 {'revisions': 101, 'function_events': 4918, 'monthly_metrics': 29, 'quarterly_functions': 2153, 'cochange': 100, 'comparison': 1, 'diagnostics': 0} 2023-08
+500 trial 135 c7c269026774c3ffec99dd22898fd5580c73032529613714a64eecdc00a0c149 {'revisions': 136, 'function_events': 6632, 'monthly_metrics': 36, 'quarterly_functions': 2858, 'cochange': 135, 'comparison': 1, 'diagnostics': 0} 2023-01
+0 full 135 0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159 {'revisions': 136, 'function_events': 6632, 'monthly_metrics': 36, 'quarterly_functions': 2858, 'cochange': 135, 'comparison': 1, 'diagnostics': 0} 2023-01
+verified
