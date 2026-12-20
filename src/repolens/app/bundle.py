@@ -32,6 +32,30 @@ def _end_month(start):
     return datetime(start.year + (start.month == 12), start.month % 12 + 1, 1, tzinfo=UTC)
 
 
+def mapping_rules(config, repo_id):
+    repo, = (r for r in config["repositories"] if r["id"] == repo_id)
+    mapping = config.get("effective_map", {}).get(repo_id, {})
+    options = config["cochange"]
+    return MappingRules(
+        repo=repo_id, roots=tuple(repo["source_roots"] + repo["test_roots"]),
+        source_maps={repo_id: mapping.get("source", {})},
+        test_maps={repo_id: mapping.get("test", {})},
+        **{k: options[k] for k in ("test_name_prefixes", "test_name_suffixes",
+                                   "shared_test_globs", "allow_unique_basename")})
+
+
+def reporting_window(spec):
+    """Keep month-end states but omit any incomplete initial quarter."""
+    first = datetime.fromtimestamp(spec.get("slice_start_utc", spec["start_utc"]), UTC)
+    month = first.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+    quarter = month
+    if spec.get("partial_history"):
+        quarter = _end_month(month)
+        while quarter.month not in (1, 4, 7, 10):
+            quarter = _end_month(quarter)
+    return month, quarter
+
+
 class StudyRun:
     """The writer adapter binds the run context; reads see only committed revisions."""
 
@@ -44,25 +68,14 @@ class StudyRun:
         self.run_id = spec["run_id"]
         self.start = datetime.fromtimestamp(spec["start_utc"], UTC)
         self.end = datetime.fromtimestamp(spec["end_utc"], UTC)
-        self.month = self.start
+        self.month, self.quarter_start = reporting_window(spec)
         self.cache = {}
-        repo_id = spec["repo_id"]
-        repo, = (r for r in config["repositories"] if r["id"] == repo_id)
-        mapping = config.get("effective_map", {}).get(repo_id, {})
-        options = config["cochange"]
-        self.rules = MappingRules(
-            repo=repo_id, roots=tuple(repo["source_roots"] + repo["test_roots"]),
-            source_maps={repo_id: mapping.get("source", {})},
-            test_maps={repo_id: mapping.get("test", {})},
-            **{k: options[k] for k in ("test_name_prefixes", "test_name_suffixes",
-                                       "shared_test_globs", "allow_unique_basename")})
+        self.rules = mapping_rules(config, spec["repo_id"])
         self.checkpoint = store.read_checkpoint(self.run_id)
         if not -1 <= self.checkpoint <= spec["change_count"]:
             raise ValueError("checkpoint outside frozen history")
 
     def flush_before(self, boundary, seq, active):
-        if self.spec.get("limit"):
-            return
         while _end_month(self.month) <= boundary:
             for blob in active.values():
                 if blob.status != "ok":
@@ -94,10 +107,10 @@ class StudyRun:
         return run_pipeline(self.spec, self.miner, self.store, cochange, study=self)
 
     def quarterly(self):
-        if self.spec.get("limit"):
+        if self.quarter_start >= self.end:
             return [], []
         data = rq2.rows(self.reader, rq2.QuarterSpec(
-            self.run_id, self.spec["repo_id"], self.start, self.end,
+            self.run_id, self.spec["repo_id"], self.quarter_start, self.end,
             self.config["analysis"]["min_parse_ratio"]))
         return data, rq2.summary(data)
 
@@ -111,11 +124,12 @@ def run(spec):
     return run_id
 
 
-def export_study(study_id, out_dir, *, completed, export, repo_id=None):
-    """Delegate table creation only after verifying completion of the full run."""
-    record = completed(study_id, repo_id)
-    if not record or record["status"] != "complete" or record.get("limit") is not None:
-        raise ValueError("export requires a completed full run")
+def export_study(study_id, out_dir, *, completed, export, repo_id=None, limit=None):
+    """Delegate table creation only after verifying completion of the requested run."""
+    record = (completed(study_id, repo_id) if limit is None
+              else completed(study_id, repo_id, limit))
+    if not record or record["status"] != "complete" or record.get("limit") != limit:
+        raise ValueError("export requires a completed matching run")
     artifacts = export(record, out_dir)
     check_export(out_dir)
     return artifacts

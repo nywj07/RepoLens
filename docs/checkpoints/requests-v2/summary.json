@@ -1,0 +1,1054 @@
+{
+  "rates": {
+    "all": [
+      [
+        13,
+        46,
+        0.2826086956521739
+      ],
+      [
+        2,
+        33,
+        0.06060606060606061
+      ]
+    ],
+    "2023-01": [
+      [
+        0,
+        1,
+        0.0
+      ],
+      [
+        0,
+        1,
+        0.0
+      ]
+    ],
+    "2023-02": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2023-03": [
+      [
+        1,
+        2,
+        0.5
+      ],
+      [
+        0,
+        1,
+        0.0
+      ]
+    ],
+    "2023-04": [
+      [
+        0,
+        3,
+        0.0
+      ],
+      [
+        0,
+        3,
+        0.0
+      ]
+    ],
+    "2023-05": [
+      [
+        2,
+        4,
+        0.5
+      ],
+      [
+        0,
+        2,
+        0.0
+      ]
+    ],
+    "2023-06": [
+      [
+        0,
+        1,
+        0.0
+      ],
+      [
+        0,
+        1,
+        0.0
+      ]
+    ],
+    "2023-07": [
+      [
+        0,
+        3,
+        0.0
+      ],
+      [
+        0,
+        3,
+        0.0
+      ]
+    ],
+    "2023-08": [
+      [
+        1,
+        3,
+        0.3333333333333333
+      ],
+      [
+        1,
+        2,
+        0.5
+      ]
+    ],
+    "2023-09": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2023-10": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2023-11": [
+      [
+        0,
+        2,
+        0.0
+      ],
+      [
+        0,
+        2,
+        0.0
+      ]
+    ],
+    "2023-12": [
+      [
+        1,
+        1,
+        1.0
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2024-01": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2024-02": [
+      [
+        3,
+        4,
+        0.75
+      ],
+      [
+        0,
+        1,
+        0.0
+      ]
+    ],
+    "2024-03": [
+      [
+        3,
+        3,
+        1.0
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2024-04": [
+      [
+        0,
+        1,
+        0.0
+      ],
+      [
+        0,
+        1,
+        0.0
+      ]
+    ],
+    "2024-05": [
+      [
+        0,
+        9,
+        0.0
+      ],
+      [
+        0,
+        9,
+        0.0
+      ]
+    ],
+    "2024-06": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2024-07": [
+      [
+        1,
+        1,
+        1.0
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2024-08": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2024-09": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2024-10": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2024-11": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2024-12": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2025-01": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2025-02": [
+      [
+        0,
+        1,
+        0.0
+      ],
+      [
+        0,
+        1,
+        0.0
+      ]
+    ],
+    "2025-03": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2025-04": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2025-05": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2025-06": [
+      [
+        1,
+        5,
+        0.2
+      ],
+      [
+        1,
+        4,
+        0.25
+      ]
+    ],
+    "2025-07": [
+      [
+        0,
+        1,
+        0.0
+      ],
+      [
+        0,
+        1,
+        0.0
+      ]
+    ],
+    "2025-08": [
+      [
+        0,
+        1,
+        0.0
+      ],
+      [
+        0,
+        1,
+        0.0
+      ]
+    ],
+    "2025-09": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2025-10": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2025-11": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2025-12": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ]
+  },
+  "quarters": [
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2023Q1",
+      "stratum": "all",
+      "n": 235,
+      "rho": 0.024432374860761472,
+      "reason": null,
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2023Q1",
+      "stratum": "1-10",
+      "n": 167,
+      "rho": 0.10194116296146793,
+      "reason": null,
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2023Q1",
+      "stratum": "11-30",
+      "n": 55,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2023Q1",
+      "stratum": "31-60",
+      "n": 10,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2023Q1",
+      "stratum": "61+",
+      "n": 3,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2023Q2",
+      "stratum": "all",
+      "n": 235,
+      "rho": 0.08278906645216319,
+      "reason": null,
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2023Q2",
+      "stratum": "1-10",
+      "n": 166,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2023Q2",
+      "stratum": "11-30",
+      "n": 56,
+      "rho": -0.17322044654653387,
+      "reason": null,
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2023Q2",
+      "stratum": "31-60",
+      "n": 10,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2023Q2",
+      "stratum": "61+",
+      "n": 3,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2023Q3",
+      "stratum": "all",
+      "n": 235,
+      "rho": 0.0,
+      "reason": null,
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2023Q3",
+      "stratum": "1-10",
+      "n": 166,
+      "rho": 0.04703970693175316,
+      "reason": null,
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2023Q3",
+      "stratum": "11-30",
+      "n": 56,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2023Q3",
+      "stratum": "31-60",
+      "n": 10,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2023Q3",
+      "stratum": "61+",
+      "n": 3,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2023Q4",
+      "stratum": "all",
+      "n": 235,
+      "rho": 0.06650514911287767,
+      "reason": null,
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2023Q4",
+      "stratum": "1-10",
+      "n": 166,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2023Q4",
+      "stratum": "11-30",
+      "n": 56,
+      "rho": -0.012627601904035777,
+      "reason": null,
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2023Q4",
+      "stratum": "31-60",
+      "n": 10,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2023Q4",
+      "stratum": "61+",
+      "n": 3,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2024Q1",
+      "stratum": "all",
+      "n": 235,
+      "rho": 0.19818003244520516,
+      "reason": null,
+      "exclusions": {
+        "added": 3
+      }
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2024Q1",
+      "stratum": "1-10",
+      "n": 166,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2024Q1",
+      "stratum": "11-30",
+      "n": 56,
+      "rho": 0.13216661607773897,
+      "reason": null,
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2024Q1",
+      "stratum": "31-60",
+      "n": 10,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2024Q1",
+      "stratum": "61+",
+      "n": 3,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2024Q2",
+      "stratum": "all",
+      "n": 238,
+      "rho": 0.14636389609706535,
+      "reason": null,
+      "exclusions": {
+        "added": 2
+      }
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2024Q2",
+      "stratum": "1-10",
+      "n": 167,
+      "rho": -0.07044603630697586,
+      "reason": null,
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2024Q2",
+      "stratum": "11-30",
+      "n": 58,
+      "rho": -0.07806694630037429,
+      "reason": null,
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2024Q2",
+      "stratum": "31-60",
+      "n": 10,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2024Q2",
+      "stratum": "61+",
+      "n": 3,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2024Q3",
+      "stratum": "all",
+      "n": 240,
+      "rho": 0.1093827921245448,
+      "reason": null,
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2024Q3",
+      "stratum": "1-10",
+      "n": 169,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2024Q3",
+      "stratum": "11-30",
+      "n": 57,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2024Q3",
+      "stratum": "31-60",
+      "n": 11,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2024Q3",
+      "stratum": "61+",
+      "n": 3,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2024Q4",
+      "stratum": "all",
+      "n": 240,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2024Q4",
+      "stratum": "1-10",
+      "n": 169,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2024Q4",
+      "stratum": "11-30",
+      "n": 57,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2024Q4",
+      "stratum": "31-60",
+      "n": 11,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2024Q4",
+      "stratum": "61+",
+      "n": 3,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2025Q1",
+      "stratum": "all",
+      "n": 240,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2025Q1",
+      "stratum": "1-10",
+      "n": 169,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2025Q1",
+      "stratum": "11-30",
+      "n": 57,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2025Q1",
+      "stratum": "31-60",
+      "n": 11,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2025Q1",
+      "stratum": "61+",
+      "n": 3,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2025Q2",
+      "stratum": "all",
+      "n": 240,
+      "rho": 0.18409274675207615,
+      "reason": null,
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2025Q2",
+      "stratum": "1-10",
+      "n": 169,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2025Q2",
+      "stratum": "11-30",
+      "n": 57,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2025Q2",
+      "stratum": "31-60",
+      "n": 11,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2025Q2",
+      "stratum": "61+",
+      "n": 3,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2025Q3",
+      "stratum": "all",
+      "n": 240,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2025Q3",
+      "stratum": "1-10",
+      "n": 169,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2025Q3",
+      "stratum": "11-30",
+      "n": 58,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2025Q3",
+      "stratum": "31-60",
+      "n": 10,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2025Q3",
+      "stratum": "61+",
+      "n": 3,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2025Q4",
+      "stratum": "all",
+      "n": 240,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2025Q4",
+      "stratum": "1-10",
+      "n": 169,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2025Q4",
+      "stratum": "11-30",
+      "n": 58,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2025Q4",
+      "stratum": "31-60",
+      "n": 10,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+      "repo_id": "requests",
+      "quarter": "2025Q4",
+      "stratum": "61+",
+      "n": 3,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    }
+  ]
+}

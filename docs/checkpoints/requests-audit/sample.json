@@ -1,0 +1,37 @@
+{
+  "sha": "8b560ecb24ee4fa4e839272dcf2653a4fa525a34",
+  "parent": "e9fa2e2da3076e4f55f18b3f4a169c7b3916b272",
+  "move": "d63e94f552ebf77ccf45d97e5863ac46500fa2c7",
+  "sample": [
+    [
+      "src/requests/auth.py",
+      "HTTPBasicAuth.__call__",
+      94,
+      96
+    ],
+    [
+      "src/requests/exceptions.py",
+      "RequestException.__init__",
+      17,
+      24
+    ],
+    [
+      "src/requests/cookies.py",
+      "_copy_cookie_jar",
+      440,
+      452
+    ],
+    [
+      "src/requests/utils.py",
+      "prepend_scheme_if_needed",
+      984,
+      1010
+    ],
+    [
+      "src/requests/sessions.py",
+      "SessionRedirectMixin.resolve_redirects",
+      159,
+      280
+    ]
+  ]
+}
