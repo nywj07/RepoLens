@@ -1,0 +1,71 @@
+{
+  "analysis": {
+    "exclude_dirs": [
+      "vendor",
+      "vendored",
+      "build",
+      ".venv",
+      "__pycache__"
+    ],
+    "libcst": {
+      "enabled": true,
+      "feature_version": "docs-types-v1",
+      "features": [
+        "docstring",
+        "signature_annotations"
+      ],
+      "scope": "month_end_source"
+    },
+    "matching": "exact",
+    "max_blob_bytes": 2097152,
+    "metric_version": "cc-v1",
+    "min_parse_ratio": 0.95
+  },
+  "cochange": {
+    "allow_unique_basename": true,
+    "lag_k": 3,
+    "mapping_rule_version": "path-v1",
+    "mapping_strategy": "explicit_then_heuristic",
+    "shared_test_globs": [
+      "**/conftest.py",
+      "tests/helpers/**",
+      "tests/compat.py",
+      "tests/utils.py",
+      "tests/testserver/**"
+    ],
+    "test_name_prefixes": [
+      "test_"
+    ],
+    "test_name_suffixes": [
+      "_test"
+    ],
+    "window_policy": "complete_only"
+  },
+  "repositories": [
+    {
+      "id": "requests",
+      "ref": "HEAD",
+      "source_roots": [
+        "requests/",
+        "src/requests/"
+      ],
+      "test_roots": [
+        "tests/"
+      ]
+    }
+  ],
+  "study": {
+    "end_utc": "2026-01-01T00:00:00Z",
+    "history": "first_parent",
+    "id": "python-evolution-2023-2025-v2",
+    "snapshot": "month_end",
+    "start_utc": "2023-01-01T00:00:00Z",
+    "timezone": "UTC"
+  },
+  "thresholds": {
+    "cc": 10,
+    "depth": 4,
+    "params": 5,
+    "sloc": 50
+  }
+}
