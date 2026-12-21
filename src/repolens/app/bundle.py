@@ -133,3 +133,40 @@ def export_study(study_id, out_dir, *, completed, export, repo_id=None, limit=No
     artifacts = export(record, out_dir)
     check_export(out_dir)
     return artifacts
+
+
+def validate_bundle(bundle) -> list[str]:
+    """Compare full runs against the same study policy, allowing per-repo roots."""
+    spec, members = bundle["spec"], bundle["members"]
+    study = spec["study"]
+    expected = {"study_id": study["id"]}
+    for key in ("start_utc", "end_utc"):
+        expected[key] = int(datetime.fromisoformat(study[key]).timestamp())
+
+    errors = []
+    runs, repos = set(), []
+    for member in members:
+        manifest, config = member.get("manifest", {}), member.get("config", {})
+        repo = manifest.get("repo_id")
+        repos.append(repo)
+        if not any(r.get("id") == repo for r in config.get("repositories", [])):
+            errors.append(f"{repo}: missing repository configuration")
+        run = manifest.get("run_id")
+        if not run or run in runs:
+            errors.append(f"{repo}: missing or repeated run_id")
+        runs.add(run)
+        if manifest.get("limit") is not None or manifest.get("mode") == "trial":
+            errors.append(f"{repo}: trial run")
+        if manifest.get("config_digest") != _digest(config):
+            errors.append(f"{repo}: config_digest")
+        for key in ("parser_key", "cst_key"):
+            expected.setdefault(key, manifest.get(key))
+        for key, value in expected.items():
+            if value in (None, "") or manifest.get(key) != value:
+                errors.append(f"{repo}: {key}")
+        for section in ("study", "analysis", "thresholds", "cochange"):
+            if section not in config or _digest(config[section]) != _digest(spec[section]):
+                errors.append(f"{repo}: {section}")
+    if len(repos) != 3 or set(repos) != {"requests", "flask", "click"}:
+        errors.append("expected repositories requests, flask and click exactly once")
+    return errors
