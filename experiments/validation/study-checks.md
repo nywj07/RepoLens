@@ -84,3 +84,15 @@ python -m unittest discover -s tests -v
 冻结后运行 `python -m experiments.validation.link_audit`，从父子版本有效区间比较预测边，含未变化的存续实例。30 组中 27 组全对，无法判定 0，TP 27、FP 0、FN 3，精确率 1、召回率 0.9、F1 0.9474。按独立候选池中有候选且程序明确 ambiguous 并未连边统计放弃率 2/32，无候选 2。34 个旧定义均无一对多延续，两处复制的原定义均存续。
 
 漏配保留在 link-audit.json。Flask 1d8b53f 拆分 Blueprint，register 迁至 sansio。Click edcd2dc 调整基类，BaseCommand.main 转为 Command.main。c9f7d9d 将 HelpOption.show_help 移入装饰器。三者分别被判删除、歧义、删除。提交主题与源定义变化吻合，未调整算法。
+
+### A08.5 季度复算
+
+运行 `python -m experiments.validation.quarter_audit` 从三份只读库复算。每季按 UTC 窗口重建期初身份，校验期初解析率、模块、有效行、复杂度、排除原因及修改序号去重计数。按平均秩求 Pearson 相关并对照发布值，绝对误差容限 1e-12。180 组均吻合，72 组不足 30 条，33 组有常量列。全部 36 个项目季度中可估计 30 个，其中 28 正、1 负、1 零。各项目全组有效季度数和系数中位数如下。
+
+| 项目 | 有效季度 | 中位数 | 纳入函数季度 | 零修改 | 删除前修改 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Requests | 8 | 0.0961 | 2853 | 2830 | 0 |
+| Flask | 12 | 0.1107 | 4198 | 3838 | 0 |
+| Click | 10 | 0.1599 | 5726 | 5241 | 3 |
+
+按季度分别估计。同一身份跨季重复，零修改占比高，删除与歧义排除会影响存续样本。结果仅描述关联，不推断因果或显著性。排除详情及各层方向见 quarter-audit.json。
