@@ -29,6 +29,13 @@ mod_fs = importlib.util.module_from_spec(spec_fs)
 spec_fs.loader.exec_module(mod_fs)
 scan_tree = mod_fs.scan_tree
 
+# 复用 verify.py 的快照对照纯函数（compare_snapshot）
+_VER = Path(__file__).resolve().parents[3] / "experiments" / "perf" / "verify.py"
+spec_ver = importlib.util.spec_from_file_location("verify", _VER)
+mod_ver = importlib.util.module_from_spec(spec_ver)
+spec_ver.loader.exec_module(mod_ver)
+compare_snapshot = mod_ver.compare_snapshot
+
 
 class BenchTest(unittest.TestCase):
     def setUp(self):
@@ -66,6 +73,15 @@ class BenchTest(unittest.TestCase):
         """基线 B0 也应能独立全扫。"""
         stat = scan_tree(str(self.repo), self.hashes["B0"])
         self.assertEqual(stat["source_files"], 2)
+
+    def test_compare_snapshot_roots_scope(self):
+        """独立全扫用 source 根口径，只统计落在根下的文件。"""
+        tip = self.hashes["C4"]
+        stat = scan_tree(str(self.repo), tip, roots=["src/pkg/"])
+        # src/pkg/calc.py 在生产根下；tests/test_calc.py 不在 -> 只 1 个 source 文件
+        self.assertEqual(stat["source_files"], 1)
+        # 同一版本全树口径包含 tests/test_calc.py -> 2 个
+        self.assertEqual(scan_tree(str(self.repo), tip)["source_files"], 2)
 
 
 if __name__ == "__main__":
