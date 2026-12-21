@@ -1,0 +1,109 @@
+{
+  "requests": {
+    "valid": 36,
+    "quarterly_n": [
+      235,
+      235,
+      235,
+      235,
+      235,
+      238,
+      240,
+      240,
+      240,
+      240,
+      240,
+      240
+    ],
+    "lag": {
+      "not_applicable": 102,
+      "miss": 31,
+      "hit": 2
+    },
+    "excluded": {
+      "added": 5
+    },
+    "trace": {
+      "month": "2023-01",
+      "seq": 5,
+      "sha": "15585909c3dd3014e4083961c8a404709450151c",
+      "path": "requests/_internal_utils.py",
+      "name": "to_native_string",
+      "line": 23,
+      "cc": 2
+    }
+  },
+  "flask": {
+    "valid": 36,
+    "quarterly_n": [
+      353,
+      345,
+      325,
+      348,
+      342,
+      346,
+      359,
+      342,
+      365,
+      354,
+      339,
+      380
+    ],
+    "lag": {
+      "not_applicable": 155,
+      "miss": 47,
+      "hit": 1,
+      "censored": 1
+    },
+    "excluded": {
+      "deleted": 46,
+      "ambiguous": 144,
+      "added": 34
+    },
+    "trace": {
+      "month": "2023-01",
+      "seq": 7,
+      "sha": "ef85270d9ada6d9b25beabb4602047fc91eef2f9",
+      "path": "src/flask/app.py",
+      "name": "Flask.session_cookie_name",
+      "line": 278,
+      "cc": 1
+    }
+  },
+  "click": {
+    "valid": 36,
+    "quarterly_n": [
+      472,
+      478,
+      443,
+      468,
+      467,
+      484,
+      484,
+      463,
+      488,
+      494,
+      494,
+      491
+    ],
+    "lag": {
+      "not_applicable": 196,
+      "hit": 1,
+      "miss": 17
+    },
+    "excluded": {
+      "ambiguous": 412,
+      "deleted": 33,
+      "added": 44
+    },
+    "trace": {
+      "month": "2023-01",
+      "seq": 7,
+      "sha": "7586834cab38c5592d9d6de3ee0ebe75d4353bfb",
+      "path": "src/click/_compat.py",
+      "name": "get_filesystem_encoding",
+      "line": 20,
+      "cc": 2
+    }
+  }
+}
