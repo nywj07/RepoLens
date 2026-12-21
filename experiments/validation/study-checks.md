@@ -66,3 +66,7 @@ python -m unittest discover -s tests/acceptance -p test_micro_repo.py -v
 python -m experiments.validation.reexport_m3 tmp/A07-release
 python -m unittest discover -s tests -v
 ~~~
+
+### A08.2 抽样冻结
+
+固定 Python 3.12，运行 `python -m experiments.validation.draw`，与 selection.json 逐项比较。种子 20261221，两次结果一致。Requests 复用 M2 五个函数与两组上下文。Flask 和 Click 各取 2025-12 月末五个函数，分层为长、短、中等、装饰、含内层定义。两库该月无 async 候选。每库十个不同子版本，共三十组，按 Git 定义变化分层，不使用追踪输出。第一次试抽时移动和歧义候选共用提交，去重导致歧义层空缺，正式抽样优先稀缺层。修改 18、未匹配 4、改名 2、移动 2、复制 2、歧义 2。各层为抽样线索，不代表判定结果。每组仅评估选中的旧定义及其可能去向。按层选取的样本不估计全库准确率。
