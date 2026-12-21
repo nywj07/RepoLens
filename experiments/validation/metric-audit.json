@@ -1,0 +1,401 @@
+{
+  "total": 15,
+  "matched": 14,
+  "differences": [
+    {
+      "id": "flask:2579ce9f18e67ec3213c6eceb5240310ccd46af8:src/flask/app.py:253",
+      "changes": {
+        "params": {
+          "expected": 1,
+          "observed": 2
+        },
+        "fully": {
+          "expected": 1,
+          "observed": 0
+        }
+      }
+    }
+  ],
+  "receiver_instances": [
+    {
+      "repo": "flask",
+      "month": "2023-01",
+      "name": "MethodView.__init_subclass__",
+      "line": 162,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2023-02",
+      "name": "MethodView.__init_subclass__",
+      "line": 162,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2023-03",
+      "name": "MethodView.__init_subclass__",
+      "line": 162,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2023-04",
+      "name": "MethodView.__init_subclass__",
+      "line": 164,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2023-05",
+      "name": "MethodView.__init_subclass__",
+      "line": 164,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2023-06",
+      "name": "MethodView.__init_subclass__",
+      "line": 164,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2023-07",
+      "name": "MethodView.__init_subclass__",
+      "line": 164,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2023-08",
+      "name": "MethodView.__init_subclass__",
+      "line": 164,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2023-09",
+      "name": "MethodView.__init_subclass__",
+      "line": 164,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2023-10",
+      "name": "MethodView.__init_subclass__",
+      "line": 164,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2023-11",
+      "name": "MethodView.__init_subclass__",
+      "line": 163,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2023-12",
+      "name": "MethodView.__init_subclass__",
+      "line": 163,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2024-01",
+      "name": "MethodView.__init_subclass__",
+      "line": 165,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2024-02",
+      "name": "MethodView.__init_subclass__",
+      "line": 165,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2024-03",
+      "name": "MethodView.__init_subclass__",
+      "line": 165,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2024-04",
+      "name": "MethodView.__init_subclass__",
+      "line": 165,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2024-05",
+      "name": "MethodView.__init_subclass__",
+      "line": 165,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2024-06",
+      "name": "MethodView.__init_subclass__",
+      "line": 165,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2024-07",
+      "name": "MethodView.__init_subclass__",
+      "line": 165,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2024-08",
+      "name": "MethodView.__init_subclass__",
+      "line": 165,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2024-09",
+      "name": "MethodView.__init_subclass__",
+      "line": 165,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2024-10",
+      "name": "MethodView.__init_subclass__",
+      "line": 165,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2024-11",
+      "name": "MethodView.__init_subclass__",
+      "line": 165,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2024-12",
+      "name": "MethodView.__init_subclass__",
+      "line": 165,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2025-01",
+      "name": "MethodView.__init_subclass__",
+      "line": 165,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2025-02",
+      "name": "MethodView.__init_subclass__",
+      "line": 165,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2025-03",
+      "name": "MethodView.__init_subclass__",
+      "line": 165,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2025-04",
+      "name": "MethodView.__init_subclass__",
+      "line": 165,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2025-05",
+      "name": "MethodView.__init_subclass__",
+      "line": 165,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2025-06",
+      "name": "MethodView.__init_subclass__",
+      "line": 165,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2025-07",
+      "name": "MethodView.__init_subclass__",
+      "line": 165,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2025-08",
+      "name": "MethodView.__init_subclass__",
+      "line": 165,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2025-09",
+      "name": "MethodView.__init_subclass__",
+      "line": 165,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2025-10",
+      "name": "MethodView.__init_subclass__",
+      "line": 165,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2025-11",
+      "name": "Flask.__init_subclass__",
+      "line": 253,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2025-11",
+      "name": "MethodView.__init_subclass__",
+      "line": 165,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2025-12",
+      "name": "Flask.__init_subclass__",
+      "line": 253,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    },
+    {
+      "repo": "flask",
+      "month": "2025-12",
+      "name": "MethodView.__init_subclass__",
+      "line": 165,
+      "params": 2,
+      "expected_params": 1,
+      "fully": 0,
+      "expected_fully": 1
+    }
+  ]
+}

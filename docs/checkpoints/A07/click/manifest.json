@@ -1,0 +1,160 @@
+{
+  "adjusted": 0,
+  "baseline_sha": "5e75fe7f9c1b820d71f482599cd6996523332d06",
+  "chain_digest": "6c5114e803dd7190ac03262f8a8d68b636c248d2ac2271189ee5f1223fd41e9c",
+  "change_count": 214,
+  "config_digest": "3ef81103a994d8d9310132bc37ef51207d59ec889034129e28acd4c52d89b90d",
+  "cst_key": "libcst-1.9.0:docs-types-v1",
+  "end_utc": 1767225600,
+  "limit": null,
+  "object_format": "sha1",
+  "parser_key": "py3.12:ast-index-v3:exec:type_comments=0:cc-v1:fp-v1:max=2097152",
+  "ref_sha": "656c391b60c93f2cb052967f7e9c66a8d678900d",
+  "repo_id": "click",
+  "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+  "samples": {
+    "1f0e6a2ecd3dd95c22290836981a38922c192596": {
+      "source_roots": [
+        "src/click/"
+      ],
+      "test_roots": [
+        "tests/"
+      ]
+    },
+    "5e75fe7f9c1b820d71f482599cd6996523332d06": {
+      "source_roots": [
+        "src/click/"
+      ],
+      "test_roots": [
+        "tests/"
+      ]
+    },
+    "82089af2e66f5150edd1355f390f7b5e4028aeff": {
+      "source_roots": [
+        "src/click/"
+      ],
+      "test_roots": [
+        "tests/"
+      ]
+    }
+  },
+  "start_utc": 1672531200,
+  "study_id": "python-evolution-2023-2025-v2",
+  "tip": "1f0e6a2ecd3dd95c22290836981a38922c192596",
+  "url": "https://github.com/pallets/click.git",
+  "python": "3.12.4",
+  "versions": {
+    "libcst": "1.9.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "module_map": {
+    "click": {
+      "source": {},
+      "test": {}
+    }
+  },
+  "code_sha": "7811227f6905a1d006a2a6887c56f987ebd3e9fa",
+  "excluded": 489,
+  "counts": {
+    "revisions": 215,
+    "function_events": 17729,
+    "monthly_metrics": 36,
+    "quarterly_functions": 6215,
+    "cochange": 214,
+    "comparison": 1,
+    "diagnostics": 2732
+  },
+  "artifacts": [
+    {
+      "rel_path": "cochange.csv",
+      "sha256": "eb3d4638a7472f34bd460a3ae2eb9e82271e6f4d5f952a0605b1973672211743",
+      "kind": "csv"
+    },
+    {
+      "rel_path": "comparison.csv",
+      "sha256": "1540b8e619a3a0bf1fff5464d3cb0462f04945113910fac58743c9e338d51bef",
+      "kind": "csv"
+    },
+    {
+      "rel_path": "config.resolved.toml",
+      "sha256": "734eb9fb2b46a04e963a59de9bb698781d0c080a0c0164ed99db748e941955b6",
+      "kind": "toml"
+    },
+    {
+      "rel_path": "diagnostics.csv",
+      "sha256": "1e59faead2e3052b25c83fa1bf72e04c6235f4cd01fc7d503f697b82a61024b0",
+      "kind": "csv"
+    },
+    {
+      "rel_path": "effective.json",
+      "sha256": "46d4fcbb346f09071e8bd8fe6e9c02d7d165daeeec6d1336721350f05116d9a7",
+      "kind": "json"
+    },
+    {
+      "rel_path": "figures/complexity.csv",
+      "sha256": "5098974b75727e5b79ca48dd8f2db934412f0fdeeb81a841e5f5da14aab64ad5",
+      "kind": "csv"
+    },
+    {
+      "rel_path": "figures/complexity.png",
+      "sha256": "def86bd93f23b2701ce71a3801b4176bfeb86ccad0f2b3cb0cbfa1f9aa6d20f5",
+      "kind": "png"
+    },
+    {
+      "rel_path": "figures/complexity.svg",
+      "sha256": "7c061fe678d878bd4011b9f73d53ff1a78632f319f3a4e06879f5f59d64a0e7c",
+      "kind": "svg"
+    },
+    {
+      "rel_path": "figures/rates.csv",
+      "sha256": "f19236ea776c7c5ef77753fc1b4fe4e954bc94ec42b526fc0fd4ad37fa6da414",
+      "kind": "csv"
+    },
+    {
+      "rel_path": "figures/rates.png",
+      "sha256": "3debd267cb31bbafc81c7d88469d19ade53d0b06d2e42500e5b27f7506431e80",
+      "kind": "png"
+    },
+    {
+      "rel_path": "figures/rates.svg",
+      "sha256": "50e476d6c658e5a596a3d3250ff633e5e584ceb3a555f6bf054f6ee53c13dc0a",
+      "kind": "svg"
+    },
+    {
+      "rel_path": "first-parent.txt",
+      "sha256": "5b8023eec529c828511a2565197d537b8e44ff9cb5a2538bb2610cbba2cc4d56",
+      "kind": "txt"
+    },
+    {
+      "rel_path": "freeze.json",
+      "sha256": "a340a80abcc3dc52f886ad9fd0ddfeff08dffcee25352ff099e27db91d259126",
+      "kind": "json"
+    },
+    {
+      "rel_path": "function_events.csv",
+      "sha256": "31965b08d0340fc2aba5f34959dcce495dd68ccc74a53157ad3ddb52a30ed2d9",
+      "kind": "csv"
+    },
+    {
+      "rel_path": "monthly_metrics.csv",
+      "sha256": "e6d6261286aa4c9fd11702a63a37a8cc29794a722c308510a8599e97f3bf8748",
+      "kind": "csv"
+    },
+    {
+      "rel_path": "quarterly_functions.csv",
+      "sha256": "712f1d503a4205a23616f2dbc75c8f1a8f341c27b5222d1a3250378b597612a1",
+      "kind": "csv"
+    },
+    {
+      "rel_path": "revisions.csv",
+      "sha256": "e1dc8da50da069ce2c4537bf3ebadb4e8e7c6e5c2df878cea8b2f33a7fb99e4e",
+      "kind": "csv"
+    },
+    {
+      "rel_path": "summary.json",
+      "sha256": "1e8c6051f5a505d35ce4d81c5eb4b522c0d02dd65458cb58b02cd1759b5d9ebd",
+      "kind": "json"
+    }
+  ]
+}

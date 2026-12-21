@@ -132,8 +132,9 @@ def dispatch(args, ports=None):
                     _persist(paths.directory / "code-sha.txt", code)
                 stream = ScopedMiner(stream, repo, cfg["analysis"])
                 _persist(paths.directory / "config.resolved.toml", args.config.read_text(encoding="utf8"))
-                spec.update(ref_name=repo["ref"], upstream_url=f"https://github.com/psf/{repo['id']}.git"
-                            if repo["id"] == "requests" else "")
+                owner = {"requests": "psf", "flask": "pallets", "click": "pallets"}.get(repo["id"])
+                url = f"https://github.com/{owner}/{repo['id']}.git" if owner else ""
+                spec.update(ref_name=repo["ref"], upstream_url=url)
             results.append(run(dict(spec, miner=stream, config=cfg, db_path=paths.database,
                                     open_run=ports["open_run"], finish=ports["finish"])))
             continue
