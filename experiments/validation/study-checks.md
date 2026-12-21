@@ -55,3 +55,18 @@ python -m unittest discover -s tests/acceptance -p "test_m3*.py" -v
 ### A07.2 正式签收
 
 2026-12-21 通过。B 的 [独立预检](https://github.com/nywj07/RepoLens/blob/17cb463c80179f8d3d76701f695a059c9409519f/docs/checkpoints/B06.3-preflight.md)与 C05.2 一致。完整克隆 pallets/flask、pallets/click 到 repos 下，获取 B 提交后运行 `python -m experiments.validation.replay_m3`。两次重建 [三库冻结记录](../../docs/checkpoints/A07-freeze.json) 摘要相同，专项 16/16。Flask 第一父链 2283 个提交，窗口 204 次变更，校正一次。Click 1394 个提交，窗口 214 次变更，无时间校正。每库四棵树的源码、测试与总数均相符。B 的区间结论与 C 一致，迁移均在窗口之前。已核对 B、C 来源及 M2 pass。逐库配置使用 configs/study-flask.toml 与 configs/study-click.toml，保留已发布 Requests 的配置和运行标识。
+
+### A07.5 真实包验收
+
+A07.2–A07.4 已合入 main 2fecc59。使用 [Release](https://github.com/nywj07/RepoLens/releases/tag/a07-v2-52c2fab3-5f045446) 中的两个 SQLite 文件，置于 tmp/A07-release。依次运行下列命令。两份独立副本的七张表均与交付文件逐字节相同，原始摘要不变。三库公共设置一致，首月图源已追溯至 Git 源码。专项 6/6、真实微仓 11/11、全量 287/287，失败、错误及跳过均为 0。B06.4 后续四份全扫和 C05 的二十次新增核验未计入。
+
+~~~powershell
+python -m unittest discover -s tests/acceptance -p test_study.py -v
+python -m unittest discover -s tests/acceptance -p test_micro_repo.py -v
+python -m experiments.validation.reexport_m3 tmp/A07-release
+python -m unittest discover -s tests -v
+~~~
+
+### A08.2 抽样冻结
+
+固定 Python 3.12，运行 `python -m experiments.validation.draw`，与 selection.json 逐项比较。种子 20261221，两次结果一致。Requests 复用 M2 五个函数与两组上下文。Flask 和 Click 各取 2025-12 月末五个函数，分层为长、短、中等、装饰、含内层定义。两库该月无 async 候选。每库十个不同子版本，共三十组，按 Git 定义变化分层，不使用追踪输出。第一次试抽时移动和歧义候选共用提交，去重导致歧义层空缺，正式抽样优先稀缺层。修改 18、未匹配 4、改名 2、移动 2、复制 2、歧义 2。各层为抽样线索，不代表判定结果。每组仅评估选中的旧定义及其可能去向。按层选取的样本不估计全库准确率。
