@@ -1,0 +1,11 @@
+{
+  "python": "3.12.4",
+  "os": "Windows-11-10.0.26200-SP0",
+  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "cores": 16,
+  "ram_bytes": 16674390016,
+  "psutil": "7.2.2",
+  "interval_s": 0.1,
+  "git": "git version 2.50.1.windows.1",
+  "code": "d3f60fe3f672a0b991f21f03d4d2d3d8b1484505"
+}
