@@ -36,3 +36,18 @@
 JSON 顶层以 flask、click 为键。每库记录包含 status（无冲突时 pass）、ref（登记的完整 SHA）、source_roots 与 test_roots 数组、start_utc 与 end_utc（UTC 秒）、baseline_sha、tip、history。可附 candidate_digest 校验按已确认根目录生成的配置。history 按第一父链由旧到新排列，至少包含前置基线至 ref，每项提供 sha、parent（第一父 SHA）、time（提交者 UTC 秒）。记录格式见 tests/acceptance/test_m3_handoff.py。
 
 按累计最大时间复算左闭右开窗口。区间外首尾覆盖、链连续性、哈希、配置或根目录冲突时返回 1 并列出差异。缺少交付字段时返回 2 并列出缺项。两库一致时输出三库候选快照及摘要，仍返回 2。接收检查只验证所给记录的内部一致性，真实 Git 来源、迁移生效范围和 C 的例外及冲突证据仍须复核。
+
+### A07.2 迁移区间与 C05.2 对照
+
+2026-12-21 已核对 [C05.2 交付](https://github.com/nywj07/RepoLens/blob/23ac01b3aef733e9802a163d3c1d4a7cdba1009c/docs/checkpoints/C05.2-mapping.md)。配置和统计代码与 A 分支一致。登记引用相符。C 报告 Flask 204 次、Click 214 次窗口变更，窗口内分别使用 src/flask/、src/click/，测试根为 tests/。两库均无显式覆盖，conftest.py 跳过，未发现歧义。无唯一模块对应的测试保持 other。此前注释中的 12 月 31 日抽样树不是窗口 tip。完整对照值见 [A 侧登记](../../docs/checkpoints/A07-mapping-reference.json)。
+
+在 A 侧把独立交付整理到 tmp/handoff.json。每库 root_intervals 数组以基线为 0，按升序列出包含首尾的 first、last 序号，附 first_sha、last_sha、root 和 test_root。区间连续覆盖到 tip，不允许重叠。可附 change_count 和 chain_digest。保留原始来源，不能从 C 的表反填 B 的缺项。
+
+~~~powershell
+python -m experiments.validation.m3_inputs --evidence tmp/handoff.json --snapshot tmp/candidate.json
+python -m unittest discover -s tests/acceptance -p "test_m3*.py" -v
+~~~
+
+命令向标准输出写 JSON，issues 为冲突，missing 为缺项。核对 C 的 ref、基线、变更数、tip、首个越过结束边界的提交及各区间生效根。区间缺失时仅预览，冲突时不生成快照。材料齐全时首次创建候选文件，后续重新计算并核对原文件，差异时保留原件。退出 2 仍须核对独立证据来源才能正式签收。模拟测试只使用合成链内部记录，无真实扩库结果。
+
+本轮专项 16/16，全量 286/286，零失败、错误、跳过。B06.3 待输入。
