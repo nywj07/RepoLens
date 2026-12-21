@@ -70,3 +70,29 @@ python -m unittest discover -s tests -v
 ### A08.2 抽样冻结
 
 固定 Python 3.12，运行 `python -m experiments.validation.draw`，与 selection.json 逐项比较。种子 20261221，两次结果一致。Requests 复用 M2 五个函数与两组上下文。Flask 和 Click 各取 2025-12 月末五个函数，分层为长、短、中等、装饰、含内层定义。两库该月无 async 候选。每库十个不同子版本，共三十组，按 Git 定义变化分层，不使用追踪输出。第一次试抽时移动和歧义候选共用提交，去重导致歧义层空缺，正式抽样优先稀缺层。修改 18、未匹配 4、改名 2、移动 2、复制 2、歧义 2。各层为抽样线索，不代表判定结果。每组仅评估选中的旧定义及其可能去向。按层选取的样本不估计全库准确率。
+
+### A08.3 函数核验
+
+先运行 `python -m experiments.validation.metrics_check`。源码、参数、有效行、决策点、嵌套、首文档与签名标注从 Git 独立提取，labels.csv 按 LF 的摘要为 334a64c25abdc1ca8d7c92a88a28dc1807498d96494f6abaff2d76090df9492d。原始片段仅在个人证据目录保存。将 Requests 发布库放到 worklog/A/evidence/A06.4/requests-v2.sqlite，另两库放到 tmp/A07-release 后运行 `python -m experiments.validation.compare_metrics`。
+
+15 条中的 14 条完全一致，四项异味判断 15/15 一致。Flask.__init_subclass__ 在 2579ce9 的 app.py 第 253 行为隐式类方法。Python 3.12 的类字典验证其绑定为 classmethod。冻结实现只在显式 classmethod 时排除 cls，因而参数多计 1，完整标注少计 1。逐月从 Git 重查两库之外的 Requests 以及 Flask、Click，受影响的只有 Flask，MethodView 占 36 个函数月、Flask 类占 2 个。见 metric-audit.json。完整注解率分子相应低估，各月分母保持不变。保留原批次，修正口径需单独版本及三库复测。本次独立核验不用于调整被测算法。
+
+### A08.4 关联核验
+
+先运行 `python -m experiments.validation.reference_links`。完整文件和补丁路径留在 worklog/A/evidence/A08.4，去源码记录为 reference-links.json。检查第一父 SHA、完整文件定义、位置、签名、去文档语句结构和同名调用点。优先保留原位置，否则采用唯一同体同签名的新位置或具有调用线索的唯一同名迁移。其余候选不连边，证据冲突不评分。自动规则与被测匹配有共通特征，调用点按末段检索，不代表人工真值。
+
+冻结后运行 `python -m experiments.validation.link_audit`，从父子版本有效区间比较预测边，含未变化的存续实例。30 组中 27 组全对，无法判定 0，TP 27、FP 0、FN 3，精确率 1、召回率 0.9、F1 0.9474。按独立候选池中有候选且程序明确 ambiguous 并未连边统计放弃率 2/32，无候选 2。34 个旧定义均无一对多延续，两处复制的原定义均存续。
+
+漏配保留在 link-audit.json。Flask 1d8b53f 拆分 Blueprint，register 迁至 sansio。Click edcd2dc 调整基类，BaseCommand.main 转为 Command.main。c9f7d9d 将 HelpOption.show_help 移入装饰器。三者分别被判删除、歧义、删除。提交主题与源定义变化吻合，未调整算法。
+
+### A08.5 季度复算
+
+运行 `python -m experiments.validation.quarter_audit` 从三份只读库复算。每季按 UTC 窗口重建期初身份，校验期初解析率、模块、有效行、复杂度、排除原因及修改序号去重计数。按平均秩求 Pearson 相关并对照发布值，绝对误差容限 1e-12。180 组均吻合，72 组不足 30 条，33 组有常量列。全部 36 个项目季度中可估计 30 个，其中 28 正、1 负、1 零。各项目全组有效季度数和系数中位数如下。
+
+| 项目 | 有效季度 | 中位数 | 纳入函数季度 | 零修改 | 删除前修改 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Requests | 8 | 0.0961 | 2853 | 2830 | 0 |
+| Flask | 12 | 0.1107 | 4198 | 3838 | 0 |
+| Click | 10 | 0.1599 | 5726 | 5241 | 3 |
+
+按季度分别估计。同一身份跨季重复，零修改占比高，删除与歧义排除会影响存续样本。结果仅描述关联，不推断因果或显著性。排除详情及各层方向见 quarter-audit.json。
