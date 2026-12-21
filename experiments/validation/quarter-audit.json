@@ -1,0 +1,1319 @@
+{
+  "requests": {
+    "counts": {
+      "included": 2853,
+      "included_zero": 2830,
+      "added": 5
+    },
+    "valid_quarters": 8,
+    "positive": 7,
+    "negative": 0,
+    "median": 0.096085929288354,
+    "unavailable": {
+      "constant": 21,
+      "n_lt_30": 24
+    },
+    "strata": [
+      {
+        "quarter": "2023Q1",
+        "stratum": "all",
+        "n": 235,
+        "rho": 0.024432374860761476,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q1",
+        "stratum": "1-10",
+        "n": 167,
+        "rho": 0.10194116296146793,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q1",
+        "stratum": "11-30",
+        "n": 55,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2023Q1",
+        "stratum": "31-60",
+        "n": 10,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2023Q1",
+        "stratum": "61+",
+        "n": 3,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2023Q2",
+        "stratum": "all",
+        "n": 235,
+        "rho": 0.08278906645216318,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q2",
+        "stratum": "1-10",
+        "n": 166,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2023Q2",
+        "stratum": "11-30",
+        "n": 56,
+        "rho": -0.17322044654653385,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q2",
+        "stratum": "31-60",
+        "n": 10,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2023Q2",
+        "stratum": "61+",
+        "n": 3,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2023Q3",
+        "stratum": "all",
+        "n": 235,
+        "rho": 0.0,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q3",
+        "stratum": "1-10",
+        "n": 166,
+        "rho": 0.04703970693175316,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q3",
+        "stratum": "11-30",
+        "n": 56,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2023Q3",
+        "stratum": "31-60",
+        "n": 10,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2023Q3",
+        "stratum": "61+",
+        "n": 3,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2023Q4",
+        "stratum": "all",
+        "n": 235,
+        "rho": 0.06650514911287767,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q4",
+        "stratum": "1-10",
+        "n": 166,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2023Q4",
+        "stratum": "11-30",
+        "n": 56,
+        "rho": -0.012627601904035779,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q4",
+        "stratum": "31-60",
+        "n": 10,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2023Q4",
+        "stratum": "61+",
+        "n": 3,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2024Q1",
+        "stratum": "all",
+        "n": 235,
+        "rho": 0.19818003244520518,
+        "reason": null
+      },
+      {
+        "quarter": "2024Q1",
+        "stratum": "1-10",
+        "n": 166,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2024Q1",
+        "stratum": "11-30",
+        "n": 56,
+        "rho": 0.13216661607773897,
+        "reason": null
+      },
+      {
+        "quarter": "2024Q1",
+        "stratum": "31-60",
+        "n": 10,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2024Q1",
+        "stratum": "61+",
+        "n": 3,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2024Q2",
+        "stratum": "all",
+        "n": 238,
+        "rho": 0.14636389609706535,
+        "reason": null
+      },
+      {
+        "quarter": "2024Q2",
+        "stratum": "1-10",
+        "n": 167,
+        "rho": -0.07044603630697586,
+        "reason": null
+      },
+      {
+        "quarter": "2024Q2",
+        "stratum": "11-30",
+        "n": 58,
+        "rho": -0.07806694630037428,
+        "reason": null
+      },
+      {
+        "quarter": "2024Q2",
+        "stratum": "31-60",
+        "n": 10,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2024Q2",
+        "stratum": "61+",
+        "n": 3,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2024Q3",
+        "stratum": "all",
+        "n": 240,
+        "rho": 0.1093827921245448,
+        "reason": null
+      },
+      {
+        "quarter": "2024Q3",
+        "stratum": "1-10",
+        "n": 169,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2024Q3",
+        "stratum": "11-30",
+        "n": 57,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2024Q3",
+        "stratum": "31-60",
+        "n": 11,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2024Q3",
+        "stratum": "61+",
+        "n": 3,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2024Q4",
+        "stratum": "all",
+        "n": 240,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2024Q4",
+        "stratum": "1-10",
+        "n": 169,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2024Q4",
+        "stratum": "11-30",
+        "n": 57,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2024Q4",
+        "stratum": "31-60",
+        "n": 11,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2024Q4",
+        "stratum": "61+",
+        "n": 3,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2025Q1",
+        "stratum": "all",
+        "n": 240,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2025Q1",
+        "stratum": "1-10",
+        "n": 169,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2025Q1",
+        "stratum": "11-30",
+        "n": 57,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2025Q1",
+        "stratum": "31-60",
+        "n": 11,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2025Q1",
+        "stratum": "61+",
+        "n": 3,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2025Q2",
+        "stratum": "all",
+        "n": 240,
+        "rho": 0.18409274675207615,
+        "reason": null
+      },
+      {
+        "quarter": "2025Q2",
+        "stratum": "1-10",
+        "n": 169,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2025Q2",
+        "stratum": "11-30",
+        "n": 57,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2025Q2",
+        "stratum": "31-60",
+        "n": 11,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2025Q2",
+        "stratum": "61+",
+        "n": 3,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2025Q3",
+        "stratum": "all",
+        "n": 240,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2025Q3",
+        "stratum": "1-10",
+        "n": 169,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2025Q3",
+        "stratum": "11-30",
+        "n": 58,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2025Q3",
+        "stratum": "31-60",
+        "n": 10,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2025Q3",
+        "stratum": "61+",
+        "n": 3,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2025Q4",
+        "stratum": "all",
+        "n": 240,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2025Q4",
+        "stratum": "1-10",
+        "n": 169,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2025Q4",
+        "stratum": "11-30",
+        "n": 58,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2025Q4",
+        "stratum": "31-60",
+        "n": 10,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2025Q4",
+        "stratum": "61+",
+        "n": 3,
+        "rho": null,
+        "reason": "n_lt_30"
+      }
+    ]
+  },
+  "flask": {
+    "counts": {
+      "included": 4198,
+      "included_zero": 3838,
+      "deleted": 46,
+      "modifications_before_deletion": 0,
+      "ambiguous": 144,
+      "added": 34
+    },
+    "valid_quarters": 12,
+    "positive": 12,
+    "negative": 0,
+    "median": 0.11074402715757008,
+    "unavailable": {
+      "n_lt_30": 24,
+      "constant": 5
+    },
+    "strata": [
+      {
+        "quarter": "2023Q1",
+        "stratum": "all",
+        "n": 353,
+        "rho": 0.20767018676560373,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q1",
+        "stratum": "1-10",
+        "n": 263,
+        "rho": 0.015682622708276524,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q1",
+        "stratum": "11-30",
+        "n": 71,
+        "rho": -0.28805144757232176,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q1",
+        "stratum": "31-60",
+        "n": 16,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2023Q1",
+        "stratum": "61+",
+        "n": 3,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2023Q2",
+        "stratum": "all",
+        "n": 345,
+        "rho": 0.2631197105604641,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q2",
+        "stratum": "1-10",
+        "n": 264,
+        "rho": 0.21553104773768564,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q2",
+        "stratum": "11-30",
+        "n": 63,
+        "rho": -0.020339557137950572,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q2",
+        "stratum": "31-60",
+        "n": 15,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2023Q2",
+        "stratum": "61+",
+        "n": 3,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2023Q3",
+        "stratum": "all",
+        "n": 325,
+        "rho": 0.18931082091978618,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q3",
+        "stratum": "1-10",
+        "n": 249,
+        "rho": 0.06433655311566867,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q3",
+        "stratum": "11-30",
+        "n": 60,
+        "rho": 0.12383731539518246,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q3",
+        "stratum": "31-60",
+        "n": 14,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2023Q3",
+        "stratum": "61+",
+        "n": 2,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2023Q4",
+        "stratum": "all",
+        "n": 348,
+        "rho": 0.028398183139627987,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q4",
+        "stratum": "1-10",
+        "n": 266,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2023Q4",
+        "stratum": "11-30",
+        "n": 64,
+        "rho": 0.0,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q4",
+        "stratum": "31-60",
+        "n": 16,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2023Q4",
+        "stratum": "61+",
+        "n": 2,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2024Q1",
+        "stratum": "all",
+        "n": 342,
+        "rho": 0.22902941637075344,
+        "reason": null
+      },
+      {
+        "quarter": "2024Q1",
+        "stratum": "1-10",
+        "n": 261,
+        "rho": 0.11506803484710573,
+        "reason": null
+      },
+      {
+        "quarter": "2024Q1",
+        "stratum": "11-30",
+        "n": 63,
+        "rho": 0.15896438850314604,
+        "reason": null
+      },
+      {
+        "quarter": "2024Q1",
+        "stratum": "31-60",
+        "n": 16,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2024Q1",
+        "stratum": "61+",
+        "n": 2,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2024Q2",
+        "stratum": "all",
+        "n": 346,
+        "rho": 0.0893235117190188,
+        "reason": null
+      },
+      {
+        "quarter": "2024Q2",
+        "stratum": "1-10",
+        "n": 264,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2024Q2",
+        "stratum": "11-30",
+        "n": 64,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2024Q2",
+        "stratum": "31-60",
+        "n": 16,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2024Q2",
+        "stratum": "61+",
+        "n": 2,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2024Q3",
+        "stratum": "all",
+        "n": 359,
+        "rho": 0.01701245184294099,
+        "reason": null
+      },
+      {
+        "quarter": "2024Q3",
+        "stratum": "1-10",
+        "n": 275,
+        "rho": 0.04171942356717805,
+        "reason": null
+      },
+      {
+        "quarter": "2024Q3",
+        "stratum": "11-30",
+        "n": 66,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2024Q3",
+        "stratum": "31-60",
+        "n": 16,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2024Q3",
+        "stratum": "61+",
+        "n": 2,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2024Q4",
+        "stratum": "all",
+        "n": 342,
+        "rho": 0.2589840218405975,
+        "reason": null
+      },
+      {
+        "quarter": "2024Q4",
+        "stratum": "1-10",
+        "n": 260,
+        "rho": 0.11288093737806675,
+        "reason": null
+      },
+      {
+        "quarter": "2024Q4",
+        "stratum": "11-30",
+        "n": 64,
+        "rho": 0.09263809708461751,
+        "reason": null
+      },
+      {
+        "quarter": "2024Q4",
+        "stratum": "31-60",
+        "n": 16,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2024Q4",
+        "stratum": "61+",
+        "n": 2,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2025Q1",
+        "stratum": "all",
+        "n": 365,
+        "rho": 0.04640645938334542,
+        "reason": null
+      },
+      {
+        "quarter": "2025Q1",
+        "stratum": "1-10",
+        "n": 283,
+        "rho": 0.09400872672415433,
+        "reason": null
+      },
+      {
+        "quarter": "2025Q1",
+        "stratum": "11-30",
+        "n": 64,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2025Q1",
+        "stratum": "31-60",
+        "n": 16,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2025Q1",
+        "stratum": "61+",
+        "n": 2,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2025Q2",
+        "stratum": "all",
+        "n": 354,
+        "rho": 0.07514335328903606,
+        "reason": null
+      },
+      {
+        "quarter": "2025Q2",
+        "stratum": "1-10",
+        "n": 272,
+        "rho": 0.11010049448371362,
+        "reason": null
+      },
+      {
+        "quarter": "2025Q2",
+        "stratum": "11-30",
+        "n": 64,
+        "rho": -0.12402396908690208,
+        "reason": null
+      },
+      {
+        "quarter": "2025Q2",
+        "stratum": "31-60",
+        "n": 16,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2025Q2",
+        "stratum": "61+",
+        "n": 2,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2025Q3",
+        "stratum": "all",
+        "n": 339,
+        "rho": 0.1043879463493979,
+        "reason": null
+      },
+      {
+        "quarter": "2025Q3",
+        "stratum": "1-10",
+        "n": 260,
+        "rho": 0.03014197550895718,
+        "reason": null
+      },
+      {
+        "quarter": "2025Q3",
+        "stratum": "11-30",
+        "n": 61,
+        "rho": -0.09880655105705352,
+        "reason": null
+      },
+      {
+        "quarter": "2025Q3",
+        "stratum": "31-60",
+        "n": 16,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2025Q3",
+        "stratum": "61+",
+        "n": 2,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2025Q4",
+        "stratum": "all",
+        "n": 380,
+        "rho": 0.11710010796574226,
+        "reason": null
+      },
+      {
+        "quarter": "2025Q4",
+        "stratum": "1-10",
+        "n": 298,
+        "rho": 0.02703016172382805,
+        "reason": null
+      },
+      {
+        "quarter": "2025Q4",
+        "stratum": "11-30",
+        "n": 63,
+        "rho": 0.20027784996765305,
+        "reason": null
+      },
+      {
+        "quarter": "2025Q4",
+        "stratum": "31-60",
+        "n": 17,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2025Q4",
+        "stratum": "61+",
+        "n": 2,
+        "rho": null,
+        "reason": "n_lt_30"
+      }
+    ]
+  },
+  "click": {
+    "counts": {
+      "included": 5726,
+      "included_zero": 5241,
+      "ambiguous": 412,
+      "deleted": 33,
+      "modifications_before_deletion": 3,
+      "added": 44
+    },
+    "valid_quarters": 10,
+    "positive": 9,
+    "negative": 1,
+    "median": 0.15986801138547257,
+    "unavailable": {
+      "n_lt_30": 24,
+      "constant": 7
+    },
+    "strata": [
+      {
+        "quarter": "2023Q1",
+        "stratum": "all",
+        "n": 472,
+        "rho": 0.015961216291202337,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q1",
+        "stratum": "1-10",
+        "n": 332,
+        "rho": 0.00870426512489427,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q1",
+        "stratum": "11-30",
+        "n": 117,
+        "rho": -0.04485823270754833,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q1",
+        "stratum": "31-60",
+        "n": 17,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2023Q1",
+        "stratum": "61+",
+        "n": 6,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2023Q2",
+        "stratum": "all",
+        "n": 478,
+        "rho": 0.07856160745715156,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q2",
+        "stratum": "1-10",
+        "n": 336,
+        "rho": 0.013463695140812004,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q2",
+        "stratum": "11-30",
+        "n": 119,
+        "rho": -0.08780398756199582,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q2",
+        "stratum": "31-60",
+        "n": 17,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2023Q2",
+        "stratum": "61+",
+        "n": 6,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2023Q3",
+        "stratum": "all",
+        "n": 443,
+        "rho": 0.2939366895526783,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q3",
+        "stratum": "1-10",
+        "n": 317,
+        "rho": 0.14170471169908996,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q3",
+        "stratum": "11-30",
+        "n": 104,
+        "rho": 0.04073616359285733,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q3",
+        "stratum": "31-60",
+        "n": 16,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2023Q3",
+        "stratum": "61+",
+        "n": 6,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2023Q4",
+        "stratum": "all",
+        "n": 468,
+        "rho": 0.02716862939053984,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q4",
+        "stratum": "1-10",
+        "n": 325,
+        "rho": 0.07233147848598205,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q4",
+        "stratum": "11-30",
+        "n": 118,
+        "rho": -0.0738972047633726,
+        "reason": null
+      },
+      {
+        "quarter": "2023Q4",
+        "stratum": "31-60",
+        "n": 18,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2023Q4",
+        "stratum": "61+",
+        "n": 7,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2024Q1",
+        "stratum": "all",
+        "n": 467,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2024Q1",
+        "stratum": "1-10",
+        "n": 324,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2024Q1",
+        "stratum": "11-30",
+        "n": 118,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2024Q1",
+        "stratum": "31-60",
+        "n": 18,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2024Q1",
+        "stratum": "61+",
+        "n": 7,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2024Q2",
+        "stratum": "all",
+        "n": 484,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2024Q2",
+        "stratum": "1-10",
+        "n": 338,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2024Q2",
+        "stratum": "11-30",
+        "n": 121,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2024Q2",
+        "stratum": "31-60",
+        "n": 18,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2024Q2",
+        "stratum": "61+",
+        "n": 7,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2024Q3",
+        "stratum": "all",
+        "n": 484,
+        "rho": 0.13293462177059914,
+        "reason": null
+      },
+      {
+        "quarter": "2024Q3",
+        "stratum": "1-10",
+        "n": 338,
+        "rho": null,
+        "reason": "constant"
+      },
+      {
+        "quarter": "2024Q3",
+        "stratum": "11-30",
+        "n": 121,
+        "rho": -0.07381940485768554,
+        "reason": null
+      },
+      {
+        "quarter": "2024Q3",
+        "stratum": "31-60",
+        "n": 18,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2024Q3",
+        "stratum": "61+",
+        "n": 7,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2024Q4",
+        "stratum": "all",
+        "n": 463,
+        "rho": 0.21557172784013784,
+        "reason": null
+      },
+      {
+        "quarter": "2024Q4",
+        "stratum": "1-10",
+        "n": 324,
+        "rho": 0.0476108885918534,
+        "reason": null
+      },
+      {
+        "quarter": "2024Q4",
+        "stratum": "11-30",
+        "n": 115,
+        "rho": 0.0422852288919529,
+        "reason": null
+      },
+      {
+        "quarter": "2024Q4",
+        "stratum": "31-60",
+        "n": 17,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2024Q4",
+        "stratum": "61+",
+        "n": 7,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2025Q1",
+        "stratum": "all",
+        "n": 488,
+        "rho": -0.010540487610041565,
+        "reason": null
+      },
+      {
+        "quarter": "2025Q1",
+        "stratum": "1-10",
+        "n": 338,
+        "rho": -0.06963342371432635,
+        "reason": null
+      },
+      {
+        "quarter": "2025Q1",
+        "stratum": "11-30",
+        "n": 123,
+        "rho": 0.14860122308084958,
+        "reason": null
+      },
+      {
+        "quarter": "2025Q1",
+        "stratum": "31-60",
+        "n": 20,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2025Q1",
+        "stratum": "61+",
+        "n": 7,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2025Q2",
+        "stratum": "all",
+        "n": 494,
+        "rho": 0.20322126643455032,
+        "reason": null
+      },
+      {
+        "quarter": "2025Q2",
+        "stratum": "1-10",
+        "n": 346,
+        "rho": 0.06846825662685682,
+        "reason": null
+      },
+      {
+        "quarter": "2025Q2",
+        "stratum": "11-30",
+        "n": 120,
+        "rho": -0.0036262894382812364,
+        "reason": null
+      },
+      {
+        "quarter": "2025Q2",
+        "stratum": "31-60",
+        "n": 21,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2025Q2",
+        "stratum": "61+",
+        "n": 7,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2025Q3",
+        "stratum": "all",
+        "n": 494,
+        "rho": 0.2850458044820055,
+        "reason": null
+      },
+      {
+        "quarter": "2025Q3",
+        "stratum": "1-10",
+        "n": 346,
+        "rho": 0.20951611388976848,
+        "reason": null
+      },
+      {
+        "quarter": "2025Q3",
+        "stratum": "11-30",
+        "n": 120,
+        "rho": 0.1795909428053753,
+        "reason": null
+      },
+      {
+        "quarter": "2025Q3",
+        "stratum": "31-60",
+        "n": 21,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2025Q3",
+        "stratum": "61+",
+        "n": 7,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2025Q4",
+        "stratum": "all",
+        "n": 491,
+        "rho": 0.186801401000346,
+        "reason": null
+      },
+      {
+        "quarter": "2025Q4",
+        "stratum": "1-10",
+        "n": 344,
+        "rho": 0.13758358670890275,
+        "reason": null
+      },
+      {
+        "quarter": "2025Q4",
+        "stratum": "11-30",
+        "n": 119,
+        "rho": 0.102675243100449,
+        "reason": null
+      },
+      {
+        "quarter": "2025Q4",
+        "stratum": "31-60",
+        "n": 21,
+        "rho": null,
+        "reason": "n_lt_30"
+      },
+      {
+        "quarter": "2025Q4",
+        "stratum": "61+",
+        "n": 7,
+        "rho": null,
+        "reason": "n_lt_30"
+      }
+    ]
+  }
+}

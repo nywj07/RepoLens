@@ -1,0 +1,6 @@
+2026-12-21T21:47:46.4534499+08:00 click register
+2026-12-21T21:47:46.9837378+08:00 click preflight
+2026-12-21T21:47:48.1595577+08:00 click run
+5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00
+2026-12-21T21:51:14.1044230+08:00 click export
+results\click\manifest.json

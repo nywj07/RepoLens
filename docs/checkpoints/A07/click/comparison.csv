@@ -1,0 +1,2 @@
+study_id,repo_id,period_start,period_end,valid_months,cc_median,cc_p90,high_cc_rate,smell_density,sync_num,sync_den,sync_rate,lag3_num,lag3_den,lag3_rate,censored,unmapped,missing
+python-evolution-2023-2025-v2,click,2023-01,2025-12,36,2.0,7.0,0.04323111604609618,9.828405940854827,54,72,0.75,1,18,0.05555555555555555,0,0,0
