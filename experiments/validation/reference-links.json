@@ -1,0 +1,3861 @@
+[
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 96,
+          "line": 94,
+          "name": "HTTPBasicAuth.__call__",
+          "occurrence": 1,
+          "path": "requests/auth.py"
+        },
+        "calls": [],
+        "candidates": [
+          {
+            "calls": [],
+            "end": 73,
+            "line": 72,
+            "name": "AuthBase.__call__",
+            "new_slot": true,
+            "occurrence": 1,
+            "path": "src/requests/auth.py",
+            "same_body": false,
+            "same_name": false,
+            "same_signature": true,
+            "same_slot": false,
+            "statement_similarity": 0.0
+          },
+          {
+            "calls": [],
+            "end": 96,
+            "line": 94,
+            "name": "HTTPBasicAuth.__call__",
+            "new_slot": true,
+            "occurrence": 1,
+            "path": "src/requests/auth.py",
+            "same_body": true,
+            "same_name": true,
+            "same_signature": true,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [],
+            "end": 303,
+            "line": 285,
+            "name": "HTTPDigestAuth.__call__",
+            "new_slot": true,
+            "occurrence": 1,
+            "path": "src/requests/auth.py",
+            "same_body": false,
+            "same_name": false,
+            "same_signature": true,
+            "same_slot": false,
+            "statement_similarity": 0.222
+          },
+          {
+            "calls": [],
+            "end": 104,
+            "line": 102,
+            "name": "HTTPProxyAuth.__call__",
+            "new_slot": true,
+            "occurrence": 1,
+            "path": "src/requests/auth.py",
+            "same_body": false,
+            "same_name": false,
+            "same_signature": true,
+            "same_slot": false,
+            "statement_similarity": 0.5
+          }
+        ],
+        "reason": "unique body and signature",
+        "selected": {
+          "calls": [],
+          "end": 96,
+          "line": 94,
+          "name": "HTTPBasicAuth.__call__",
+          "new_slot": true,
+          "occurrence": 1,
+          "path": "src/requests/auth.py",
+          "same_body": true,
+          "same_name": true,
+          "same_signature": true,
+          "same_slot": false,
+          "statement_similarity": 1.0
+        }
+      },
+      {
+        "anchor": {
+          "end": 452,
+          "line": 440,
+          "name": "_copy_cookie_jar",
+          "occurrence": 1,
+          "path": "requests/cookies.py"
+        },
+        "calls": [
+          "requests/models.py:387"
+        ],
+        "candidates": [
+          {
+            "calls": [
+              "src/requests/models.py:387"
+            ],
+            "end": 452,
+            "line": 440,
+            "name": "_copy_cookie_jar",
+            "new_slot": true,
+            "occurrence": 1,
+            "path": "src/requests/cookies.py",
+            "same_body": true,
+            "same_name": true,
+            "same_signature": true,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          }
+        ],
+        "reason": "unique body and signature",
+        "selected": {
+          "calls": [
+            "src/requests/models.py:387"
+          ],
+          "end": 452,
+          "line": 440,
+          "name": "_copy_cookie_jar",
+          "new_slot": true,
+          "occurrence": 1,
+          "path": "src/requests/cookies.py",
+          "same_body": true,
+          "same_name": true,
+          "same_signature": true,
+          "same_slot": false,
+          "statement_similarity": 1.0
+        }
+      },
+      {
+        "anchor": {
+          "end": 24,
+          "line": 17,
+          "name": "RequestException.__init__",
+          "occurrence": 1,
+          "path": "requests/exceptions.py"
+        },
+        "calls": [
+          "requests/adapters.py:149",
+          "requests/adapters.py:74",
+          "requests/exceptions.py:24",
+          "requests/exceptions.py:41",
+          "requests/exceptions.py:42",
+          "requests/structures.py:88"
+        ],
+        "candidates": [
+          {
+            "calls": [
+              "src/requests/adapters.py:149",
+              "src/requests/adapters.py:74",
+              "src/requests/exceptions.py:24",
+              "src/requests/exceptions.py:41",
+              "src/requests/exceptions.py:42",
+              "src/requests/structures.py:88"
+            ],
+            "end": 42,
+            "line": 34,
+            "name": "JSONDecodeError.__init__",
+            "new_slot": true,
+            "occurrence": 1,
+            "path": "src/requests/exceptions.py",
+            "same_body": false,
+            "same_name": false,
+            "same_signature": true,
+            "same_slot": false,
+            "statement_similarity": 0.0
+          },
+          {
+            "calls": [
+              "src/requests/adapters.py:149",
+              "src/requests/adapters.py:74",
+              "src/requests/exceptions.py:24",
+              "src/requests/exceptions.py:41",
+              "src/requests/exceptions.py:42",
+              "src/requests/structures.py:88"
+            ],
+            "end": 24,
+            "line": 17,
+            "name": "RequestException.__init__",
+            "new_slot": true,
+            "occurrence": 1,
+            "path": "src/requests/exceptions.py",
+            "same_body": true,
+            "same_name": true,
+            "same_signature": true,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          }
+        ],
+        "reason": "unique body and signature",
+        "selected": {
+          "calls": [
+            "src/requests/adapters.py:149",
+            "src/requests/adapters.py:74",
+            "src/requests/exceptions.py:24",
+            "src/requests/exceptions.py:41",
+            "src/requests/exceptions.py:42",
+            "src/requests/structures.py:88"
+          ],
+          "end": 24,
+          "line": 17,
+          "name": "RequestException.__init__",
+          "new_slot": true,
+          "occurrence": 1,
+          "path": "src/requests/exceptions.py",
+          "same_body": true,
+          "same_name": true,
+          "same_signature": true,
+          "same_slot": false,
+          "statement_similarity": 1.0
+        }
+      },
+      {
+        "anchor": {
+          "end": 280,
+          "line": 159,
+          "name": "SessionRedirectMixin.resolve_redirects",
+          "occurrence": 1,
+          "path": "requests/sessions.py"
+        },
+        "calls": [
+          "requests/sessions.py:723",
+          "requests/sessions.py:740"
+        ],
+        "candidates": [
+          {
+            "calls": [
+              "src/requests/sessions.py:723",
+              "src/requests/sessions.py:740"
+            ],
+            "end": 280,
+            "line": 159,
+            "name": "SessionRedirectMixin.resolve_redirects",
+            "new_slot": true,
+            "occurrence": 1,
+            "path": "src/requests/sessions.py",
+            "same_body": true,
+            "same_name": true,
+            "same_signature": true,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          }
+        ],
+        "reason": "unique body and signature",
+        "selected": {
+          "calls": [
+            "src/requests/sessions.py:723",
+            "src/requests/sessions.py:740"
+          ],
+          "end": 280,
+          "line": 159,
+          "name": "SessionRedirectMixin.resolve_redirects",
+          "new_slot": true,
+          "occurrence": 1,
+          "path": "src/requests/sessions.py",
+          "same_body": true,
+          "same_name": true,
+          "same_signature": true,
+          "same_slot": false,
+          "statement_similarity": 1.0
+        }
+      },
+      {
+        "anchor": {
+          "end": 1010,
+          "line": 984,
+          "name": "prepend_scheme_if_needed",
+          "occurrence": 1,
+          "path": "requests/utils.py"
+        },
+        "calls": [
+          "requests/adapters.py:342"
+        ],
+        "candidates": [
+          {
+            "calls": [
+              "src/requests/adapters.py:342"
+            ],
+            "end": 1010,
+            "line": 984,
+            "name": "prepend_scheme_if_needed",
+            "new_slot": true,
+            "occurrence": 1,
+            "path": "src/requests/utils.py",
+            "same_body": true,
+            "same_name": true,
+            "same_signature": true,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          }
+        ],
+        "reason": "unique body and signature",
+        "selected": {
+          "calls": [
+            "src/requests/adapters.py:342"
+          ],
+          "end": 1010,
+          "line": 984,
+          "name": "prepend_scheme_if_needed",
+          "new_slot": true,
+          "occurrence": 1,
+          "path": "src/requests/utils.py",
+          "same_body": true,
+          "same_name": true,
+          "same_signature": true,
+          "same_slot": false,
+          "statement_similarity": 1.0
+        }
+      }
+    ],
+    "edges": [
+      [
+        "requests/auth.py",
+        94,
+        "src/requests/auth.py",
+        94
+      ],
+      [
+        "requests/cookies.py",
+        440,
+        "src/requests/cookies.py",
+        440
+      ],
+      [
+        "requests/exceptions.py",
+        17,
+        "src/requests/exceptions.py",
+        17
+      ],
+      [
+        "requests/sessions.py",
+        159,
+        "src/requests/sessions.py",
+        159
+      ],
+      [
+        "requests/utils.py",
+        984,
+        "src/requests/utils.py",
+        984
+      ]
+    ],
+    "id": "requests:d63e94f552ebf77ccf45d97e5863ac46500fa2c7",
+    "parent": "e9fa2e2da3076e4f55f18b3f4a169c7b3916b272",
+    "repo": "requests",
+    "sha": "d63e94f552ebf77ccf45d97e5863ac46500fa2c7"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 591,
+          "line": 500,
+          "name": "Session.request",
+          "occurrence": 1,
+          "path": "src/requests/sessions.py"
+        },
+        "calls": [
+          "src/requests/api.py:100",
+          "src/requests/api.py:115",
+          "src/requests/api.py:130",
+          "src/requests/api.py:145",
+          "src/requests/api.py:157",
+          "src/requests/api.py:59",
+          "src/requests/api.py:73",
+          "src/requests/api.py:85",
+          "src/requests/sessions.py:602",
+          "src/requests/sessions.py:613",
+          "src/requests/sessions.py:624",
+          "src/requests/sessions.py:637",
+          "src/requests/sessions.py:649",
+          "src/requests/sessions.py:661",
+          "src/requests/sessions.py:671"
+        ],
+        "candidates": [
+          {
+            "calls": [
+              "src/requests/api.py:100",
+              "src/requests/api.py:115",
+              "src/requests/api.py:130",
+              "src/requests/api.py:145",
+              "src/requests/api.py:157",
+              "src/requests/api.py:59",
+              "src/requests/api.py:73",
+              "src/requests/api.py:85",
+              "src/requests/sessions.py:602",
+              "src/requests/sessions.py:613",
+              "src/requests/sessions.py:624",
+              "src/requests/sessions.py:637",
+              "src/requests/sessions.py:649",
+              "src/requests/sessions.py:661",
+              "src/requests/sessions.py:671"
+            ],
+            "end": 591,
+            "line": 500,
+            "name": "Session.request",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/requests/sessions.py",
+            "same_body": true,
+            "same_name": true,
+            "same_signature": true,
+            "same_slot": true,
+            "statement_similarity": 1.0
+          }
+        ],
+        "reason": "same slot",
+        "selected": {
+          "calls": [
+            "src/requests/api.py:100",
+            "src/requests/api.py:115",
+            "src/requests/api.py:130",
+            "src/requests/api.py:145",
+            "src/requests/api.py:157",
+            "src/requests/api.py:59",
+            "src/requests/api.py:73",
+            "src/requests/api.py:85",
+            "src/requests/sessions.py:602",
+            "src/requests/sessions.py:613",
+            "src/requests/sessions.py:624",
+            "src/requests/sessions.py:637",
+            "src/requests/sessions.py:649",
+            "src/requests/sessions.py:661",
+            "src/requests/sessions.py:671"
+          ],
+          "end": 591,
+          "line": 500,
+          "name": "Session.request",
+          "new_slot": false,
+          "occurrence": 1,
+          "path": "src/requests/sessions.py",
+          "same_body": true,
+          "same_name": true,
+          "same_signature": true,
+          "same_slot": true,
+          "statement_similarity": 1.0
+        }
+      }
+    ],
+    "edges": [
+      [
+        "src/requests/sessions.py",
+        500,
+        "src/requests/sessions.py",
+        500
+      ]
+    ],
+    "id": "requests:d58d8aa2f45c3575268d6d5250745ef69f9cf8b7",
+    "parent": "91a3eabd3dcc4d7f36dd8249e4777a90ef9b4305",
+    "repo": "requests",
+    "sha": "d58d8aa2f45c3575268d6d5250745ef69f9cf8b7"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 404,
+          "line": 377,
+          "name": "HTTPAdapter._get_connection",
+          "occurrence": 1,
+          "path": "src/requests/adapters.py"
+        },
+        "calls": [
+          "src/requests/adapters.py:532"
+        ],
+        "candidates": [
+          {
+            "calls": [
+              "src/requests/adapters.py:555"
+            ],
+            "end": 415,
+            "line": 378,
+            "name": "HTTPAdapter.get_connection_with_tls_context",
+            "new_slot": true,
+            "occurrence": 1,
+            "path": "src/requests/adapters.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": true,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          }
+        ],
+        "reason": "unique body and signature",
+        "selected": {
+          "calls": [
+            "src/requests/adapters.py:555"
+          ],
+          "end": 415,
+          "line": 378,
+          "name": "HTTPAdapter.get_connection_with_tls_context",
+          "new_slot": true,
+          "occurrence": 1,
+          "path": "src/requests/adapters.py",
+          "same_body": true,
+          "same_name": false,
+          "same_signature": true,
+          "same_slot": false,
+          "statement_similarity": 1.0
+        }
+      }
+    ],
+    "edges": [
+      [
+        "src/requests/adapters.py",
+        377,
+        "src/requests/adapters.py",
+        378
+      ]
+    ],
+    "id": "requests:c98e4d133ef29c46a9b68cd783087218a8075e05:src/requests/adapters.py:377",
+    "parent": "970e8cec988421bd43da57350723b05c8ce8dc7e",
+    "repo": "requests",
+    "sha": "c98e4d133ef29c46a9b68cd783087218a8075e05"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 792,
+          "line": 790,
+          "name": "Response.apparent_encoding",
+          "occurrence": 1,
+          "path": "src/requests/models.py"
+        },
+        "calls": [],
+        "candidates": [
+          {
+            "calls": [],
+            "end": 797,
+            "line": 790,
+            "name": "Response.apparent_encoding",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/requests/models.py",
+            "same_body": false,
+            "same_name": true,
+            "same_signature": true,
+            "same_slot": true,
+            "statement_similarity": 0.0
+          }
+        ],
+        "reason": "same slot",
+        "selected": {
+          "calls": [],
+          "end": 797,
+          "line": 790,
+          "name": "Response.apparent_encoding",
+          "new_slot": false,
+          "occurrence": 1,
+          "path": "src/requests/models.py",
+          "same_body": false,
+          "same_name": true,
+          "same_signature": true,
+          "same_slot": true,
+          "statement_similarity": 0.0
+        }
+      }
+    ],
+    "edges": [
+      [
+        "src/requests/models.py",
+        790,
+        "src/requests/models.py",
+        790
+      ]
+    ],
+    "id": "requests:0c030f78d24f29a459dbf39b28b4cc765e2153d7:src/requests/models.py:790",
+    "parent": "d6dded3f00afcf56a7e866cb0732799045301eb0",
+    "repo": "requests",
+    "sha": "0c030f78d24f29a459dbf39b28b4cc765e2153d7"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 415,
+          "line": 378,
+          "name": "HTTPAdapter.get_connection_with_tls_context",
+          "occurrence": 1,
+          "path": "src/requests/adapters.py"
+        },
+        "calls": [
+          "src/requests/adapters.py:555"
+        ],
+        "candidates": [
+          {
+            "calls": [
+              "src/requests/adapters.py:619"
+            ],
+            "end": 479,
+            "line": 432,
+            "name": "HTTPAdapter.get_connection_with_tls_context",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/requests/adapters.py",
+            "same_body": false,
+            "same_name": true,
+            "same_signature": true,
+            "same_slot": true,
+            "statement_similarity": 0.75
+          }
+        ],
+        "reason": "same slot",
+        "selected": {
+          "calls": [
+            "src/requests/adapters.py:619"
+          ],
+          "end": 479,
+          "line": 432,
+          "name": "HTTPAdapter.get_connection_with_tls_context",
+          "new_slot": false,
+          "occurrence": 1,
+          "path": "src/requests/adapters.py",
+          "same_body": false,
+          "same_name": true,
+          "same_signature": true,
+          "same_slot": true,
+          "statement_similarity": 0.75
+        }
+      }
+    ],
+    "edges": [
+      [
+        "src/requests/adapters.py",
+        378,
+        "src/requests/adapters.py",
+        432
+      ]
+    ],
+    "id": "requests:145b5399486b56e00250204f033441f3fdf2f3c9:src/requests/adapters.py:378",
+    "parent": "88dce9d854797c05d0ff296b70e0430535ef8aaf",
+    "repo": "requests",
+    "sha": "145b5399486b56e00250204f033441f3fdf2f3c9"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 94,
+          "line": 75,
+          "name": "_urllib3_request_context",
+          "occurrence": 1,
+          "path": "src/requests/adapters.py"
+        },
+        "calls": [
+          "src/requests/adapters.py:363"
+        ],
+        "candidates": [
+          {
+            "calls": [
+              "src/requests/adapters.py:373"
+            ],
+            "end": 104,
+            "line": 75,
+            "name": "_urllib3_request_context",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/requests/adapters.py",
+            "same_body": false,
+            "same_name": true,
+            "same_signature": false,
+            "same_slot": true,
+            "statement_similarity": 0.957
+          }
+        ],
+        "reason": "same slot",
+        "selected": {
+          "calls": [
+            "src/requests/adapters.py:373"
+          ],
+          "end": 104,
+          "line": 75,
+          "name": "_urllib3_request_context",
+          "new_slot": false,
+          "occurrence": 1,
+          "path": "src/requests/adapters.py",
+          "same_body": false,
+          "same_name": true,
+          "same_signature": false,
+          "same_slot": true,
+          "statement_similarity": 0.957
+        }
+      }
+    ],
+    "edges": [
+      [
+        "src/requests/adapters.py",
+        75,
+        "src/requests/adapters.py",
+        75
+      ]
+    ],
+    "id": "requests:eeafb6ab3a54ab01cbf864d452ea30f5fdb67ce8:src/requests/adapters.py:75",
+    "parent": "a58d7f2ffb4d00b46dca2d70a3932a0b37e22fac",
+    "repo": "requests",
+    "sha": "eeafb6ab3a54ab01cbf864d452ea30f5fdb67ce8"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 134,
+          "line": 90,
+          "name": "_urllib3_request_context",
+          "occurrence": 1,
+          "path": "src/requests/adapters.py"
+        },
+        "calls": [
+          "src/requests/adapters.py:444"
+        ],
+        "candidates": [
+          {
+            "calls": [
+              "src/requests/adapters.py:421"
+            ],
+            "end": 110,
+            "line": 76,
+            "name": "_urllib3_request_context",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/requests/adapters.py",
+            "same_body": false,
+            "same_name": true,
+            "same_signature": true,
+            "same_slot": true,
+            "statement_similarity": 0.8
+          }
+        ],
+        "reason": "same slot",
+        "selected": {
+          "calls": [
+            "src/requests/adapters.py:421"
+          ],
+          "end": 110,
+          "line": 76,
+          "name": "_urllib3_request_context",
+          "new_slot": false,
+          "occurrence": 1,
+          "path": "src/requests/adapters.py",
+          "same_body": false,
+          "same_name": true,
+          "same_signature": true,
+          "same_slot": true,
+          "statement_similarity": 0.8
+        }
+      }
+    ],
+    "edges": [
+      [
+        "src/requests/adapters.py",
+        90,
+        "src/requests/adapters.py",
+        76
+      ]
+    ],
+    "id": "requests:90fee0876aea97c639b3bf698d83a12876d2f160:src/requests/adapters.py:90",
+    "parent": "8ff173b186f135670879db9fbe1e68a6b5209c89",
+    "repo": "requests",
+    "sha": "90fee0876aea97c639b3bf698d83a12876d2f160"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 104,
+          "line": 75,
+          "name": "_urllib3_request_context",
+          "occurrence": 1,
+          "path": "src/requests/adapters.py"
+        },
+        "calls": [
+          "src/requests/adapters.py:373"
+        ],
+        "candidates": [
+          {
+            "calls": [
+              "src/requests/adapters.py:383"
+            ],
+            "end": 115,
+            "line": 81,
+            "name": "_urllib3_request_context",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/requests/adapters.py",
+            "same_body": false,
+            "same_name": true,
+            "same_signature": true,
+            "same_slot": true,
+            "statement_similarity": 0.87
+          }
+        ],
+        "reason": "same slot",
+        "selected": {
+          "calls": [
+            "src/requests/adapters.py:383"
+          ],
+          "end": 115,
+          "line": 81,
+          "name": "_urllib3_request_context",
+          "new_slot": false,
+          "occurrence": 1,
+          "path": "src/requests/adapters.py",
+          "same_body": false,
+          "same_name": true,
+          "same_signature": true,
+          "same_slot": true,
+          "statement_similarity": 0.87
+        }
+      }
+    ],
+    "edges": [
+      [
+        "src/requests/adapters.py",
+        75,
+        "src/requests/adapters.py",
+        81
+      ]
+    ],
+    "id": "requests:9a40d1277807f0a4f26c9a37eea8ec90faa8aadc:src/requests/adapters.py:75",
+    "parent": "0c030f78d24f29a459dbf39b28b4cc765e2153d7",
+    "repo": "requests",
+    "sha": "9a40d1277807f0a4f26c9a37eea8ec90faa8aadc"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 255,
+          "line": 207,
+          "name": "get_netrc_auth",
+          "occurrence": 1,
+          "path": "src/requests/utils.py"
+        },
+        "calls": [
+          "src/requests/sessions.py:298",
+          "src/requests/sessions.py:481"
+        ],
+        "candidates": [
+          {
+            "calls": [
+              "src/requests/sessions.py:298",
+              "src/requests/sessions.py:481"
+            ],
+            "end": 248,
+            "line": 207,
+            "name": "get_netrc_auth",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/requests/utils.py",
+            "same_body": false,
+            "same_name": true,
+            "same_signature": true,
+            "same_slot": true,
+            "statement_similarity": 0.667
+          }
+        ],
+        "reason": "same slot",
+        "selected": {
+          "calls": [
+            "src/requests/sessions.py:298",
+            "src/requests/sessions.py:481"
+          ],
+          "end": 248,
+          "line": 207,
+          "name": "get_netrc_auth",
+          "new_slot": false,
+          "occurrence": 1,
+          "path": "src/requests/utils.py",
+          "same_body": false,
+          "same_name": true,
+          "same_signature": true,
+          "same_slot": true,
+          "statement_similarity": 0.667
+        }
+      }
+    ],
+    "edges": [
+      [
+        "src/requests/utils.py",
+        207,
+        "src/requests/utils.py",
+        207
+      ]
+    ],
+    "id": "requests:5b4b64c3467fd7a3c03f91ee641aaa348b6bed3b:src/requests/utils.py:207",
+    "parent": "7bc45877a86192af77645e156eb3744f95b47dae",
+    "repo": "requests",
+    "sha": "5b4b64c3467fd7a3c03f91ee641aaa348b6bed3b"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 584,
+          "line": 436,
+          "name": "HTTPAdapter.send",
+          "occurrence": 1,
+          "path": "requests/adapters.py"
+        },
+        "calls": [
+          "requests/adapters.py:524",
+          "requests/adapters.py:525",
+          "requests/adapters.py:526",
+          "requests/adapters.py:527",
+          "requests/adapters.py:528",
+          "requests/auth.py:277",
+          "requests/sessions.py:266",
+          "requests/sessions.py:587",
+          "requests/sessions.py:701"
+        ],
+        "candidates": [
+          {
+            "calls": [
+              "requests/auth.py:277",
+              "requests/sessions.py:266",
+              "requests/sessions.py:587",
+              "requests/sessions.py:701"
+            ],
+            "end": 539,
+            "line": 435,
+            "name": "HTTPAdapter.send",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "requests/adapters.py",
+            "same_body": false,
+            "same_name": true,
+            "same_signature": true,
+            "same_slot": true,
+            "statement_similarity": 0.875
+          }
+        ],
+        "reason": "same slot",
+        "selected": {
+          "calls": [
+            "requests/auth.py:277",
+            "requests/sessions.py:266",
+            "requests/sessions.py:587",
+            "requests/sessions.py:701"
+          ],
+          "end": 539,
+          "line": 435,
+          "name": "HTTPAdapter.send",
+          "new_slot": false,
+          "occurrence": 1,
+          "path": "requests/adapters.py",
+          "same_body": false,
+          "same_name": true,
+          "same_signature": true,
+          "same_slot": true,
+          "statement_similarity": 0.875
+        }
+      }
+    ],
+    "edges": [
+      [
+        "requests/adapters.py",
+        436,
+        "requests/adapters.py",
+        435
+      ]
+    ],
+    "id": "requests:26bea1e498d6e234fbc9ce8e07c0389bac73810b:requests/adapters.py:436",
+    "parent": "7f694b79e114c06fac5ec06019cada5a61e5570f",
+    "repo": "requests",
+    "sha": "26bea1e498d6e234fbc9ce8e07c0389bac73810b"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 407,
+          "line": 273,
+          "name": "Blueprint.register",
+          "occurrence": 1,
+          "path": "src/flask/blueprints.py"
+        },
+        "calls": [
+          "src/flask/app.py:978",
+          "src/flask/blueprints.py:407",
+          "src/flask/json/tag.py:253"
+        ],
+        "candidates": [
+          {
+            "calls": [
+              "src/flask/json/tag.py:253",
+              "src/flask/sansio/app.py:597",
+              "src/flask/sansio/blueprints.py:377"
+            ],
+            "end": 377,
+            "line": 273,
+            "name": "Blueprint.register",
+            "new_slot": true,
+            "occurrence": 1,
+            "path": "src/flask/sansio/blueprints.py",
+            "same_body": false,
+            "same_name": true,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 0.933
+          }
+        ],
+        "reason": "name and context",
+        "selected": {
+          "calls": [
+            "src/flask/json/tag.py:253",
+            "src/flask/sansio/app.py:597",
+            "src/flask/sansio/blueprints.py:377"
+          ],
+          "end": 377,
+          "line": 273,
+          "name": "Blueprint.register",
+          "new_slot": true,
+          "occurrence": 1,
+          "path": "src/flask/sansio/blueprints.py",
+          "same_body": false,
+          "same_name": true,
+          "same_signature": false,
+          "same_slot": false,
+          "statement_similarity": 0.933
+        }
+      }
+    ],
+    "edges": [
+      [
+        "src/flask/blueprints.py",
+        273,
+        "src/flask/sansio/blueprints.py",
+        273
+      ]
+    ],
+    "id": "flask:1d8b53f782570b56296d7682cbbf104b6737e805:src/flask/blueprints.py:273",
+    "parent": "0e0e8ddcdc2bd572cdecd371bc0f309ac62ee9c4",
+    "repo": "flask",
+    "sha": "1d8b53f782570b56296d7682cbbf104b6737e805"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 502,
+          "line": 500,
+          "name": "Blueprint.app_template_test",
+          "occurrence": 2,
+          "path": "src/flask/sansio/blueprints.py"
+        },
+        "calls": [],
+        "candidates": [
+          {
+            "calls": [
+              "src/flask/cli.py:349",
+              "src/flask/cli.py:353"
+            ],
+            "end": 232,
+            "line": 230,
+            "name": "locate_app",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/flask/cli.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/flask/cli.py:349",
+              "src/flask/cli.py:353"
+            ],
+            "end": 238,
+            "line": 236,
+            "name": "locate_app",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/flask/cli.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [],
+            "end": 30,
+            "line": 30,
+            "name": "ConfigAttribute.__get__",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/flask/config.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [],
+            "end": 33,
+            "line": 33,
+            "name": "ConfigAttribute.__get__",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/flask/config.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/flask/cli.py:631",
+              "src/flask/helpers.py:335",
+              "src/flask/helpers.py:387",
+              "src/flask/templating.py:148",
+              "src/flask/templating.py:160",
+              "src/flask/templating.py:196",
+              "src/flask/templating.py:211"
+            ],
+            "end": 18,
+            "line": 18,
+            "name": "ProxyMixin._get_current_object",
+            "new_slot": true,
+            "occurrence": 1,
+            "path": "src/flask/globals.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/flask/helpers.py:109",
+              "src/flask/templating.py:179"
+            ],
+            "end": 53,
+            "line": 51,
+            "name": "stream_with_context",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/flask/helpers.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/flask/helpers.py:109",
+              "src/flask/templating.py:179"
+            ],
+            "end": 59,
+            "line": 57,
+            "name": "stream_with_context",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/flask/helpers.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [],
+            "end": 661,
+            "line": 661,
+            "name": "App.template_filter",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/flask/sansio/app.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [],
+            "end": 665,
+            "line": 663,
+            "name": "App.template_filter",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/flask/sansio/app.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": true,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [],
+            "end": 770,
+            "line": 770,
+            "name": "App.template_global",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/flask/sansio/app.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [],
+            "end": 774,
+            "line": 772,
+            "name": "App.template_global",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/flask/sansio/app.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": true,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [],
+            "end": 711,
+            "line": 711,
+            "name": "App.template_test",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/flask/sansio/app.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [],
+            "end": 715,
+            "line": 713,
+            "name": "App.template_test",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/flask/sansio/app.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": true,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [],
+            "end": 444,
+            "line": 444,
+            "name": "Blueprint.app_template_filter",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/flask/sansio/blueprints.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [],
+            "end": 448,
+            "line": 446,
+            "name": "Blueprint.app_template_filter",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/flask/sansio/blueprints.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": true,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [],
+            "end": 556,
+            "line": 556,
+            "name": "Blueprint.app_template_global",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/flask/sansio/blueprints.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [],
+            "end": 560,
+            "line": 558,
+            "name": "Blueprint.app_template_global",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/flask/sansio/blueprints.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": true,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [],
+            "end": 498,
+            "line": 498,
+            "name": "Blueprint.app_template_test",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/flask/sansio/blueprints.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [],
+            "end": 502,
+            "line": 500,
+            "name": "Blueprint.app_template_test",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/flask/sansio/blueprints.py",
+            "same_body": true,
+            "same_name": true,
+            "same_signature": true,
+            "same_slot": true,
+            "statement_similarity": 1.0
+          }
+        ],
+        "reason": "same slot",
+        "selected": {
+          "calls": [],
+          "end": 502,
+          "line": 500,
+          "name": "Blueprint.app_template_test",
+          "new_slot": false,
+          "occurrence": 2,
+          "path": "src/flask/sansio/blueprints.py",
+          "same_body": true,
+          "same_name": true,
+          "same_signature": true,
+          "same_slot": true,
+          "statement_similarity": 1.0
+        }
+      }
+    ],
+    "edges": [
+      [
+        "src/flask/sansio/blueprints.py",
+        500,
+        "src/flask/sansio/blueprints.py",
+        500
+      ]
+    ],
+    "id": "flask:adf363679da2d9a5ddc564bb2da563c7ca083916:src/flask/sansio/blueprints.py:500",
+    "parent": "330123258e8c3dc391cbe55ab1ed94891ca83af3",
+    "repo": "flask",
+    "sha": "adf363679da2d9a5ddc564bb2da563c7ca083916"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 33,
+          "line": 23,
+          "name": "_FakeStack.top",
+          "occurrence": 1,
+          "path": "src/flask/globals.py"
+        },
+        "calls": [],
+        "candidates": [],
+        "reason": "no compatible replacement",
+        "selected": null
+      }
+    ],
+    "edges": [],
+    "id": "flask:0e0e8ddcdc2bd572cdecd371bc0f309ac62ee9c4:src/flask/globals.py:23",
+    "parent": "6a12b191f7058a179237b4b3dfc146e559777d9b",
+    "repo": "flask",
+    "sha": "0e0e8ddcdc2bd572cdecd371bc0f309ac62ee9c4"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 715,
+          "line": 709,
+          "name": "_path_is_relative_to",
+          "occurrence": 1,
+          "path": "src/flask/sansio/scaffold.py"
+        },
+        "calls": [
+          "src/flask/sansio/scaffold.py:748",
+          "src/flask/sansio/scaffold.py:780"
+        ],
+        "candidates": [],
+        "reason": "no compatible replacement",
+        "selected": null
+      }
+    ],
+    "edges": [],
+    "id": "flask:99ce7ed0e40686ec2583f90bd1cca37a207b4ea7:src/flask/sansio/scaffold.py:709",
+    "parent": "e8b91cd38aadafdf733558bbcea4810fa65bb849",
+    "repo": "flask",
+    "sha": "99ce7ed0e40686ec2583f90bd1cca37a207b4ea7"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 253,
+          "line": 217,
+          "name": "load",
+          "occurrence": 1,
+          "path": "src/flask/json/__init__.py"
+        },
+        "calls": [
+          "src/flask/cli.py:560",
+          "src/flask/config.py:265",
+          "src/flask/json/__init__.py:251",
+          "src/flask/json/__init__.py:253"
+        ],
+        "candidates": [
+          {
+            "calls": [
+              "src/flask/cli.py:560",
+              "src/flask/config.py:265",
+              "src/flask/json/__init__.py:133",
+              "src/flask/json/__init__.py:135"
+            ],
+            "end": 135,
+            "line": 108,
+            "name": "load",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/flask/json/__init__.py",
+            "same_body": false,
+            "same_name": true,
+            "same_signature": false,
+            "same_slot": true,
+            "statement_similarity": 0.4
+          }
+        ],
+        "reason": "same slot",
+        "selected": {
+          "calls": [
+            "src/flask/cli.py:560",
+            "src/flask/config.py:265",
+            "src/flask/json/__init__.py:133",
+            "src/flask/json/__init__.py:135"
+          ],
+          "end": 135,
+          "line": 108,
+          "name": "load",
+          "new_slot": false,
+          "occurrence": 1,
+          "path": "src/flask/json/__init__.py",
+          "same_body": false,
+          "same_name": true,
+          "same_signature": false,
+          "same_slot": true,
+          "statement_similarity": 0.4
+        }
+      }
+    ],
+    "edges": [
+      [
+        "src/flask/json/__init__.py",
+        217,
+        "src/flask/json/__init__.py",
+        108
+      ]
+    ],
+    "id": "flask:1ee22e1736ffd12c2222cd6215ed04ec1592adaa:src/flask/json/__init__.py:217",
+    "parent": "604de4b1dc0729233704a08c32612c6f1221cccb",
+    "repo": "flask",
+    "sha": "1ee22e1736ffd12c2222cd6215ed04ec1592adaa"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 523,
+          "line": 400,
+          "name": "send_file",
+          "occurrence": 1,
+          "path": "src/flask/helpers.py"
+        },
+        "calls": [
+          "src/flask/helpers.py:511"
+        ],
+        "candidates": [
+          {
+            "calls": [
+              "src/flask/helpers.py:518"
+            ],
+            "end": 530,
+            "line": 407,
+            "name": "send_file",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/flask/helpers.py",
+            "same_body": true,
+            "same_name": true,
+            "same_signature": false,
+            "same_slot": true,
+            "statement_similarity": 1.0
+          }
+        ],
+        "reason": "same slot",
+        "selected": {
+          "calls": [
+            "src/flask/helpers.py:518"
+          ],
+          "end": 530,
+          "line": 407,
+          "name": "send_file",
+          "new_slot": false,
+          "occurrence": 1,
+          "path": "src/flask/helpers.py",
+          "same_body": true,
+          "same_name": true,
+          "same_signature": false,
+          "same_slot": true,
+          "statement_similarity": 1.0
+        }
+      }
+    ],
+    "edges": [
+      [
+        "src/flask/helpers.py",
+        400,
+        "src/flask/helpers.py",
+        407
+      ]
+    ],
+    "id": "flask:330123258e8c3dc391cbe55ab1ed94891ca83af3:src/flask/helpers.py:400",
+    "parent": "ed1c9e953e2d67c0994e32e6c8d878291e36d4f7",
+    "repo": "flask",
+    "sha": "330123258e8c3dc391cbe55ab1ed94891ca83af3"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 263,
+          "line": 247,
+          "name": "AppContext.pop",
+          "occurrence": 1,
+          "path": "src/flask/ctx.py"
+        },
+        "calls": [
+          "src/flask/app.py:1031",
+          "src/flask/app.py:2223",
+          "src/flask/blueprints.py:106",
+          "src/flask/cli.py:375",
+          "src/flask/cli.py:519",
+          "src/flask/ctx.py:256",
+          "src/flask/ctx.py:275",
+          "src/flask/ctx.py:406",
+          "src/flask/ctx.py:415",
+          "src/flask/ctx.py:432",
+          "src/flask/ctx.py:84",
+          "src/flask/ctx.py:86",
+          "src/flask/helpers.py:372",
+          "src/flask/scaffold.py:433",
+          "src/flask/testing.py:236"
+        ],
+        "candidates": [
+          {
+            "calls": [
+              "src/flask/app.py:1033",
+              "src/flask/app.py:2221",
+              "src/flask/blueprints.py:108",
+              "src/flask/cli.py:375",
+              "src/flask/cli.py:519",
+              "src/flask/ctx.py:258",
+              "src/flask/ctx.py:277",
+              "src/flask/ctx.py:408",
+              "src/flask/ctx.py:417",
+              "src/flask/ctx.py:434",
+              "src/flask/ctx.py:86",
+              "src/flask/ctx.py:88",
+              "src/flask/helpers.py:372",
+              "src/flask/scaffold.py:435",
+              "src/flask/testing.py:238"
+            ],
+            "end": 265,
+            "line": 249,
+            "name": "AppContext.pop",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/flask/ctx.py",
+            "same_body": true,
+            "same_name": true,
+            "same_signature": false,
+            "same_slot": true,
+            "statement_similarity": 1.0
+          }
+        ],
+        "reason": "same slot",
+        "selected": {
+          "calls": [
+            "src/flask/app.py:1033",
+            "src/flask/app.py:2221",
+            "src/flask/blueprints.py:108",
+            "src/flask/cli.py:375",
+            "src/flask/cli.py:519",
+            "src/flask/ctx.py:258",
+            "src/flask/ctx.py:277",
+            "src/flask/ctx.py:408",
+            "src/flask/ctx.py:417",
+            "src/flask/ctx.py:434",
+            "src/flask/ctx.py:86",
+            "src/flask/ctx.py:88",
+            "src/flask/helpers.py:372",
+            "src/flask/scaffold.py:435",
+            "src/flask/testing.py:238"
+          ],
+          "end": 265,
+          "line": 249,
+          "name": "AppContext.pop",
+          "new_slot": false,
+          "occurrence": 1,
+          "path": "src/flask/ctx.py",
+          "same_body": true,
+          "same_name": true,
+          "same_signature": false,
+          "same_slot": true,
+          "statement_similarity": 1.0
+        }
+      }
+    ],
+    "edges": [
+      [
+        "src/flask/ctx.py",
+        247,
+        "src/flask/ctx.py",
+        249
+      ]
+    ],
+    "id": "flask:a4ea5df5d565128118b6ceaaf372233eef23e238:src/flask/ctx.py:247",
+    "parent": "cfa863c357c4a40cfc11fe1b9a4f36d8e75cf52f",
+    "repo": "flask",
+    "sha": "a4ea5df5d565128118b6ceaaf372233eef23e238"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 129,
+          "line": 104,
+          "name": "Blueprint.open_resource",
+          "occurrence": 1,
+          "path": "src/flask/blueprints.py"
+        },
+        "calls": [],
+        "candidates": [
+          {
+            "calls": [],
+            "end": 128,
+            "line": 104,
+            "name": "Blueprint.open_resource",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/flask/blueprints.py",
+            "same_body": false,
+            "same_name": true,
+            "same_signature": false,
+            "same_slot": true,
+            "statement_similarity": 0.333
+          }
+        ],
+        "reason": "same slot",
+        "selected": {
+          "calls": [],
+          "end": 128,
+          "line": 104,
+          "name": "Blueprint.open_resource",
+          "new_slot": false,
+          "occurrence": 1,
+          "path": "src/flask/blueprints.py",
+          "same_body": false,
+          "same_name": true,
+          "same_signature": false,
+          "same_slot": true,
+          "statement_similarity": 0.333
+        }
+      }
+    ],
+    "edges": [
+      [
+        "src/flask/blueprints.py",
+        104,
+        "src/flask/blueprints.py",
+        104
+      ]
+    ],
+    "id": "flask:a8956feba1e40105e7bc78fa62ce36c58d1c91e1:src/flask/blueprints.py:104",
+    "parent": "66af0e55ef6631d05c691707da19d0f1c46921ea",
+    "repo": "flask",
+    "sha": "a8956feba1e40105e7bc78fa62ce36c58d1c91e1"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 331,
+          "line": 292,
+          "name": "ScriptInfo.load_app",
+          "occurrence": 1,
+          "path": "src/flask/cli.py"
+        },
+        "calls": [
+          "src/flask/cli.py:354",
+          "src/flask/cli.py:578",
+          "src/flask/cli.py:600",
+          "src/flask/cli.py:897"
+        ],
+        "candidates": [
+          {
+            "calls": [
+              "src/flask/cli.py:354",
+              "src/flask/cli.py:578",
+              "src/flask/cli.py:600",
+              "src/flask/cli.py:897"
+            ],
+            "end": 331,
+            "line": 292,
+            "name": "ScriptInfo.load_app",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/flask/cli.py",
+            "same_body": false,
+            "same_name": true,
+            "same_signature": true,
+            "same_slot": true,
+            "statement_similarity": 0.833
+          }
+        ],
+        "reason": "same slot",
+        "selected": {
+          "calls": [
+            "src/flask/cli.py:354",
+            "src/flask/cli.py:578",
+            "src/flask/cli.py:600",
+            "src/flask/cli.py:897"
+          ],
+          "end": 331,
+          "line": 292,
+          "name": "ScriptInfo.load_app",
+          "new_slot": false,
+          "occurrence": 1,
+          "path": "src/flask/cli.py",
+          "same_body": false,
+          "same_name": true,
+          "same_signature": true,
+          "same_slot": true,
+          "statement_similarity": 0.833
+        }
+      }
+    ],
+    "edges": [
+      [
+        "src/flask/cli.py",
+        292,
+        "src/flask/cli.py",
+        292
+      ]
+    ],
+    "id": "flask:3237fff4b86227a84913d3885b600738bb9479a0:src/flask/cli.py:292",
+    "parent": "80ae10f402facf375be30eb62fdaf0d34d57a66d",
+    "repo": "flask",
+    "sha": "3237fff4b86227a84913d3885b600738bb9479a0"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 76,
+          "line": 71,
+          "name": "SecureCookieSession.__init__",
+          "occurrence": 1,
+          "path": "src/flask/sessions.py"
+        },
+        "calls": [
+          "src/flask/app.py:228",
+          "src/flask/cli.py:535",
+          "src/flask/config.py:78",
+          "src/flask/debughelpers.py:70",
+          "src/flask/sansio/app.py:294",
+          "src/flask/sansio/blueprints.py:187",
+          "src/flask/sessions.py:76",
+          "src/flask/templating.py:48",
+          "src/flask/testing.py:125",
+          "src/flask/testing.py:270",
+          "src/flask/testing.py:85"
+        ],
+        "candidates": [
+          {
+            "calls": [
+              "src/flask/app.py:231",
+              "src/flask/cli.py:569",
+              "src/flask/config.py:101",
+              "src/flask/debughelpers.py:78",
+              "src/flask/sansio/app.py:295",
+              "src/flask/sansio/blueprints.py:187",
+              "src/flask/sessions.py:80",
+              "src/flask/templating.py:48",
+              "src/flask/testing.py:126",
+              "src/flask/testing.py:273",
+              "src/flask/testing.py:86"
+            ],
+            "end": 80,
+            "line": 75,
+            "name": "SecureCookieSession.__init__",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/flask/sessions.py",
+            "same_body": false,
+            "same_name": true,
+            "same_signature": true,
+            "same_slot": true,
+            "statement_similarity": 0.5
+          }
+        ],
+        "reason": "same slot",
+        "selected": {
+          "calls": [
+            "src/flask/app.py:231",
+            "src/flask/cli.py:569",
+            "src/flask/config.py:101",
+            "src/flask/debughelpers.py:78",
+            "src/flask/sansio/app.py:295",
+            "src/flask/sansio/blueprints.py:187",
+            "src/flask/sessions.py:80",
+            "src/flask/templating.py:48",
+            "src/flask/testing.py:126",
+            "src/flask/testing.py:273",
+            "src/flask/testing.py:86"
+          ],
+          "end": 80,
+          "line": 75,
+          "name": "SecureCookieSession.__init__",
+          "new_slot": false,
+          "occurrence": 1,
+          "path": "src/flask/sessions.py",
+          "same_body": false,
+          "same_name": true,
+          "same_signature": true,
+          "same_slot": true,
+          "statement_similarity": 0.5
+        }
+      }
+    ],
+    "edges": [
+      [
+        "src/flask/sessions.py",
+        71,
+        "src/flask/sessions.py",
+        75
+      ]
+    ],
+    "id": "flask:4df377cfbfc1d15e962a61c18920b22aebc9aa41:src/flask/sessions.py:71",
+    "parent": "7b5e176d1ab23e183d0403573358299ed6562dce",
+    "repo": "flask",
+    "sha": "4df377cfbfc1d15e962a61c18920b22aebc9aa41"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 1008,
+          "line": 1000,
+          "name": "BaseCommand.main",
+          "occurrence": 2,
+          "path": "src/click/core.py"
+        },
+        "calls": [
+          "src/click/core.py:1157",
+          "src/click/testing.py:408"
+        ],
+        "candidates": [
+          {
+            "calls": [
+              "src/click/core.py:1389",
+              "src/click/testing.py:408"
+            ],
+            "end": 1229,
+            "line": 1221,
+            "name": "Command.main",
+            "new_slot": true,
+            "occurrence": 1,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1389",
+              "src/click/testing.py:408"
+            ],
+            "end": 1240,
+            "line": 1232,
+            "name": "Command.main",
+            "new_slot": true,
+            "occurrence": 2,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": true,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1171",
+              "src/click/core.py:1310",
+              "src/click/core.py:1751",
+              "src/click/core.py:1760",
+              "src/click/core.py:1779",
+              "src/click/core.py:1782",
+              "src/click/core.py:1791",
+              "src/click/core.py:1813",
+              "src/click/core.py:800",
+              "src/click/decorators.py:117",
+              "src/click/decorators.py:91"
+            ],
+            "end": 717,
+            "line": 711,
+            "name": "Context.invoke",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1171",
+              "src/click/core.py:1310",
+              "src/click/core.py:1751",
+              "src/click/core.py:1760",
+              "src/click/core.py:1779",
+              "src/click/core.py:1782",
+              "src/click/core.py:1791",
+              "src/click/core.py:1813",
+              "src/click/core.py:800",
+              "src/click/decorators.py:117",
+              "src/click/decorators.py:91"
+            ],
+            "end": 726,
+            "line": 720,
+            "name": "Context.invoke",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:2186",
+              "src/click/core.py:2210"
+            ],
+            "end": 646,
+            "line": 643,
+            "name": "Context.lookup_default",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:2186",
+              "src/click/core.py:2210"
+            ],
+            "end": 652,
+            "line": 649,
+            "name": "Context.lookup_default",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1578",
+              "src/click/decorators.py:307",
+              "src/click/decorators.py:309"
+            ],
+            "end": 1538,
+            "line": 1537,
+            "name": "Group.command",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1578",
+              "src/click/decorators.py:307",
+              "src/click/decorators.py:309"
+            ],
+            "end": 1544,
+            "line": 1541,
+            "name": "Group.command",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1632"
+            ],
+            "end": 1589,
+            "line": 1588,
+            "name": "Group.group",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1632"
+            ],
+            "end": 1595,
+            "line": 1592,
+            "name": "Group.group",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:2214",
+              "src/click/core.py:2711",
+              "src/click/core.py:2792",
+              "src/click/core.py:2803",
+              "src/click/core.py:768"
+            ],
+            "end": 2770,
+            "line": 2767,
+            "name": "Option.get_default",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:2214",
+              "src/click/core.py:2711",
+              "src/click/core.py:2792",
+              "src/click/core.py:2803",
+              "src/click/core.py:768"
+            ],
+            "end": 2776,
+            "line": 2773,
+            "name": "Option.get_default",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:2214",
+              "src/click/core.py:2711",
+              "src/click/core.py:2792",
+              "src/click/core.py:2803",
+              "src/click/core.py:768"
+            ],
+            "end": 2155,
+            "line": 2152,
+            "name": "Parameter.get_default",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:2214",
+              "src/click/core.py:2711",
+              "src/click/core.py:2792",
+              "src/click/core.py:2803",
+              "src/click/core.py:768"
+            ],
+            "end": 2161,
+            "line": 2158,
+            "name": "Parameter.get_default",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1578",
+              "src/click/decorators.py:307",
+              "src/click/decorators.py:309"
+            ],
+            "end": 137,
+            "line": 136,
+            "name": "command",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/decorators.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1578",
+              "src/click/decorators.py:307",
+              "src/click/decorators.py:309"
+            ],
+            "end": 148,
+            "line": 143,
+            "name": "command",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/decorators.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1578",
+              "src/click/decorators.py:307",
+              "src/click/decorators.py:309"
+            ],
+            "end": 159,
+            "line": 153,
+            "name": "command",
+            "new_slot": false,
+            "occurrence": 3,
+            "path": "src/click/decorators.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1578",
+              "src/click/decorators.py:307",
+              "src/click/decorators.py:309"
+            ],
+            "end": 167,
+            "line": 164,
+            "name": "command",
+            "new_slot": false,
+            "occurrence": 4,
+            "path": "src/click/decorators.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1632"
+            ],
+            "end": 258,
+            "line": 257,
+            "name": "group",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/decorators.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1632"
+            ],
+            "end": 269,
+            "line": 264,
+            "name": "group",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/decorators.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1632"
+            ],
+            "end": 280,
+            "line": 274,
+            "name": "group",
+            "new_slot": false,
+            "occurrence": 3,
+            "path": "src/click/decorators.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1632"
+            ],
+            "end": 288,
+            "line": 285,
+            "name": "group",
+            "new_slot": false,
+            "occurrence": 4,
+            "path": "src/click/decorators.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/decorators.py:115",
+              "src/click/decorators.py:32",
+              "src/click/decorators.py:44",
+              "src/click/decorators.py:76",
+              "src/click/globals.py:63"
+            ],
+            "end": 13,
+            "line": 12,
+            "name": "get_current_context",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/globals.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/decorators.py:115",
+              "src/click/decorators.py:32",
+              "src/click/decorators.py:44",
+              "src/click/decorators.py:76",
+              "src/click/globals.py:63"
+            ],
+            "end": 18,
+            "line": 17,
+            "name": "get_current_context",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/globals.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          }
+        ],
+        "reason": "unique body and signature",
+        "selected": {
+          "calls": [
+            "src/click/core.py:1389",
+            "src/click/testing.py:408"
+          ],
+          "end": 1240,
+          "line": 1232,
+          "name": "Command.main",
+          "new_slot": true,
+          "occurrence": 2,
+          "path": "src/click/core.py",
+          "same_body": true,
+          "same_name": false,
+          "same_signature": true,
+          "same_slot": false,
+          "statement_similarity": 1.0
+        }
+      }
+    ],
+    "edges": [
+      [
+        "src/click/core.py",
+        1000,
+        "src/click/core.py",
+        1232
+      ]
+    ],
+    "id": "click:edcd2dc240f7f97ca5ef5b3c1f43c34234e2fee3:src/click/core.py:1000",
+    "parent": "f5e47a6fc29c515c5c23bab297e1454c054844cb",
+    "repo": "click",
+    "sha": "edcd2dc240f7f97ca5ef5b3c1f43c34234e2fee3"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 156,
+          "line": 125,
+          "name": "split_arg_string",
+          "occurrence": 1,
+          "path": "src/click/parser.py"
+        },
+        "calls": [
+          "src/click/shell_completion.py:335",
+          "src/click/shell_completion.py:357",
+          "src/click/shell_completion.py:379"
+        ],
+        "candidates": [
+          {
+            "calls": [
+              "src/click/shell_completion.py:334",
+              "src/click/shell_completion.py:356",
+              "src/click/shell_completion.py:378"
+            ],
+            "end": 470,
+            "line": 436,
+            "name": "split_arg_string",
+            "new_slot": true,
+            "occurrence": 1,
+            "path": "src/click/shell_completion.py",
+            "same_body": true,
+            "same_name": true,
+            "same_signature": true,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          }
+        ],
+        "reason": "unique body and signature",
+        "selected": {
+          "calls": [
+            "src/click/shell_completion.py:334",
+            "src/click/shell_completion.py:356",
+            "src/click/shell_completion.py:378"
+          ],
+          "end": 470,
+          "line": 436,
+          "name": "split_arg_string",
+          "new_slot": true,
+          "occurrence": 1,
+          "path": "src/click/shell_completion.py",
+          "same_body": true,
+          "same_name": true,
+          "same_signature": true,
+          "same_slot": false,
+          "statement_similarity": 1.0
+        }
+      }
+    ],
+    "edges": [
+      [
+        "src/click/parser.py",
+        125,
+        "src/click/shell_completion.py",
+        436
+      ]
+    ],
+    "id": "click:988c683963b14ced1b32a8cda9f9b466c32d9df1:src/click/parser.py:125",
+    "parent": "edcd2dc240f7f97ca5ef5b3c1f43c34234e2fee3",
+    "repo": "click",
+    "sha": "988c683963b14ced1b32a8cda9f9b466c32d9df1"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 554,
+          "line": 550,
+          "name": "HelpOption.show_help",
+          "occurrence": 1,
+          "path": "src/click/decorators.py"
+        },
+        "calls": [],
+        "candidates": [
+          {
+            "calls": [],
+            "end": 540,
+            "line": 536,
+            "name": "help_option.show_help",
+            "new_slot": true,
+            "occurrence": 1,
+            "path": "src/click/decorators.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": true,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          }
+        ],
+        "reason": "unique body and signature",
+        "selected": {
+          "calls": [],
+          "end": 540,
+          "line": 536,
+          "name": "help_option.show_help",
+          "new_slot": true,
+          "occurrence": 1,
+          "path": "src/click/decorators.py",
+          "same_body": true,
+          "same_name": false,
+          "same_signature": true,
+          "same_slot": false,
+          "statement_similarity": 1.0
+        }
+      }
+    ],
+    "edges": [
+      [
+        "src/click/decorators.py",
+        550,
+        "src/click/decorators.py",
+        536
+      ]
+    ],
+    "id": "click:c9f7d9d8a02f0cf9b24db6210b083e687a5cf020:src/click/decorators.py:550",
+    "parent": "0bf333e1b77b4ae0e85d387531b38930fc657f12",
+    "repo": "click",
+    "sha": "c9f7d9d8a02f0cf9b24db6210b083e687a5cf020"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 2170,
+          "line": 2168,
+          "name": "Parameter.get_default",
+          "occurrence": 1,
+          "path": "src/click/core.py"
+        },
+        "calls": [
+          "src/click/core.py:2228",
+          "src/click/core.py:2756",
+          "src/click/core.py:2833",
+          "src/click/core.py:2844",
+          "src/click/core.py:776"
+        ],
+        "candidates": [
+          {
+            "calls": [
+              "src/click/core.py:1408",
+              "src/click/testing.py:474"
+            ],
+            "end": 1249,
+            "line": 1242,
+            "name": "Command.main",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1408",
+              "src/click/testing.py:474"
+            ],
+            "end": 1259,
+            "line": 1252,
+            "name": "Command.main",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1192",
+              "src/click/core.py:1329",
+              "src/click/core.py:1765",
+              "src/click/core.py:1774",
+              "src/click/core.py:1793",
+              "src/click/core.py:1796",
+              "src/click/core.py:1805",
+              "src/click/core.py:1827",
+              "src/click/core.py:806",
+              "src/click/decorators.py:120",
+              "src/click/decorators.py:94"
+            ],
+            "end": 736,
+            "line": 734,
+            "name": "Context.invoke",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1192",
+              "src/click/core.py:1329",
+              "src/click/core.py:1765",
+              "src/click/core.py:1774",
+              "src/click/core.py:1793",
+              "src/click/core.py:1796",
+              "src/click/core.py:1805",
+              "src/click/core.py:1827",
+              "src/click/core.py:806",
+              "src/click/decorators.py:120",
+              "src/click/decorators.py:94"
+            ],
+            "end": 739,
+            "line": 739,
+            "name": "Context.invoke",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:2200",
+              "src/click/core.py:2224"
+            ],
+            "end": 664,
+            "line": 662,
+            "name": "Context.lookup_default",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:2200",
+              "src/click/core.py:2224"
+            ],
+            "end": 669,
+            "line": 667,
+            "name": "Context.lookup_default",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1595",
+              "src/click/decorators.py:310",
+              "src/click/decorators.py:312"
+            ],
+            "end": 1556,
+            "line": 1556,
+            "name": "Group.command",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1595",
+              "src/click/decorators.py:310",
+              "src/click/decorators.py:312"
+            ],
+            "end": 1561,
+            "line": 1559,
+            "name": "Group.command",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1647"
+            ],
+            "end": 1605,
+            "line": 1605,
+            "name": "Group.group",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1647"
+            ],
+            "end": 1610,
+            "line": 1608,
+            "name": "Group.group",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:2228",
+              "src/click/core.py:2756",
+              "src/click/core.py:2833",
+              "src/click/core.py:2844",
+              "src/click/core.py:776"
+            ],
+            "end": 2812,
+            "line": 2810,
+            "name": "Option.get_default",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": true,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:2228",
+              "src/click/core.py:2756",
+              "src/click/core.py:2833",
+              "src/click/core.py:2844",
+              "src/click/core.py:776"
+            ],
+            "end": 2817,
+            "line": 2815,
+            "name": "Option.get_default",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:2228",
+              "src/click/core.py:2756",
+              "src/click/core.py:2833",
+              "src/click/core.py:2844",
+              "src/click/core.py:776"
+            ],
+            "end": 2170,
+            "line": 2168,
+            "name": "Parameter.get_default",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": true,
+            "same_signature": true,
+            "same_slot": true,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:2228",
+              "src/click/core.py:2756",
+              "src/click/core.py:2833",
+              "src/click/core.py:2844",
+              "src/click/core.py:776"
+            ],
+            "end": 2175,
+            "line": 2173,
+            "name": "Parameter.get_default",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1595",
+              "src/click/decorators.py:310",
+              "src/click/decorators.py:312"
+            ],
+            "end": 139,
+            "line": 139,
+            "name": "command",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/decorators.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1595",
+              "src/click/decorators.py:310",
+              "src/click/decorators.py:312"
+            ],
+            "end": 149,
+            "line": 145,
+            "name": "command",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/decorators.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1595",
+              "src/click/decorators.py:310",
+              "src/click/decorators.py:312"
+            ],
+            "end": 159,
+            "line": 154,
+            "name": "command",
+            "new_slot": false,
+            "occurrence": 3,
+            "path": "src/click/decorators.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1595",
+              "src/click/decorators.py:310",
+              "src/click/decorators.py:312"
+            ],
+            "end": 166,
+            "line": 164,
+            "name": "command",
+            "new_slot": false,
+            "occurrence": 4,
+            "path": "src/click/decorators.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1647"
+            ],
+            "end": 264,
+            "line": 264,
+            "name": "group",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/decorators.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1647"
+            ],
+            "end": 274,
+            "line": 270,
+            "name": "group",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/decorators.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1647"
+            ],
+            "end": 284,
+            "line": 279,
+            "name": "group",
+            "new_slot": false,
+            "occurrence": 3,
+            "path": "src/click/decorators.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1647"
+            ],
+            "end": 291,
+            "line": 289,
+            "name": "group",
+            "new_slot": false,
+            "occurrence": 4,
+            "path": "src/click/decorators.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/decorators.py:118",
+              "src/click/decorators.py:35",
+              "src/click/decorators.py:47",
+              "src/click/decorators.py:79",
+              "src/click/globals.py:62"
+            ],
+            "end": 13,
+            "line": 13,
+            "name": "get_current_context",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/globals.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/decorators.py:118",
+              "src/click/decorators.py:35",
+              "src/click/decorators.py:47",
+              "src/click/decorators.py:79",
+              "src/click/globals.py:62"
+            ],
+            "end": 17,
+            "line": 17,
+            "name": "get_current_context",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/globals.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/termui.py:716"
+            ],
+            "end": 653,
+            "line": 647,
+            "name": "edit",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/termui.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/termui.py:716"
+            ],
+            "end": 664,
+            "line": 657,
+            "name": "edit",
+            "new_slot": true,
+            "occurrence": 2,
+            "path": "src/click/termui.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          }
+        ],
+        "reason": "same slot",
+        "selected": {
+          "calls": [
+            "src/click/core.py:2228",
+            "src/click/core.py:2756",
+            "src/click/core.py:2833",
+            "src/click/core.py:2844",
+            "src/click/core.py:776"
+          ],
+          "end": 2170,
+          "line": 2168,
+          "name": "Parameter.get_default",
+          "new_slot": false,
+          "occurrence": 1,
+          "path": "src/click/core.py",
+          "same_body": true,
+          "same_name": true,
+          "same_signature": true,
+          "same_slot": true,
+          "statement_similarity": 1.0
+        }
+      }
+    ],
+    "edges": [
+      [
+        "src/click/core.py",
+        2168,
+        "src/click/core.py",
+        2168
+      ]
+    ],
+    "id": "click:0d69b6ce8b25fe31ea580c608adb8e45df3805bb:src/click/core.py:2168",
+    "parent": "d791537317947448a3960662d00acf160eff2602",
+    "repo": "click",
+    "sha": "0d69b6ce8b25fe31ea580c608adb8e45df3805bb"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 2913,
+          "line": 2911,
+          "name": "Option.get_default",
+          "occurrence": 1,
+          "path": "src/click/core.py"
+        },
+        "calls": [
+          "src/click/core.py:2283",
+          "src/click/core.py:2855",
+          "src/click/core.py:2934",
+          "src/click/core.py:2945",
+          "src/click/core.py:783"
+        ],
+        "candidates": [
+          {
+            "calls": [
+              "src/click/termui.py:767"
+            ],
+            "end": 616,
+            "line": 616,
+            "name": "Editor.edit",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/_termui_impl.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/termui.py:767"
+            ],
+            "end": 621,
+            "line": 621,
+            "name": "Editor.edit",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/_termui_impl.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1462",
+              "src/click/testing.py:504"
+            ],
+            "end": 1303,
+            "line": 1296,
+            "name": "Command.main",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1462",
+              "src/click/testing.py:504"
+            ],
+            "end": 1313,
+            "line": 1306,
+            "name": "Command.main",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1246",
+              "src/click/core.py:1383",
+              "src/click/core.py:1819",
+              "src/click/core.py:1828",
+              "src/click/core.py:1847",
+              "src/click/core.py:1850",
+              "src/click/core.py:1859",
+              "src/click/core.py:1881",
+              "src/click/core.py:833",
+              "src/click/decorators.py:119",
+              "src/click/decorators.py:93"
+            ],
+            "end": 763,
+            "line": 761,
+            "name": "Context.invoke",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1246",
+              "src/click/core.py:1383",
+              "src/click/core.py:1819",
+              "src/click/core.py:1828",
+              "src/click/core.py:1847",
+              "src/click/core.py:1850",
+              "src/click/core.py:1859",
+              "src/click/core.py:1881",
+              "src/click/core.py:833",
+              "src/click/decorators.py:119",
+              "src/click/decorators.py:93"
+            ],
+            "end": 766,
+            "line": 766,
+            "name": "Context.invoke",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:2258",
+              "src/click/core.py:2301"
+            ],
+            "end": 691,
+            "line": 689,
+            "name": "Context.lookup_default",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:2258",
+              "src/click/core.py:2301"
+            ],
+            "end": 696,
+            "line": 694,
+            "name": "Context.lookup_default",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1649",
+              "src/click/decorators.py:309",
+              "src/click/decorators.py:311"
+            ],
+            "end": 1610,
+            "line": 1610,
+            "name": "Group.command",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1649",
+              "src/click/decorators.py:309",
+              "src/click/decorators.py:311"
+            ],
+            "end": 1615,
+            "line": 1613,
+            "name": "Group.command",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1701"
+            ],
+            "end": 1659,
+            "line": 1659,
+            "name": "Group.group",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1701"
+            ],
+            "end": 1664,
+            "line": 1662,
+            "name": "Group.group",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:2307",
+              "src/click/core.py:2998",
+              "src/click/core.py:3065",
+              "src/click/core.py:803"
+            ],
+            "end": 2228,
+            "line": 2226,
+            "name": "Parameter.get_default",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": true,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:2307",
+              "src/click/core.py:2998",
+              "src/click/core.py:3065",
+              "src/click/core.py:803"
+            ],
+            "end": 2233,
+            "line": 2231,
+            "name": "Parameter.get_default",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/core.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1649",
+              "src/click/decorators.py:309",
+              "src/click/decorators.py:311"
+            ],
+            "end": 138,
+            "line": 138,
+            "name": "command",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/decorators.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1649",
+              "src/click/decorators.py:309",
+              "src/click/decorators.py:311"
+            ],
+            "end": 148,
+            "line": 144,
+            "name": "command",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/decorators.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1649",
+              "src/click/decorators.py:309",
+              "src/click/decorators.py:311"
+            ],
+            "end": 158,
+            "line": 153,
+            "name": "command",
+            "new_slot": false,
+            "occurrence": 3,
+            "path": "src/click/decorators.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1649",
+              "src/click/decorators.py:309",
+              "src/click/decorators.py:311"
+            ],
+            "end": 165,
+            "line": 163,
+            "name": "command",
+            "new_slot": false,
+            "occurrence": 4,
+            "path": "src/click/decorators.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1701"
+            ],
+            "end": 263,
+            "line": 263,
+            "name": "group",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/decorators.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1701"
+            ],
+            "end": 273,
+            "line": 269,
+            "name": "group",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/decorators.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1701"
+            ],
+            "end": 283,
+            "line": 278,
+            "name": "group",
+            "new_slot": false,
+            "occurrence": 3,
+            "path": "src/click/decorators.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/core.py:1701"
+            ],
+            "end": 290,
+            "line": 288,
+            "name": "group",
+            "new_slot": false,
+            "occurrence": 4,
+            "path": "src/click/decorators.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/decorators.py:117",
+              "src/click/decorators.py:34",
+              "src/click/decorators.py:46",
+              "src/click/decorators.py:78",
+              "src/click/globals.py:62"
+            ],
+            "end": 13,
+            "line": 13,
+            "name": "get_current_context",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/globals.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/decorators.py:117",
+              "src/click/decorators.py:34",
+              "src/click/decorators.py:46",
+              "src/click/decorators.py:78",
+              "src/click/globals.py:62"
+            ],
+            "end": 17,
+            "line": 17,
+            "name": "get_current_context",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/globals.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/termui.py:767"
+            ],
+            "end": 694,
+            "line": 688,
+            "name": "edit",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/termui.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/termui.py:767"
+            ],
+            "end": 704,
+            "line": 698,
+            "name": "edit",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/termui.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [
+              "src/click/termui.py:767"
+            ],
+            "end": 715,
+            "line": 708,
+            "name": "edit",
+            "new_slot": false,
+            "occurrence": 3,
+            "path": "src/click/termui.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [],
+            "end": 304,
+            "line": 288,
+            "name": "progressbar",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/termui.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          },
+          {
+            "calls": [],
+            "end": 325,
+            "line": 308,
+            "name": "progressbar",
+            "new_slot": false,
+            "occurrence": 2,
+            "path": "src/click/termui.py",
+            "same_body": true,
+            "same_name": false,
+            "same_signature": false,
+            "same_slot": false,
+            "statement_similarity": 1.0
+          }
+        ],
+        "reason": "no compatible replacement",
+        "selected": null
+      }
+    ],
+    "edges": [],
+    "id": "click:81a482fbfdd5a553cf4704f822ade04c3b102fbc:src/click/core.py:2911",
+    "parent": "23780fa3efcc471137aca7c6b4624164f760a647",
+    "repo": "click",
+    "sha": "81a482fbfdd5a553cf4704f822ade04c3b102fbc"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 545,
+          "line": 540,
+          "name": "help_option.callback",
+          "occurrence": 1,
+          "path": "src/click/decorators.py"
+        },
+        "calls": [
+          "src/click/core.py:2300",
+          "src/click/core.py:603",
+          "src/click/core.py:787"
+        ],
+        "candidates": [
+          {
+            "calls": [],
+            "end": 554,
+            "line": 550,
+            "name": "HelpOption.show_help",
+            "new_slot": true,
+            "occurrence": 1,
+            "path": "src/click/decorators.py",
+            "same_body": false,
+            "same_name": false,
+            "same_signature": true,
+            "same_slot": false,
+            "statement_similarity": 0.0
+          }
+        ],
+        "reason": "no compatible replacement",
+        "selected": null
+      }
+    ],
+    "edges": [],
+    "id": "click:d791537317947448a3960662d00acf160eff2602:src/click/decorators.py:540",
+    "parent": "0ef55fda47bb3d0dece21197d81d8d72a4250e73",
+    "repo": "click",
+    "sha": "d791537317947448a3960662d00acf160eff2602"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 196,
+          "line": 160,
+          "name": "MissingParameter.format_message",
+          "occurrence": 1,
+          "path": "src/click/exceptions.py"
+        },
+        "calls": [
+          "src/click/exceptions.py:272",
+          "src/click/exceptions.py:50",
+          "src/click/exceptions.py:89"
+        ],
+        "candidates": [
+          {
+            "calls": [
+              "src/click/exceptions.py:274",
+              "src/click/exceptions.py:50",
+              "src/click/exceptions.py:89"
+            ],
+            "end": 198,
+            "line": 160,
+            "name": "MissingParameter.format_message",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/exceptions.py",
+            "same_body": false,
+            "same_name": true,
+            "same_signature": true,
+            "same_slot": true,
+            "statement_similarity": 0.9
+          }
+        ],
+        "reason": "same slot",
+        "selected": {
+          "calls": [
+            "src/click/exceptions.py:274",
+            "src/click/exceptions.py:50",
+            "src/click/exceptions.py:89"
+          ],
+          "end": 198,
+          "line": 160,
+          "name": "MissingParameter.format_message",
+          "new_slot": false,
+          "occurrence": 1,
+          "path": "src/click/exceptions.py",
+          "same_body": false,
+          "same_name": true,
+          "same_signature": true,
+          "same_slot": true,
+          "statement_similarity": 0.9
+        }
+      }
+    ],
+    "edges": [
+      [
+        "src/click/exceptions.py",
+        160,
+        "src/click/exceptions.py",
+        160
+      ]
+    ],
+    "id": "click:4ece17a107d7b2e8bc3bd14356c2b53038fe41cf:src/click/exceptions.py:160",
+    "parent": "8a47580a00f3404e7071b9ecfec3692a1e18309f",
+    "repo": "click",
+    "sha": "4ece17a107d7b2e8bc3bd14356c2b53038fe41cf"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 339,
+          "line": 333,
+          "name": "get_text_stdin",
+          "occurrence": 1,
+          "path": "src/click/_compat.py"
+        },
+        "calls": [
+          "src/click/_compat.py:392"
+        ],
+        "candidates": [
+          {
+            "calls": [
+              "src/click/_compat.py:390"
+            ],
+            "end": 341,
+            "line": 337,
+            "name": "get_text_stdin",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/_compat.py",
+            "same_body": true,
+            "same_name": true,
+            "same_signature": false,
+            "same_slot": true,
+            "statement_similarity": 1.0
+          }
+        ],
+        "reason": "same slot",
+        "selected": {
+          "calls": [
+            "src/click/_compat.py:390"
+          ],
+          "end": 341,
+          "line": 337,
+          "name": "get_text_stdin",
+          "new_slot": false,
+          "occurrence": 1,
+          "path": "src/click/_compat.py",
+          "same_body": true,
+          "same_name": true,
+          "same_signature": false,
+          "same_slot": true,
+          "statement_similarity": 1.0
+        }
+      }
+    ],
+    "edges": [
+      [
+        "src/click/_compat.py",
+        333,
+        "src/click/_compat.py",
+        337
+      ]
+    ],
+    "id": "click:56db54650fd083cc35bc4891ffbda6e5e08e2762:src/click/_compat.py:333",
+    "parent": "988c683963b14ced1b32a8cda9f9b466c32d9df1",
+    "repo": "click",
+    "sha": "56db54650fd083cc35bc4891ffbda6e5e08e2762"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 53,
+          "line": 46,
+          "name": "make_str",
+          "occurrence": 1,
+          "path": "src/click/utils.py"
+        },
+        "calls": [
+          "src/click/core.py:1713"
+        ],
+        "candidates": [
+          {
+            "calls": [
+              "src/click/core.py:1725"
+            ],
+            "end": 53,
+            "line": 46,
+            "name": "make_str",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/utils.py",
+            "same_body": false,
+            "same_name": true,
+            "same_signature": true,
+            "same_slot": true,
+            "statement_similarity": 0.5
+          }
+        ],
+        "reason": "same slot",
+        "selected": {
+          "calls": [
+            "src/click/core.py:1725"
+          ],
+          "end": 53,
+          "line": 46,
+          "name": "make_str",
+          "new_slot": false,
+          "occurrence": 1,
+          "path": "src/click/utils.py",
+          "same_body": false,
+          "same_name": true,
+          "same_signature": true,
+          "same_slot": true,
+          "statement_similarity": 0.5
+        }
+      }
+    ],
+    "edges": [
+      [
+        "src/click/utils.py",
+        46,
+        "src/click/utils.py",
+        46
+      ]
+    ],
+    "id": "click:d9af5cfa009c927a96d10ed38a3e37979876a12e:src/click/utils.py:46",
+    "parent": "187666a07b249838ef3f1bba4252bb1823b718f2",
+    "repo": "click",
+    "sha": "d9af5cfa009c927a96d10ed38a3e37979876a12e"
+  },
+  {
+    "decisions": [
+      {
+        "anchor": {
+          "end": 178,
+          "line": 177,
+          "name": "LazyFile.__exit__",
+          "occurrence": 1,
+          "path": "src/click/utils.py"
+        },
+        "calls": [],
+        "candidates": [
+          {
+            "calls": [],
+            "end": 181,
+            "line": 180,
+            "name": "LazyFile.__exit__",
+            "new_slot": false,
+            "occurrence": 1,
+            "path": "src/click/utils.py",
+            "same_body": true,
+            "same_name": true,
+            "same_signature": false,
+            "same_slot": true,
+            "statement_similarity": 1.0
+          }
+        ],
+        "reason": "same slot",
+        "selected": {
+          "calls": [],
+          "end": 181,
+          "line": 180,
+          "name": "LazyFile.__exit__",
+          "new_slot": false,
+          "occurrence": 1,
+          "path": "src/click/utils.py",
+          "same_body": true,
+          "same_name": true,
+          "same_signature": false,
+          "same_slot": true,
+          "statement_similarity": 1.0
+        }
+      }
+    ],
+    "edges": [
+      [
+        "src/click/utils.py",
+        177,
+        "src/click/utils.py",
+        180
+      ]
+    ],
+    "id": "click:cba52fa76135af2edf46c154203b47106f898eb3:src/click/utils.py:177",
+    "parent": "725e3e4a8da6f45441d48ec9f6a526583b6e162c",
+    "repo": "click",
+    "sha": "cba52fa76135af2edf46c154203b47106f898eb3"
+  }
+]
