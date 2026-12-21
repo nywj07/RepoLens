@@ -176,3 +176,15 @@ class ScopedMiner:
             yield replace(change, files=tuple(
                 replace(f, old_role=self.role(f.old_path, f.old_role),
                         new_role=self.role(f.new_path, f.new_role)) for f in change.files))
+
+
+def freeze_study(spec, preflights) -> dict:
+    """Snapshot the expected common settings and each manifest/config pair."""
+    from copy import deepcopy
+    from .bundle import validate_bundle
+
+    bundle = deepcopy({"spec": spec, "members": list(preflights)})
+    errors = validate_bundle(bundle)
+    if errors:
+        raise ValueError("incomparable study: " + ", ".join(errors))
+    return bundle

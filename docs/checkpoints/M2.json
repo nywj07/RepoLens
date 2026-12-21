@@ -1,0 +1,16 @@
+{
+  "status": "pass",
+  "issues": [],
+  "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+  "config_digest": "9ccdb0d6271fd081c51f726c64bf770ae94a8c61269572c05446014fb2e7fc38",
+  "tip": "70298332899f25826e35e42f8d83425124f755a5",
+  "study_id": "python-evolution-2023-2025-v2",
+  "medians_s": {
+    "100-cold": 84.3145,
+    "100-warm": 56.3222,
+    "500-cold": 116.758,
+    "500-warm": 64.5499,
+    "full-cold": 99.2777,
+    "full-warm": 73.4541
+  }
+}
