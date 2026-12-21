@@ -328,3 +328,21 @@
   status: open / mergeable clean / 未合并（需用户明确授权）
   evidence: worklog/C/evidence/C05.2/reconcile.txt
   next: 等授权合并 PR #18；A07.2 待 B06.3 预检历史
+
+[2026-12-22] A07/A08 更新 + C05.3–C05.6 三库审计、对照与异常月
+  branch: feat/c-m3  sha: e8df713
+  main: ebbd52a（A07.2–A07.5、A08.1–A08.5；Flask/Click 双库与 a07-v2-52c2fab3-5f045446 已发布）
+  test(main): Ran 292, OK, exit 0
+  audit(30): requests/flask/click 各 10，30/30 match；rates 13/46,2/33；32/81,1/48；54/72,1/18
+  comparison: m3_comparison.csv == A07/comparison.csv（3 库, 36 月）
+  sensitivity: requests 625/468/340 of 8567；flask 501/379/241 of 13158；click 1278/803/617 of 18565
+  anomalies: requests 2024-03(+55)；flask 2023-02(-430/PR#4995)；click 2024-11(+216/多提交)
+  figures: 5 张 rq4_* SVG/PNG/源 CSV，各 108 行
+  fix: audit.csv 保留 M2 10 条档案，30 条存 audit-m3.csv；test_m2 5/5 恢复
+  test(branch): full Ran 299, OK, exit 0；C 模块定向覆盖率 84 项测试 89–100%
+  commits: 385d682 feat(audit): 补齐 Flask/Click 独立核验 20 条
+           d0125c6 feat(stats): 生成跨项目对照与敏感性图
+           e8df713 docs(rq3): 补充 C05 审计与异常月摘要
+  PR: #18 已更新描述；CI success（run 50842736051/job 156918892870）；mergeable clean；未合并
+  evidence: worklog/C/evidence/C05.3-5/m3-results.txt
+  next: 等 PR #18 CI；等授权合并

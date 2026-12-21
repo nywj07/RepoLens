@@ -1,16 +1,13 @@
 # C 进度记录
 
-最后更新：2026-12-21
+最后更新：2026-12-22
 
 ## 当前状态
 
-- **C01–C05 已合并至 main**（PR #4）；**PR #12、PR #14、PR #17 已合并至 main**；main 到 `243e1b8`（A06.6/A06.7 **M2 pass** + A07.1 对照测试；B 的 b-m2 已全部合入），本地分支 `feat/c-m3` @ `23ac01b`（PR #18 待合并）
-- A 的 `feat/a-m3`（`d1ce826`）正在准备 A07.2，pending；Flask/Click 双库正式结果尚未产出
-- 个人分支 `feat/c-m3` 新增 `docs/checkpoints/C05.2-mapping.md`（按 M3 登记引用核对 Flask/Click 窗口、根目录与映射）
-- 下一步：
-  - **PR #18 待授权合并**（C05.2 映射交付文档，CI success）
-  - A07.2 还等 B06.3 的独立预检历史；通过后等 A07 的 Flask/Click 正式结果，再做 C05.3 的 20 条核验与 C05.4/C05.5 三库对照
-- M2 已判定 **pass**；Flask/Click 正式运行仍以 A07.2 接收检查通过为前提
+- **C01–C05 已合并至 main**（PR #4）；**PR #12、PR #14、PR #17 已合并至 main**；本地分支 `feat/c-m3` @ `e8df713`（PR #18，含 C05.2–C05.6）
+- `main` = `ebbd52a`（A07.2–A07.5、A08.1–A08.5 已合入；Flask/Click 双库与标签 `a07-v2-52c2fab3-5f045446` 已发布）；A 的 `feat/a-m3` 有 `0cd474c`（A08.6）未合入
+- **C05.2–C05.6 已完成**：Flask/Click 映射交付、30 条独立核验、三库对照与敏感性、异常月定位、测试/覆盖
+- 下一步：**PR #18 待授权合并**（CI 运行中）；M3 最终签收由 A08 汇总
 
 ## 已完成
 
@@ -43,6 +40,10 @@
 - 2026-12-19 用户授权后合并 PR #17（merge commit）：main `146c401` → `a4e671b`；PR CI 与 main CI 均 success；合并后 main 全量 251/251 通过
 - 2026-12-21 A/B 更新：main 到 `243e1b8`（A06.6/A06.7 M2 **pass**、A07.1 三库可比性检查、B PR #13 的 B05 计时/快照）；b-m2/a-m2 已无未合入提交；`feat/a-m3` d1ce826 准备 A07.2（pending）；main 全量 **270/270 通过**
 - 2026-12-21 C05.2 交付：按 M3-refs（Flask `49943b5`、Click `656c391`）核对窗口 baseline/tip/boundary、树布局（窗口内均 `src/`，`flask/`、`click/` 为 0）、映射（Flask 9/1/30→31、Click 7/1/13→22，ambiguous 0）；新增 `docs/checkpoints/C05.2-mapping.md`（commit `23ac01b`，PR #18）
+- 2026-12-21/22 A 更新：main 到 `ebbd52a`（A07.2–A07.5、A08.1–A08.5，含 Flask/Click 双库发布与 `A07/comparison.csv`）；`feat/a-m3` 0cd474c（A08.6）未合入
+- 2026-12-22 C05.3：泛化 `requests_audit.py`，三库独立核验 30 条（各 10）全部 match；Requests 13/46、2/33，Flask 32/81、1/48，Click 54/72、1/18
+- 2026-12-22 C05.4/C05.5：`m3_compare.py` 生成 `m3_comparison.csv`（与 A07 一致）、`m3_sensitivity.csv`、`m3_anomalies.csv` 和 5 张 RQ4 图（SVG/PNG/源 CSV）；异常月 Requests 2024-03、Flask 2023-02、Click 2024-11
+- 2026-12-22 修复：M2 验收把 `experiments/cochange/audit.csv` 作为 10 条 Requests 冻结档案，30 条改存 `audit-m3.csv`，`audit.csv` 恢复原样；`test_m2.py` 5/5 恢复通过；全量 **299/299 通过**；C 模块定向分支覆盖率 89–100%（cochange 92/mapping 89/monthly 100/comparison 94/tables 93/figures 92）
 
 ## 当前可用接口
 
@@ -55,11 +56,13 @@
 
 ## 未决项（全部需要上游输入）
 
-- **A06.4/A06.5 已合入 main**：Requests v2 基准包在 `docs/checkpoints/requests-v2/`；C04.5 已完成；**M2 已由 A06.6/A06.7 判定 pass**；B05 计时/双快照已合入
-- **A07 Flask/Click 双库结果尚未产出**：A07.1 三库可比性检查已合入 main；A07.2 在 `feat/a-m3`（`d1ce826`）pending，等 B06.3 独立预检历史；C05.2 映射交付文档在 PR #18；`configs/study.toml` 仍只有 requests，A07 接入时需增加 flask/click 仓库与 roots
+- **A06.4/A06.5 已合入 main**：Requests v2 基准包在 `docs/checkpoints/requests-v2/`；**M2 已判定 pass**；B05 计时/双快照已合入
+- **A07.2–A07.5、A08.1–A08.5 已合入 main**：Flask/Click 双库与 `a07-v2-52c2fab3-5f045446` 已发布；`A07/comparison.csv` 存在；A 的 `feat/a-m3` 仍有 `0cd474c`（A08.6）未合入
 - `tests/acceptance/test_micro_repo.py` 在 main 上 **11/11 全过（无跳过）**（B 的 M1 已合入 main）
 - B 的 `feat/b-m2` 已全部合入 main；`storage/study.py` 仍无 `completed`/`export` 端口
-- `experiments/cochange/requests.csv` 仍是导出器合成样例（仅用于测试）；`audit.csv` 已替换为 10 条真实 Requests 核验记录
+- `configs/study-flask.toml`、`configs/study-click.toml` 已存在；`configs/study.toml` 仍只有 requests
+- `experiments/cochange/requests.csv` 仍是导出器合成样例；`audit.csv` 保持 M2 冻结的 10 条 Requests；`audit-m3.csv` 为 C05.3 30 条
+- **PR #18 待授权合并**：`feat/c-m3` @ `e8df713`（C05.2–C05.6），CI success、mergeable clean
 
 ## 正式交付
 
@@ -80,11 +83,11 @@
   - PR CI：tests success；main CI：tests success（run 50489564505 / job 155788995708）
   - 合并后 main 全量 251/251 通过
   - 证据：`worklog/C/evidence/C05.2/mapping-prep.txt`、`worklog/C/evidence/2026-12-19-pr17-merge.txt`
-- **新交付 PR #18**：https://github.com/nywj07/RepoLens/pull/18 （feat/c-m3，`23ac01b`）C05.2 映射交付文档，CI success、mergeable clean、**尚未合并**（等待用户授权或 A 评审）
-  - 证据：`worklog/C/evidence/C05.2/reconcile.txt`
+- **新交付 PR #18**：https://github.com/nywj07/RepoLens/pull/18 （feat/c-m3，`e8df713`）C05.2–C05.6：映射交付、30 条独立核验、三库对照/敏感性/图、异常月检查；CI success（run 50842736051 / job 156918892870）、mergeable clean、**尚未合并**（等待用户授权或 A 评审）
+  - 证据：`worklog/C/evidence/C05.2/reconcile.txt`、`worklog/C/evidence/C05.3-5/m3-results.txt`
 
 ## 个人备份
 
 - 目录：`D:\.aaa_Lesson_Homework\大三上\开源软件基础\RepoLens-backup_C`
 - 分支：`backup_C`
-- 状态：本轮 C05.2 核对记录待同步；推完后核对远端 SHA
+- 状态：已同步，远端 `backup_C` = `f28fbc5`（本地新增本行后，下一次备份会追上）

@@ -1,0 +1,60 @@
+C05.3–C05.5 M3 三库审计、对照与异常月（2026-12-21）
+
+基准包:
+  requests: docs/checkpoints/requests-v2  run_id 0b5f1b05…  135 变更
+  flask:    docs/checkpoints/A07/flask    run_id 52c2fab3…  204 变更
+  click:    docs/checkpoints/A07/click    run_id 5f045446…  214 变更
+  三库 36 个有效月，UTC [2023-01-01, 2026-01-01)
+
+C05.3 30 条独立核验（experiments/cochange/requests_audit.py）:
+  泛化 load_rules 按 freeze.repo_id 选择仓库，支持 --merge 合并三库记录
+  requests: sync 13/46, lag3 2/33, 抽样 10（migration 1/tail 1/sync 3/som 3/son 2）, 10/10 match
+  flask:    sync 32/81, lag3 1/48, 抽样 10（tail 1/sync 3/som 3/son 3）, 10/10 match
+  click:    sync 54/72, lag3 1/18, 抽样 10（tail 1/sync 3/som 3/son 3）, 10/10 match
+  audit-m3.csv: 30 行，requests/flask/click 各 10，verified=30 match
+  M2 冻结的 audit.csv 保持原 10 条 Requests 记录不动（写入 30 条会触发 A 的 M2 验收
+  test_m2 失败：archive: cochange/audit.csv + C04.5 sample count；已拆分修正）
+  requests 复跑与 C04.5 原 10 行逐字节一致
+
+C05.4 对照与敏感性（experiments/cochange/m3_compare.py）:
+  m3_comparison.csv 与 docs/checkpoints/A07/comparison.csv 逐字段一致
+    3 库 valid=36 common=36 missing=0
+    sync: requests 13/46, flask 32/81, click 54/72
+    lag3: requests 2/33, flask 1/48, click 1/18
+  m3_sensitivity.csv（有效月函数合计）:
+    requests: 函数 8567，CC>8 625/0.0730，CC>10 468/0.0546，CC>12 340/0.0397
+    flask:    函数 13158，CC>8 501/0.0381，CC>10 379/0.0288，CC>12 241/0.0183
+    click:    函数 18565，CC>8 1278/0.0688，CC>10 803/0.0433，CC>12 617/0.0332
+  figures/ 5 张图（sync/lag3/cc_gt_8/10/12），各 SVG+PNG+源 CSV，源表 108 行=3库×36月
+
+C05.5 异常月（m3_anomalies.csv）:
+  requests 2024-03: ΔSLOC +55, Δfunc +2, cc_med 2→2, parse 1.0, 3 commits/3 merges, diag 0,
+    最大 a58d7f2 PR #6655 TLS 修复，churn 58/78 (74.36%)
+  flask 2023-02: ΔSLOC -430, Δfunc -30, cc_med 1→2, parse 1.0, 13 commits/12 merges, diag 94,
+    最大 1ee22e1 PR #4995 remove-deprecated (-946/+81)，churn 853/1064 (80.17%)
+  click 2024-11: ΔSLOC +216, Δfunc +14, cc_med 2→2, parse 1.0, 19 commits/1 merge, diag 612,
+    最大 0e0c003 PR #2523 CliRunner 流追踪，churn 159/749 (21.23%)
+  三库所有月份 parse_rate=1.0；峰值均非路径迁移；Flask/Click 迁移在窗口前；
+  Requests 迁移 d63e94f 在 2023-08，不在峰值月
+
+C05.6 测试:
+  test_m3_outputs.py 7/7，test_comparison.py 8/8，test_audit.py 3/3，
+  test_requests_audit.py 5/5，test_mapping.py 17/17，test_m2.py 5/5
+  全量测试: python -m unittest discover -s tests -> Ran 299 tests, OK, exit 0
+  C 模块定向分支覆盖率（84 项测试, exit 0）:
+    cochange 92%, mapping 89%, monthly 100%, comparison 94%, tables 93%, figures 92%
+    （均 >=80%；未覆盖为防御性校验/空输入/未知状态分支）
+  直接 -s tests/unit 触发 A test_rq2 与标准库 statistics 重名，全量 -s tests 不受影响
+
+文档:
+  docs/checkpoints/C05-m3.md
+  experiments/cochange/README.md 更新
+  experiments/cochange/{m3_compare.py, m3_comparison.csv, m3_sensitivity.csv,
+                       m3_anomalies.csv, figures/*, audit-m3.csv}
+  tests/unit/statistics/test_m3_outputs.py
+
+PR/CI（e8df713）:
+  PR #18 已更新描述为 C05.2–C05.6
+  CI: tests completed success（run 50842736051 / job 156918892870，2026-12-21T16:12:57Z；
+      另 push run 50842722978 / job 156918847938 success）
+  状态: open / mergeable clean / 未合并（等待用户授权或 A 评审）
