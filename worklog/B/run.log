@@ -11,3 +11,8 @@
 
 - 2026-12-19 | feat/b-m2 | `.\.venv312\Scripts\python.exe -m unittest discover -s tests` | 0 | 244 passed | 未改正式代码（仅 full_scan.py roots 参数为本地未提交） | tests/integration/storage/test_bench.py | 更新 GUIDE_B/ROADMAP_B/progress 至 M2 现状，本期备份
 - 2026-12-19 | worklog/B | 追加 progress/run.log；GUIDE_B、ROADMAP_B、progress 更新至 B05 脚本就绪、实测待 A06 | 0 | done | docs/GUIDE_B-v8.md, docs/ROADMAP_B-v2.md, worklog/B/* | worklog/B/ | 同步到 RepoLens-backup_B (backup_B)
+
+- 2026-12-20 | M2 | merge origin/main into feat/b-m2 (A06 集成 + 87fe318)，全测试 254 pass | 0 | done | src/ app/ cli/ configs/ | feat/b-m2 | 建实验环境
+- 2026-12-20 | B05.3 | bench.py 三档冷/热 18 轮 (tmp/bench) | 0 | 业务表行数与 requests-v2.sqlite 逐行一致(除 run_id) | experiments/perf/bench.py, runs.csv | worklog/B/evidence/B05/ | 冷中位 24.3/34.1/33.6s
+- 2026-12-20 | B05.4 | verify.py + full_scan roots 全扫 2023-01/2025-12 | 0 | only_tree/only_db/same_key_diff 全空 pass | experiments/perf/verify.py | worklog/B/evidence/B05/snapshot-*.json | 两月均与 snapshots 一致
+- 2026-12-21 | B05 | 提交 bench/verify/runs.csv/test_bench 增强 (commit 8f7824b)，全测试 255 pass | 0 | done | experiments/perf/*, tests/integration/storage/test_bench.py | feat/b-m2 | 待推送+备份

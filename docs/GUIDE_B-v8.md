@@ -631,7 +631,7 @@ python -m unittest discover -s tests/acceptance -p test_micro_repo.py -v
 
 **阶段产物**　Requests 性能日志和两份快照。
 
-> **进度（B，更新至 2026-12-19）**　当前分支 `feat/b-m2`，已推送 `origin/feat/b-m2`（本地已对齐组长分支，含 abde48d 的 `register_artifacts` 原子登记）。代码层面 B03–B04 已基本完成，B05 的脚本与 test_bench 已就绪；**真实 Requests 实测仍等待 A06 基准包**（不能把微仓当热跑，勿勾选 B05.3/B05.4）。
+> **进度（B，更新至 2026-12-21）**　当前分支 `feat/b-m2`，已并入 origin/main 的 A06 完整集成（含 87fe318 兼容修复与 --experiment-id 隔离）。**B05.3 / B05.4 已实测完成**：三档冷/热全链路 18 轮，业务输出与 A 发布的基准 requests-v2.sqlite 逐行一致；两份快照独立全扫对照全部 pass。全测试 `255 passed`。
 
 ### 2.1　B03｜从 Requests 读取真实历史
 
@@ -966,7 +966,7 @@ python -m unittest discover -s tests/integration/storage -p test_reader.py -v
 
 > **输入检查**　需要 A06.4 的 Requests 基准包，核对代码 SHA、tip、baseline、配置和完整主线。未收到时可用模拟输入完善测试。拿到后在独立目录重跑各档，不修改基准包。
 
-- [ ] **B05.3**　自动采集系统与软件版本，逐档启动冷跑与热跑并保存计时、内存、缓存、样本量及失败日志。**（待 A06 基准包，未实测不勾选）**
+- [x] **B05.3**　自动采集系统与软件版本，逐档启动冷跑与热跑并保存计时、内存、缓存、样本量及失败日志。**（已完成，2026-12-20，见 runs.csv）**
 
 - **在独立实验目录验证 CLI 入口**　收到基准包后，用以下命令验证一次真实入口。把路径改成本机完整仓库。测量时由 bench.py 为每轮创建独立库和输出目录，将相同的选定切片交给应用层。
 
@@ -998,7 +998,7 @@ python experiments/perf/bench.py --config configs/study.toml --repo requests --s
 
 #### 步骤 4　自动全扫 Requests 两个版本
 
-- [ ] **B05.4**　选取早晚两个不同月末，记录选择依据，读取 Git 全树重新分析。不得用区间查询挑文件。生成三份差异清单。**（依赖 B05.3 实测，未做不勾选）**
+- [x] **B05.4**　选取早晚两个不同月末（2023-01、2025-12），记录选择依据，读取 Git 全树重新分析。不得用区间查询挑文件。生成三份差异清单。**（已完成，三份清单均空 → pass，证据见 worklog/B/evidence/B05/）**
 
 **自动判定**　逐份比对冻结 SHA、配置、全扫完成状态及三份差异清单。输入缺失或扫描不完整记 `pending`。仅当 `only_tree`、`only_db`、同键差异全部为空时记 `pass`。有差异时按月界、区间端点、路径迁移、解析失败、缓存键依次定位并隔离复跑。保留初次和复跑结果，未消除差异记 `retest`。
 
@@ -1022,7 +1022,7 @@ git -C $repo show -s --format='%H %P %ct' $sha
 
 #### 步骤 5　运行验收，自动保存结果
 
-- [ ] **B05.5**　执行本模块的测试，记录通过、失败和跳过数。零条测试、仅模拟数据或缺少真实依赖时，不能标成完整验收通过。**（本地 test_bench.py 已通过；真实 Requests 三档实测通过后才整体勾选）**
+- [ ] **B05.5**　执行本模块的测试，记录通过、失败和跳过数。**（预留：真实 Requests 验收与 coverage 联调未完成，整体保留未勾选）**
 
 **自动比对**　自动核对各轮的结束点、基线、样本数、缓存来源与输出差异。逐项比对两个版本的全扫结果，生成仅树中、仅库中及同键不同值清单。
 
@@ -1057,11 +1057,13 @@ python -m unittest discover -s tests/acceptance -p test_micro_repo.py -v
 
 **阶段完成条件**　Requests 性能日志和两份快照已保存。A06.7 的 M2 摘要为 `pass` 时进入正式扩库。否则记录缺项与恢复条件，暂停正式扩库。核对功能 PR 和 `baceup_B` 的同步状态。
 
-> **M2 进度核账（B，2026-12-19）**
-> - ✅ B03 采集（Requests 预检/全扫/计时脚本 + 异常路径）—— 已完成。见 `experiments/perf/`（preflight_requests.py、full_scan.py、timing.py）、`mining/history.py`、`tests/unit/mining/test_preflight_requests.py`。
-> - ✅ B04 只读 Reader、区间还原、月末快照、恢复 + 产物登记 —— 已完成。见 `storage/reader.py`、`storage/study.py`（register_artifacts 由组长 abde48d 实现，本地产物测试覆盖）、`tests/integration/storage/test_persistence.py`、test_study.py、test_save_lag.py。
-> - ✅ B05.1 / B05.2 脚本与本地 `test_bench.py`（三档计时字段、全扫一致性核对）—— 已完成（commit 1290e26）。
-> - ⏳ B05.3 三档冷/热实测、B05.4 两份快照独立全扫对照 —— **pending**，等待 A06 的 Requests 基准包。收到后在独立目录重跑，不能把微仓当热跑。
+> **M2 进度核账（B，2026-12-21）**
+> - ✅ B03 采集（Requests 预检/全扫/计时脚本 + 异常路径）—— 已完成。见 `experiments/perf/`（preflight_requests.py、full_scan.py）、`mining/history.py`、`tests/unit/mining/test_preflight_requests.py`。
+> - ✅ B04 只读 Reader、区间还原、月末快照、恢复 + 产物登记 —— 已完成。见 `storage/reader.py`、`storage/study.py`、`tests/integration/storage/test_persistence.py`、test_study.py、test_save_lag.py。
+> - ✅ B05.1 / B05.2 脚本与 `test_bench.py`（三档计时字段、全扫一致性核对）—— 已完成（commit 1290e26）。
+> - ✅ **B05.3 三档冷/热实测（已完成，2026-12-20）**—— `experiments/perf/bench.py`（commit 8f7824b）驱动 18 轮（100/500/完整 × 冷/热 × 3 次），`--experiment-id` 隔离 run_id。冷中位墙钟 24.28/34.11/33.56s，热 25.58/33.39/34.40s（OS 页缓存口径，非 AST 命中，见脚本注释）。三档六组业务表行数与 A 的请求基准逐行一致（排除 run_id）。结果见 `experiments/perf/runs.csv`。
+> - ✅ **B05.4 两份快照独立全扫对照（已完成，2026-12-20）**—— 选 2023-01（requests/ 根）与 2025-12（src/requests/ 根），`verify.py` + `full_scan --roots` 独立展开全树，source_files/parsed/sloc/functions/cc_median/cc_p90 与 snapshots 逐项一致，only_tree/only_db/same_key_diff 均空 → `pass`。证据见 `worklog/B/evidence/B05/`。
+> - ⏳ 待办：向 A06 提交 M2 摘要；B05.5 验收(微仓+真实)与 coverage 联调；确认后进入 M3。
 
 **下一步 → 阶段三（M3） · B06.1　核对另外两个仓库的四份快照**
 

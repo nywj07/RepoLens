@@ -1,0 +1,26 @@
+{
+  "diffs": {
+    "only_db": null,
+    "only_tree": [],
+    "same_key_diff": {}
+  },
+  "month": "2023-01",
+  "scan": {
+    "cc_median": 2.0,
+    "cc_p90": 7.0,
+    "functions": 235,
+    "parsed_files": 18,
+    "sloc": 2910,
+    "source_files": 18
+  },
+  "seq": 5,
+  "sha": "15585909c3dd3014e4083961c8a404709450151c",
+  "snapshot": {
+    "cc_median": 2.0,
+    "cc_p90": 7.0,
+    "functions": 235,
+    "parsed_files": 18,
+    "sloc": 2910,
+    "source_files": 18
+  }
+}
