@@ -1,0 +1,40 @@
+{
+  "runs": 18,
+  "medians_s": {
+    "100-cold": 84.3145,
+    "100-warm": 56.3222,
+    "500-cold": 116.758,
+    "500-warm": 64.5499,
+    "full-cold": 99.2777,
+    "full-warm": 73.4541
+  },
+  "hashes_without_run_id": {
+    "100": {
+      "cochange.csv": "82ab23c1afa9051a1589c28f4c4676f533a7e0d28994cf0250b33a132370aece",
+      "comparison.csv": "f396bad5d14e49e0fb933156fcd013958ee4ed85e5f5a4a188d9d13c36f0eb8b",
+      "diagnostics.csv": "7fe3d86aa08c4292600f336b8394af28d5ff70a752f5b21025cc89577523f4fd",
+      "function_events.csv": "aeb8ebf7e4bad9787111a860187a82dc3f8ca032c40b55603be3af0145265b9b",
+      "monthly_metrics.csv": "2e3a737bbef132e62912caf20956b4302df324fd2833b38250b279f855e62781",
+      "quarterly_functions.csv": "a80480652d0999301e0695067c25b7a8b553dcb0e46eb22437d6e5a32d148d75",
+      "revisions.csv": "a3ddf839232c10989959adf264ff7e461cf839f0bb3f9e9d900a8a5c48d1d5c2"
+    },
+    "500": {
+      "cochange.csv": "6db2a01348ca35202de255d801551f00a5b99c46bf9a6d70e05d4331b8063133",
+      "comparison.csv": "7c1ad077e25cd1d69e53f239d49116bef4b1cebf0ce597626ad3bfbaf08b6cce",
+      "diagnostics.csv": "7fe3d86aa08c4292600f336b8394af28d5ff70a752f5b21025cc89577523f4fd",
+      "function_events.csv": "5555c0cb11b0e4d9423191bb36e5a2678c3ceedae780d922c953ee93989aa33d",
+      "monthly_metrics.csv": "8cc10cf221cc50c222ddf09ba08a6d14cb5e4d285f357eb394de182c99405a0c",
+      "quarterly_functions.csv": "a6611c8fdf8e8a61766befd710fad816f878e3f171070290bb44c424db3a1c44",
+      "revisions.csv": "2fbc7ad03939afd0956fb109282e28333a73b0242bb3dcbc27e57ecdf9ac788e"
+    },
+    "full": {
+      "cochange.csv": "6db2a01348ca35202de255d801551f00a5b99c46bf9a6d70e05d4331b8063133",
+      "comparison.csv": "7c1ad077e25cd1d69e53f239d49116bef4b1cebf0ce597626ad3bfbaf08b6cce",
+      "diagnostics.csv": "7fe3d86aa08c4292600f336b8394af28d5ff70a752f5b21025cc89577523f4fd",
+      "function_events.csv": "5555c0cb11b0e4d9423191bb36e5a2678c3ceedae780d922c953ee93989aa33d",
+      "monthly_metrics.csv": "8cc10cf221cc50c222ddf09ba08a6d14cb5e4d285f357eb394de182c99405a0c",
+      "quarterly_functions.csv": "a6611c8fdf8e8a61766befd710fad816f878e3f171070290bb44c424db3a1c44",
+      "revisions.csv": "2fbc7ad03939afd0956fb109282e28333a73b0242bb3dcbc27e57ecdf9ac788e"
+    }
+  }
+}
