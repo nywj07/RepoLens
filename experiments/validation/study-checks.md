@@ -15,3 +15,16 @@
 本步骤没有接入真实预检、调用采集或发布结果。下一步 A07.2 需要 B06.3 与 C05.2 的交付。
 
 2026-12-21 模拟专项 5/5，全量 270/270，失败、错误、跳过均为 0。
+
+## A07.2 部分核验 · pending
+
+在项目根执行 `python -m experiments.validation.m3_inputs`。本准备命令输出候选配置并返回 2，表示仍须人工对照独立交付。配置或版本不一致会报错。命令不会注册、采集或发布。
+
+已核对 Requests 冻结配置、公共摘要、AST 与 LibCST 版本。两库使用 UTC [2023-01-01, 2026-01-01)，cc-v1、精确匹配、月末 LibCST、最低解析率 95%、完整 Lag-3 窗口，阈值为 50、5、4、10。C 的 e180d80、a596e5c 提供两库空覆盖表与测试。空表仍保留启发式规则。以下 SHA-256 仅标识候选配置。
+
+- flask `cfa7869d9a695902d108fe2aa3aa3d4c726c04095acc72ef04a290647ac13b15`
+- click `3ef81103a994d8d9310132bc37ef51207d59ec889034129e28acd4c52d89b90d`
+
+恢复时逐库对照 [固定引用](../../docs/checkpoints/M3-refs.json) 和 B06.3 独立预检，记录第一父链前置基线、窗口末次提交、结束边界覆盖、累计最大提交时间、历史完整性、源码及测试目录迁移。候选目录为 flask/ 或 src/flask/、click/ 或 src/click/，测试目录为 tests/。再与 C05.2 的显式例外、共享辅助文件和歧义样例核对。差异未解决前保留 pending，禁止用候选摘要作为实测依据。
+
+2026-12-21 按文件名在 tests 下运行 unittest discover，test_m3_inputs.py 5 项、test_study.py 6 项、test_mapping.py 17 项、test_comparison.py 8 项全部通过。
