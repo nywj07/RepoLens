@@ -1,0 +1,685 @@
+{
+  "candidates": {
+    "click_contexts": {
+      "ambiguous": 2,
+      "copy": 121,
+      "edit": 548,
+      "move": 2,
+      "rename": 28,
+      "unmatched": 28
+    },
+    "click_functions": {
+      "decorated": 64,
+      "long": 23,
+      "medium": 198,
+      "nested": 28,
+      "simple": 214
+    },
+    "flask_contexts": {
+      "ambiguous": 6,
+      "copy": 37,
+      "edit": 346,
+      "move": 95,
+      "unmatched": 61
+    },
+    "flask_functions": {
+      "decorated": 81,
+      "long": 19,
+      "medium": 142,
+      "nested": 28,
+      "simple": 117
+    },
+    "requests_contexts": {
+      "edit": 29,
+      "rename": 1
+    }
+  },
+  "functions": [
+    {
+      "end": 96,
+      "id": "requests:8b560ecb24ee4fa4e839272dcf2653a4fa525a34:src/requests/auth.py:94",
+      "line": 94,
+      "name": "HTTPBasicAuth.__call__",
+      "occurrence": 1,
+      "path": "src/requests/auth.py",
+      "stratum": "M2"
+    },
+    {
+      "end": 24,
+      "id": "requests:8b560ecb24ee4fa4e839272dcf2653a4fa525a34:src/requests/exceptions.py:17",
+      "line": 17,
+      "name": "RequestException.__init__",
+      "occurrence": 1,
+      "path": "src/requests/exceptions.py",
+      "stratum": "M2"
+    },
+    {
+      "end": 452,
+      "id": "requests:8b560ecb24ee4fa4e839272dcf2653a4fa525a34:src/requests/cookies.py:440",
+      "line": 440,
+      "name": "_copy_cookie_jar",
+      "occurrence": 1,
+      "path": "src/requests/cookies.py",
+      "stratum": "M2"
+    },
+    {
+      "end": 1010,
+      "id": "requests:8b560ecb24ee4fa4e839272dcf2653a4fa525a34:src/requests/utils.py:984",
+      "line": 984,
+      "name": "prepend_scheme_if_needed",
+      "occurrence": 1,
+      "path": "src/requests/utils.py",
+      "stratum": "M2"
+    },
+    {
+      "end": 280,
+      "id": "requests:8b560ecb24ee4fa4e839272dcf2653a4fa525a34:src/requests/sessions.py:159",
+      "line": 159,
+      "name": "SessionRedirectMixin.resolve_redirects",
+      "occurrence": 1,
+      "path": "src/requests/sessions.py",
+      "stratum": "M2"
+    },
+    {
+      "end": 307,
+      "id": "flask:2579ce9f18e67ec3213c6eceb5240310ccd46af8:src/flask/app.py:253",
+      "line": 253,
+      "name": "Flask.__init_subclass__",
+      "occurrence": 1,
+      "path": "src/flask/app.py",
+      "stratum": "long"
+    },
+    {
+      "end": 695,
+      "id": "flask:2579ce9f18e67ec3213c6eceb5240310ccd46af8:src/flask/cli.py:691",
+      "line": 691,
+      "name": "_path_is_ancestor",
+      "occurrence": 1,
+      "path": "src/flask/cli.py",
+      "stratum": "simple"
+    },
+    {
+      "end": 33,
+      "id": "flask:2579ce9f18e67ec3213c6eceb5240310ccd46af8:src/flask/config.py:33",
+      "line": 33,
+      "name": "ConfigAttribute.__get__",
+      "occurrence": 2,
+      "path": "src/flask/config.py",
+      "stratum": "decorated"
+    },
+    {
+      "end": 587,
+      "id": "flask:2579ce9f18e67ec3213c6eceb5240310ccd46af8:src/flask/sansio/blueprints.py:562",
+      "line": 562,
+      "name": "Blueprint.app_template_global",
+      "occurrence": 3,
+      "path": "src/flask/sansio/blueprints.py",
+      "stratum": "nested"
+    },
+    {
+      "end": 751,
+      "id": "flask:2579ce9f18e67ec3213c6eceb5240310ccd46af8:src/flask/sansio/scaffold.py:709",
+      "line": 709,
+      "name": "_find_package_path",
+      "occurrence": 1,
+      "path": "src/flask/sansio/scaffold.py",
+      "stratum": "medium"
+    },
+    {
+      "end": 234,
+      "id": "click:1f0e6a2ecd3dd95c22290836981a38922c192596:src/click/_termui_impl.py:209",
+      "line": 209,
+      "name": "ProgressBar.format_progress_line",
+      "occurrence": 1,
+      "path": "src/click/_termui_impl.py",
+      "stratum": "medium"
+    },
+    {
+      "end": 765,
+      "id": "click:1f0e6a2ecd3dd95c22290836981a38922c192596:src/click/_termui_impl.py:764",
+      "line": 764,
+      "name": "raw_terminal",
+      "occurrence": 1,
+      "path": "src/click/_termui_impl.py",
+      "stratum": "decorated"
+    },
+    {
+      "end": 551,
+      "id": "click:1f0e6a2ecd3dd95c22290836981a38922c192596:src/click/decorators.py:527",
+      "line": 527,
+      "name": "help_option",
+      "occurrence": 1,
+      "path": "src/click/decorators.py",
+      "stratum": "nested"
+    },
+    {
+      "end": 308,
+      "id": "click:1f0e6a2ecd3dd95c22290836981a38922c192596:src/click/exceptions.py:307",
+      "line": 307,
+      "name": "Exit.__init__",
+      "occurrence": 1,
+      "path": "src/click/exceptions.py",
+      "stratum": "simple"
+    },
+    {
+      "end": 322,
+      "id": "click:1f0e6a2ecd3dd95c22290836981a38922c192596:src/click/utils.py:222",
+      "line": 222,
+      "name": "echo",
+      "occurrence": 1,
+      "path": "src/click/utils.py",
+      "stratum": "long"
+    }
+  ],
+  "groups": [
+    {
+      "id": "requests:d63e94f552ebf77ccf45d97e5863ac46500fa2c7",
+      "old": [
+        {
+          "end": 96,
+          "line": 94,
+          "name": "HTTPBasicAuth.__call__",
+          "occurrence": 1,
+          "path": "requests/auth.py"
+        },
+        {
+          "end": 452,
+          "line": 440,
+          "name": "_copy_cookie_jar",
+          "occurrence": 1,
+          "path": "requests/cookies.py"
+        },
+        {
+          "end": 24,
+          "line": 17,
+          "name": "RequestException.__init__",
+          "occurrence": 1,
+          "path": "requests/exceptions.py"
+        },
+        {
+          "end": 280,
+          "line": 159,
+          "name": "SessionRedirectMixin.resolve_redirects",
+          "occurrence": 1,
+          "path": "requests/sessions.py"
+        },
+        {
+          "end": 1010,
+          "line": 984,
+          "name": "prepend_scheme_if_needed",
+          "occurrence": 1,
+          "path": "requests/utils.py"
+        }
+      ],
+      "parent": "e9fa2e2da3076e4f55f18b3f4a169c7b3916b272",
+      "repo": "requests",
+      "sha": "d63e94f552ebf77ccf45d97e5863ac46500fa2c7",
+      "stratum": "move"
+    },
+    {
+      "id": "requests:d58d8aa2f45c3575268d6d5250745ef69f9cf8b7",
+      "old": [
+        {
+          "end": 591,
+          "line": 500,
+          "name": "Session.request",
+          "occurrence": 1,
+          "path": "src/requests/sessions.py"
+        }
+      ],
+      "parent": "91a3eabd3dcc4d7f36dd8249e4777a90ef9b4305",
+      "repo": "requests",
+      "sha": "d58d8aa2f45c3575268d6d5250745ef69f9cf8b7",
+      "stratum": "edit"
+    },
+    {
+      "id": "requests:c98e4d133ef29c46a9b68cd783087218a8075e05:src/requests/adapters.py:377",
+      "old": [
+        {
+          "end": 404,
+          "line": 377,
+          "name": "HTTPAdapter._get_connection",
+          "occurrence": 1,
+          "path": "src/requests/adapters.py"
+        }
+      ],
+      "parent": "970e8cec988421bd43da57350723b05c8ce8dc7e",
+      "repo": "requests",
+      "sha": "c98e4d133ef29c46a9b68cd783087218a8075e05",
+      "stratum": "rename"
+    },
+    {
+      "id": "requests:0c030f78d24f29a459dbf39b28b4cc765e2153d7:src/requests/models.py:790",
+      "old": [
+        {
+          "end": 792,
+          "line": 790,
+          "name": "Response.apparent_encoding",
+          "occurrence": 1,
+          "path": "src/requests/models.py"
+        }
+      ],
+      "parent": "d6dded3f00afcf56a7e866cb0732799045301eb0",
+      "repo": "requests",
+      "sha": "0c030f78d24f29a459dbf39b28b4cc765e2153d7",
+      "stratum": "edit"
+    },
+    {
+      "id": "requests:145b5399486b56e00250204f033441f3fdf2f3c9:src/requests/adapters.py:378",
+      "old": [
+        {
+          "end": 415,
+          "line": 378,
+          "name": "HTTPAdapter.get_connection_with_tls_context",
+          "occurrence": 1,
+          "path": "src/requests/adapters.py"
+        }
+      ],
+      "parent": "88dce9d854797c05d0ff296b70e0430535ef8aaf",
+      "repo": "requests",
+      "sha": "145b5399486b56e00250204f033441f3fdf2f3c9",
+      "stratum": "edit"
+    },
+    {
+      "id": "requests:eeafb6ab3a54ab01cbf864d452ea30f5fdb67ce8:src/requests/adapters.py:75",
+      "old": [
+        {
+          "end": 94,
+          "line": 75,
+          "name": "_urllib3_request_context",
+          "occurrence": 1,
+          "path": "src/requests/adapters.py"
+        }
+      ],
+      "parent": "a58d7f2ffb4d00b46dca2d70a3932a0b37e22fac",
+      "repo": "requests",
+      "sha": "eeafb6ab3a54ab01cbf864d452ea30f5fdb67ce8",
+      "stratum": "edit"
+    },
+    {
+      "id": "requests:90fee0876aea97c639b3bf698d83a12876d2f160:src/requests/adapters.py:90",
+      "old": [
+        {
+          "end": 134,
+          "line": 90,
+          "name": "_urllib3_request_context",
+          "occurrence": 1,
+          "path": "src/requests/adapters.py"
+        }
+      ],
+      "parent": "8ff173b186f135670879db9fbe1e68a6b5209c89",
+      "repo": "requests",
+      "sha": "90fee0876aea97c639b3bf698d83a12876d2f160",
+      "stratum": "edit"
+    },
+    {
+      "id": "requests:9a40d1277807f0a4f26c9a37eea8ec90faa8aadc:src/requests/adapters.py:75",
+      "old": [
+        {
+          "end": 104,
+          "line": 75,
+          "name": "_urllib3_request_context",
+          "occurrence": 1,
+          "path": "src/requests/adapters.py"
+        }
+      ],
+      "parent": "0c030f78d24f29a459dbf39b28b4cc765e2153d7",
+      "repo": "requests",
+      "sha": "9a40d1277807f0a4f26c9a37eea8ec90faa8aadc",
+      "stratum": "edit"
+    },
+    {
+      "id": "requests:5b4b64c3467fd7a3c03f91ee641aaa348b6bed3b:src/requests/utils.py:207",
+      "old": [
+        {
+          "end": 255,
+          "line": 207,
+          "name": "get_netrc_auth",
+          "occurrence": 1,
+          "path": "src/requests/utils.py"
+        }
+      ],
+      "parent": "7bc45877a86192af77645e156eb3744f95b47dae",
+      "repo": "requests",
+      "sha": "5b4b64c3467fd7a3c03f91ee641aaa348b6bed3b",
+      "stratum": "edit"
+    },
+    {
+      "id": "requests:26bea1e498d6e234fbc9ce8e07c0389bac73810b:requests/adapters.py:436",
+      "old": [
+        {
+          "end": 584,
+          "line": 436,
+          "name": "HTTPAdapter.send",
+          "occurrence": 1,
+          "path": "requests/adapters.py"
+        }
+      ],
+      "parent": "7f694b79e114c06fac5ec06019cada5a61e5570f",
+      "repo": "requests",
+      "sha": "26bea1e498d6e234fbc9ce8e07c0389bac73810b",
+      "stratum": "edit"
+    },
+    {
+      "id": "flask:1d8b53f782570b56296d7682cbbf104b6737e805:src/flask/blueprints.py:273",
+      "old": [
+        {
+          "end": 407,
+          "line": 273,
+          "name": "Blueprint.register",
+          "occurrence": 1,
+          "path": "src/flask/blueprints.py"
+        }
+      ],
+      "parent": "0e0e8ddcdc2bd572cdecd371bc0f309ac62ee9c4",
+      "repo": "flask",
+      "sha": "1d8b53f782570b56296d7682cbbf104b6737e805",
+      "stratum": "ambiguous"
+    },
+    {
+      "id": "flask:adf363679da2d9a5ddc564bb2da563c7ca083916:src/flask/sansio/blueprints.py:500",
+      "old": [
+        {
+          "end": 502,
+          "line": 500,
+          "name": "Blueprint.app_template_test",
+          "occurrence": 2,
+          "path": "src/flask/sansio/blueprints.py"
+        }
+      ],
+      "parent": "330123258e8c3dc391cbe55ab1ed94891ca83af3",
+      "repo": "flask",
+      "sha": "adf363679da2d9a5ddc564bb2da563c7ca083916",
+      "stratum": "copy"
+    },
+    {
+      "id": "flask:0e0e8ddcdc2bd572cdecd371bc0f309ac62ee9c4:src/flask/globals.py:23",
+      "old": [
+        {
+          "end": 33,
+          "line": 23,
+          "name": "_FakeStack.top",
+          "occurrence": 1,
+          "path": "src/flask/globals.py"
+        }
+      ],
+      "parent": "6a12b191f7058a179237b4b3dfc146e559777d9b",
+      "repo": "flask",
+      "sha": "0e0e8ddcdc2bd572cdecd371bc0f309ac62ee9c4",
+      "stratum": "unmatched"
+    },
+    {
+      "id": "flask:99ce7ed0e40686ec2583f90bd1cca37a207b4ea7:src/flask/sansio/scaffold.py:709",
+      "old": [
+        {
+          "end": 715,
+          "line": 709,
+          "name": "_path_is_relative_to",
+          "occurrence": 1,
+          "path": "src/flask/sansio/scaffold.py"
+        }
+      ],
+      "parent": "e8b91cd38aadafdf733558bbcea4810fa65bb849",
+      "repo": "flask",
+      "sha": "99ce7ed0e40686ec2583f90bd1cca37a207b4ea7",
+      "stratum": "unmatched"
+    },
+    {
+      "id": "flask:1ee22e1736ffd12c2222cd6215ed04ec1592adaa:src/flask/json/__init__.py:217",
+      "old": [
+        {
+          "end": 253,
+          "line": 217,
+          "name": "load",
+          "occurrence": 1,
+          "path": "src/flask/json/__init__.py"
+        }
+      ],
+      "parent": "604de4b1dc0729233704a08c32612c6f1221cccb",
+      "repo": "flask",
+      "sha": "1ee22e1736ffd12c2222cd6215ed04ec1592adaa",
+      "stratum": "edit"
+    },
+    {
+      "id": "flask:330123258e8c3dc391cbe55ab1ed94891ca83af3:src/flask/helpers.py:400",
+      "old": [
+        {
+          "end": 523,
+          "line": 400,
+          "name": "send_file",
+          "occurrence": 1,
+          "path": "src/flask/helpers.py"
+        }
+      ],
+      "parent": "ed1c9e953e2d67c0994e32e6c8d878291e36d4f7",
+      "repo": "flask",
+      "sha": "330123258e8c3dc391cbe55ab1ed94891ca83af3",
+      "stratum": "edit"
+    },
+    {
+      "id": "flask:a4ea5df5d565128118b6ceaaf372233eef23e238:src/flask/ctx.py:247",
+      "old": [
+        {
+          "end": 263,
+          "line": 247,
+          "name": "AppContext.pop",
+          "occurrence": 1,
+          "path": "src/flask/ctx.py"
+        }
+      ],
+      "parent": "cfa863c357c4a40cfc11fe1b9a4f36d8e75cf52f",
+      "repo": "flask",
+      "sha": "a4ea5df5d565128118b6ceaaf372233eef23e238",
+      "stratum": "edit"
+    },
+    {
+      "id": "flask:a8956feba1e40105e7bc78fa62ce36c58d1c91e1:src/flask/blueprints.py:104",
+      "old": [
+        {
+          "end": 129,
+          "line": 104,
+          "name": "Blueprint.open_resource",
+          "occurrence": 1,
+          "path": "src/flask/blueprints.py"
+        }
+      ],
+      "parent": "66af0e55ef6631d05c691707da19d0f1c46921ea",
+      "repo": "flask",
+      "sha": "a8956feba1e40105e7bc78fa62ce36c58d1c91e1",
+      "stratum": "edit"
+    },
+    {
+      "id": "flask:3237fff4b86227a84913d3885b600738bb9479a0:src/flask/cli.py:292",
+      "old": [
+        {
+          "end": 331,
+          "line": 292,
+          "name": "ScriptInfo.load_app",
+          "occurrence": 1,
+          "path": "src/flask/cli.py"
+        }
+      ],
+      "parent": "80ae10f402facf375be30eb62fdaf0d34d57a66d",
+      "repo": "flask",
+      "sha": "3237fff4b86227a84913d3885b600738bb9479a0",
+      "stratum": "edit"
+    },
+    {
+      "id": "flask:4df377cfbfc1d15e962a61c18920b22aebc9aa41:src/flask/sessions.py:71",
+      "old": [
+        {
+          "end": 76,
+          "line": 71,
+          "name": "SecureCookieSession.__init__",
+          "occurrence": 1,
+          "path": "src/flask/sessions.py"
+        }
+      ],
+      "parent": "7b5e176d1ab23e183d0403573358299ed6562dce",
+      "repo": "flask",
+      "sha": "4df377cfbfc1d15e962a61c18920b22aebc9aa41",
+      "stratum": "edit"
+    },
+    {
+      "id": "click:edcd2dc240f7f97ca5ef5b3c1f43c34234e2fee3:src/click/core.py:1000",
+      "old": [
+        {
+          "end": 1008,
+          "line": 1000,
+          "name": "BaseCommand.main",
+          "occurrence": 2,
+          "path": "src/click/core.py"
+        }
+      ],
+      "parent": "f5e47a6fc29c515c5c23bab297e1454c054844cb",
+      "repo": "click",
+      "sha": "edcd2dc240f7f97ca5ef5b3c1f43c34234e2fee3",
+      "stratum": "ambiguous"
+    },
+    {
+      "id": "click:988c683963b14ced1b32a8cda9f9b466c32d9df1:src/click/parser.py:125",
+      "old": [
+        {
+          "end": 156,
+          "line": 125,
+          "name": "split_arg_string",
+          "occurrence": 1,
+          "path": "src/click/parser.py"
+        }
+      ],
+      "parent": "edcd2dc240f7f97ca5ef5b3c1f43c34234e2fee3",
+      "repo": "click",
+      "sha": "988c683963b14ced1b32a8cda9f9b466c32d9df1",
+      "stratum": "move"
+    },
+    {
+      "id": "click:c9f7d9d8a02f0cf9b24db6210b083e687a5cf020:src/click/decorators.py:550",
+      "old": [
+        {
+          "end": 554,
+          "line": 550,
+          "name": "HelpOption.show_help",
+          "occurrence": 1,
+          "path": "src/click/decorators.py"
+        }
+      ],
+      "parent": "0bf333e1b77b4ae0e85d387531b38930fc657f12",
+      "repo": "click",
+      "sha": "c9f7d9d8a02f0cf9b24db6210b083e687a5cf020",
+      "stratum": "rename"
+    },
+    {
+      "id": "click:0d69b6ce8b25fe31ea580c608adb8e45df3805bb:src/click/core.py:2168",
+      "old": [
+        {
+          "end": 2170,
+          "line": 2168,
+          "name": "Parameter.get_default",
+          "occurrence": 1,
+          "path": "src/click/core.py"
+        }
+      ],
+      "parent": "d791537317947448a3960662d00acf160eff2602",
+      "repo": "click",
+      "sha": "0d69b6ce8b25fe31ea580c608adb8e45df3805bb",
+      "stratum": "copy"
+    },
+    {
+      "id": "click:81a482fbfdd5a553cf4704f822ade04c3b102fbc:src/click/core.py:2911",
+      "old": [
+        {
+          "end": 2913,
+          "line": 2911,
+          "name": "Option.get_default",
+          "occurrence": 1,
+          "path": "src/click/core.py"
+        }
+      ],
+      "parent": "23780fa3efcc471137aca7c6b4624164f760a647",
+      "repo": "click",
+      "sha": "81a482fbfdd5a553cf4704f822ade04c3b102fbc",
+      "stratum": "unmatched"
+    },
+    {
+      "id": "click:d791537317947448a3960662d00acf160eff2602:src/click/decorators.py:540",
+      "old": [
+        {
+          "end": 545,
+          "line": 540,
+          "name": "help_option.callback",
+          "occurrence": 1,
+          "path": "src/click/decorators.py"
+        }
+      ],
+      "parent": "0ef55fda47bb3d0dece21197d81d8d72a4250e73",
+      "repo": "click",
+      "sha": "d791537317947448a3960662d00acf160eff2602",
+      "stratum": "unmatched"
+    },
+    {
+      "id": "click:4ece17a107d7b2e8bc3bd14356c2b53038fe41cf:src/click/exceptions.py:160",
+      "old": [
+        {
+          "end": 196,
+          "line": 160,
+          "name": "MissingParameter.format_message",
+          "occurrence": 1,
+          "path": "src/click/exceptions.py"
+        }
+      ],
+      "parent": "8a47580a00f3404e7071b9ecfec3692a1e18309f",
+      "repo": "click",
+      "sha": "4ece17a107d7b2e8bc3bd14356c2b53038fe41cf",
+      "stratum": "edit"
+    },
+    {
+      "id": "click:56db54650fd083cc35bc4891ffbda6e5e08e2762:src/click/_compat.py:333",
+      "old": [
+        {
+          "end": 339,
+          "line": 333,
+          "name": "get_text_stdin",
+          "occurrence": 1,
+          "path": "src/click/_compat.py"
+        }
+      ],
+      "parent": "988c683963b14ced1b32a8cda9f9b466c32d9df1",
+      "repo": "click",
+      "sha": "56db54650fd083cc35bc4891ffbda6e5e08e2762",
+      "stratum": "edit"
+    },
+    {
+      "id": "click:d9af5cfa009c927a96d10ed38a3e37979876a12e:src/click/utils.py:46",
+      "old": [
+        {
+          "end": 53,
+          "line": 46,
+          "name": "make_str",
+          "occurrence": 1,
+          "path": "src/click/utils.py"
+        }
+      ],
+      "parent": "187666a07b249838ef3f1bba4252bb1823b718f2",
+      "repo": "click",
+      "sha": "d9af5cfa009c927a96d10ed38a3e37979876a12e",
+      "stratum": "edit"
+    },
+    {
+      "id": "click:cba52fa76135af2edf46c154203b47106f898eb3:src/click/utils.py:177",
+      "old": [
+        {
+          "end": 178,
+          "line": 177,
+          "name": "LazyFile.__exit__",
+          "occurrence": 1,
+          "path": "src/click/utils.py"
+        }
+      ],
+      "parent": "725e3e4a8da6f45441d48ec9f6a526583b6e162c",
+      "repo": "click",
+      "sha": "cba52fa76135af2edf46c154203b47106f898eb3",
+      "stratum": "edit"
+    }
+  ],
+  "seed": 20261221
+}

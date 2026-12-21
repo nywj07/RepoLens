@@ -146,3 +146,14 @@ class BoundaryTests(unittest.TestCase):
         self.assertEqual(reader.starts, [0, 0])
         self.assertEqual(len(data), 2 * len(EXPECTED))
         self.assertTrue(all(r.modifications == 0 for r in data))
+
+
+class IndependentRanks(unittest.TestCase):
+    def test_ties_and_boundaries(self):
+        from experiments.validation.quarter_audit import average_ranks, estimate as independent
+        self.assertEqual(average_ranks([5, 2, 2, 4]), [4, 1.5, 1.5, 3])
+        pairs = [(i//3+1, i//3) for i in range(30)]
+        self.assertAlmostEqual(independent(pairs)[0], 1)
+        self.assertEqual(independent(pairs[:-1]), (None, "n_lt_30"))
+        self.assertEqual(independent([(1,i) for i in range(30)]), (None, "constant"))
+        self.assertEqual(independent(pairs, False), (None, "incomplete"))
