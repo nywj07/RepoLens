@@ -1,0 +1,44 @@
+{
+  "diffs": {
+    "only_db": [],
+    "only_tree": [],
+    "same_key_diff": []
+  },
+  "month": "2025-12",
+  "scan": {
+    "aligned": 240,
+    "annotated": 1,
+    "bucket_time": 1760528742,
+    "cc_gt_10": 13,
+    "cc_median": 2.0,
+    "cc_p90": 7.0,
+    "config_digest": "9ccdb0d6271fd081c51f726c64bf770ae94a8c61269572c05446014fb2e7fc38",
+    "docs": 161,
+    "functions": 240,
+    "month": "2025-12",
+    "parse_failures": 0,
+    "parse_ratio": 1.0,
+    "parsed_files": 18,
+    "repo_id": "requests",
+    "rev": "70298332899f25826e35e42f8d83425124f755a5",
+    "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+    "sloc": 2980,
+    "source_files": 18,
+    "total_blob_bytes": 187315
+  },
+  "seq": 135,
+  "sha": "70298332899f25826e35e42f8d83425124f755a5",
+  "snapshot": {
+    "aligned": 240,
+    "annotated": 1,
+    "cc_gt_10": 13,
+    "cc_median": 2.0,
+    "cc_p90": 7.0,
+    "docs": 161,
+    "functions": 240,
+    "parsed_files": 18,
+    "sloc": 2980,
+    "source_files": 18
+  },
+  "status": "pass"
+}
