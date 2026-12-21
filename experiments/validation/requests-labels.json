@@ -1,0 +1,117 @@
+{
+  "functions": {
+    "requests:8b560ecb24ee4fa4e839272dcf2653a4fa525a34:src/requests/auth.py:94": {
+      "annotated": 0,
+      "cc": 1,
+      "depth": 0,
+      "doc": 0,
+      "end": 96,
+      "fully": 0,
+      "name": "HTTPBasicAuth.__call__",
+      "params": 1,
+      "returns": 0,
+      "rules": "",
+      "sloc": 3
+    },
+    "requests:8b560ecb24ee4fa4e839272dcf2653a4fa525a34:src/requests/cookies.py:440": {
+      "annotated": 0,
+      "cc": 4,
+      "depth": 1,
+      "doc": 0,
+      "end": 452,
+      "fully": 0,
+      "name": "_copy_cookie_jar",
+      "params": 1,
+      "returns": 0,
+      "rules": "",
+      "sloc": 10
+    },
+    "requests:8b560ecb24ee4fa4e839272dcf2653a4fa525a34:src/requests/exceptions.py:17": {
+      "annotated": 0,
+      "cc": 4,
+      "depth": 1,
+      "doc": 1,
+      "end": 24,
+      "fully": 0,
+      "name": "RequestException.__init__",
+      "params": 2,
+      "returns": 0,
+      "rules": "",
+      "sloc": 7
+    },
+    "requests:8b560ecb24ee4fa4e839272dcf2653a4fa525a34:src/requests/sessions.py:159": {
+      "annotated": 0,
+      "cc": 15,
+      "depth": 3,
+      "doc": 1,
+      "end": 280,
+      "fully": 0,
+      "name": "SessionRedirectMixin.resolve_redirects",
+      "params": 9,
+      "returns": 0,
+      "rules": "S01 S02 S04",
+      "sloc": 80
+    },
+    "requests:8b560ecb24ee4fa4e839272dcf2653a4fa525a34:src/requests/utils.py:984": {
+      "annotated": 0,
+      "cc": 5,
+      "depth": 1,
+      "doc": 1,
+      "end": 1010,
+      "fully": 0,
+      "name": "prepend_scheme_if_needed",
+      "params": 2,
+      "returns": 0,
+      "rules": "",
+      "sloc": 13
+    }
+  },
+  "groups": {
+    "requests:d58d8aa2f45c3575268d6d5250745ef69f9cf8b7": {
+      "edges": [
+        [
+          "src/requests/sessions.py",
+          500,
+          "src/requests/sessions.py",
+          500
+        ]
+      ],
+      "parent": "91a3eabd3dcc4d7f36dd8249e4777a90ef9b4305"
+    },
+    "requests:d63e94f552ebf77ccf45d97e5863ac46500fa2c7": {
+      "edges": [
+        [
+          "requests/auth.py",
+          94,
+          "src/requests/auth.py",
+          94
+        ],
+        [
+          "requests/exceptions.py",
+          17,
+          "src/requests/exceptions.py",
+          17
+        ],
+        [
+          "requests/cookies.py",
+          440,
+          "src/requests/cookies.py",
+          440
+        ],
+        [
+          "requests/utils.py",
+          984,
+          "src/requests/utils.py",
+          984
+        ],
+        [
+          "requests/sessions.py",
+          159,
+          "src/requests/sessions.py",
+          159
+        ]
+      ],
+      "parent": "e9fa2e2da3076e4f55f18b3f4a169c7b3916b272"
+    }
+  }
+}
