@@ -1022,7 +1022,7 @@ git -C $repo show -s --format='%H %P %ct' $sha
 
 #### 步骤 5　运行验收，自动保存结果
 
-- [ ] **B05.5**　执行本模块的测试，记录通过、失败和跳过数。**（预留：真实 Requests 验收与 coverage 联调未完成，整体保留未勾选）**
+- [x] **B05.5**　执行本模块的测试，记录通过、失败和跳过数。**（已完成，2026-12-21）** acceptance 23 通过、micro 11 通过、全量 255 通过；coverage --branch 分支覆盖率 **84% ≥ 80%** 达标（TOTAL 140/1112 分支）。证据 `worklog/B/evidence/B05/coverage-report.txt`。
 
 **自动比对**　自动核对各轮的结束点、基线、样本数、缓存来源与输出差异。逐项比对两个版本的全扫结果，生成仅树中、仅库中及同键不同值清单。
 
@@ -1063,7 +1063,8 @@ python -m unittest discover -s tests/acceptance -p test_micro_repo.py -v
 > - ✅ B05.1 / B05.2 脚本与 `test_bench.py`（三档计时字段、全扫一致性核对）—— 已完成（commit 1290e26）。
 > - ✅ **B05.3 三档冷/热实测（已完成，2026-12-20）**—— `experiments/perf/bench.py`（commit 8f7824b）驱动 18 轮（100/500/完整 × 冷/热 × 3 次），`--experiment-id` 隔离 run_id。冷中位墙钟 24.28/34.11/33.56s，热 25.58/33.39/34.40s（OS 页缓存口径，非 AST 命中，见脚本注释）。三档六组业务表行数与 A 的请求基准逐行一致（排除 run_id）。结果见 `experiments/perf/runs.csv`。
 > - ✅ **B05.4 两份快照独立全扫对照（已完成，2026-12-20）**—— 选 2023-01（requests/ 根）与 2025-12（src/requests/ 根），`verify.py` + `full_scan --roots` 独立展开全树，source_files/parsed/sloc/functions/cc_median/cc_p90 与 snapshots 逐项一致，only_tree/only_db/same_key_diff 均空 → `pass`。证据见 `worklog/B/evidence/B05/`。
-> - ⏳ 待办：向 A06 提交 M2 摘要；B05.5 验收(微仓+真实)与 coverage 联调；确认后进入 M3。
+> - ✅ **B05.5 验收（已完成，2026-12-21）**—— acceptance 23、micro 11、全量 255 通过；coverage --branch 分支 84%（≥80% 达标）。证据 `worklog/B/evidence/B05/coverage-report.txt`。
+> - ⏳ 仅剩：向 A06 提交 M2 摘要并请签收；确认后进入 M3（B06）。
 
 **下一步 → 阶段三（M3） · B06.1　核对另外两个仓库的四份快照**
 

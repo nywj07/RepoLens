@@ -4,10 +4,9 @@
 > 本记录仅用于个人进度、日志与证据，按 GUIDE_B「每卡交付操作」脱敏后备份到 `baceup_B`。
 
 ## 当前编号
-- 正在：M2（B03–B05），B03/B04/B05.3/B05.4 代码与实测已完成；待 B05.5 验收联调与 A06 汇总
-- 分支：`feat/b-m2`（已并入 origin/main 的 A06 集成 + 87fe318；本地 4 个新增提交）
-- 最近合并结果：已 merge origin/main（9444af3），含 `--experiment-id` 隔离与 `register_artifacts`
-- 测试：`.venv312` `python -m unittest discover -s tests` → 255 passed（2026-12-21）
+- 正在：M2（B03–B05）B03/B04/B05.3/B05.4/B05.5 全部完成；仅剩向 A06 汇总并请签收 → M3
+- 分支：`feat/b-m2`（已并入 origin/main 的 A06 集成 + 87fe318；已推送 origin）
+- 测试：`.venv312` `python -m unittest discover -s tests` → 255 passed；coverage --branch 分支 84%（2026-12-21）
 
 ---
 
@@ -25,12 +24,13 @@
 - [x] full_scan.py 增强 `roots` 参数 —— commit 5dca643（已提）
 - [x] **B05.3 三档冷/热实测（已完成，2026-12-20）** —— `experiments/perf/bench.py`（commit 8f7824b）18 轮；业务表行数与 requests-v2.sqlite 逐行一致（除 run_id）
 - [x] **B05.4 两份快照独立全扫对照（已完成，2026-12-20）** —— 2023-01 / 2025-12，verify.py + full_scan roots，三清单全空 → pass；证据 `worklog/B/evidence/B05/`
+- [x] **B05.5 验收（已完成，2026-12-21）** —— acceptance 23 + micro 11 + 全量 255 通过；coverage --branch 分支 84%（≥80% 达标）；证据 `worklog/B/evidence/B05/coverage-report.txt`
 
 ## 待办 / 恢复步骤
-- B05.5 验收：真实 Requests 回归 + coverage（≥80% 分支），联调后整体勾选。
-- 向 A06 汇总 M2 摘要（性能 runs.csv + 双快照对照结论）；A 签收后进入 M3（B06）。
-- 推送 `feat/b-m2` 4 个新增提交到 origin，并同步备份。
+- 向 A06 汇总 M2 摘要（性能 runs.csv + 双快照对照 + 覆盖）；A 签收后进入 M3（B06）。
+- 推送 `feat/b-m2`（已推送 origin/feat/b-m2 至 8f7824b）。
+- 备份同步：GUIDE_B/ROADMAP_B/progress/run.log/evidence 待同步到 `backup_B`。
 
 ## 备份状态
-- 备份目录：`RepoLens-backup_B`（standalone，远端 `backup_B` @ 8bfb777 已同步 M2 文档进度）
-- 待同步：GUIDE_B-v8.md、ROADMAP_B-v2.md、progress.md、run.log、evidence/B05/
+- 备份目录：`RepoLens-backup_B`（standalone，远端 `backup_B` @ 79f12a9 已同步 B05 进度）
+- 待同步：B05.5 coverage 证据、GUIDE/ROADMAP progress 最新状态

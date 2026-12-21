@@ -16,3 +16,5 @@
 - 2026-12-20 | B05.3 | bench.py 三档冷/热 18 轮 (tmp/bench) | 0 | 业务表行数与 requests-v2.sqlite 逐行一致(除 run_id) | experiments/perf/bench.py, runs.csv | worklog/B/evidence/B05/ | 冷中位 24.3/34.1/33.6s
 - 2026-12-20 | B05.4 | verify.py + full_scan roots 全扫 2023-01/2025-12 | 0 | only_tree/only_db/same_key_diff 全空 pass | experiments/perf/verify.py | worklog/B/evidence/B05/snapshot-*.json | 两月均与 snapshots 一致
 - 2026-12-21 | B05 | 提交 bench/verify/runs.csv/test_bench 增强 (commit 8f7824b)，全测试 255 pass | 0 | done | experiments/perf/*, tests/integration/storage/test_bench.py | feat/b-m2 | 待推送+备份
+
+- 2026-12-21 | B05.5 | 验收：acceptance 23 + micro 11 + 全量 255 通过；coverage --branch 分支 84%(140/1112) | 0 | ≥80% 达标 | coverage report | worklog/B/evidence/B05/coverage-report.txt | B05.5 勾选为完成

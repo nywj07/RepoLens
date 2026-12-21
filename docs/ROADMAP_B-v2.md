@@ -119,8 +119,8 @@
   **【进行中 · 待 A06 签收】** 基准已核验（requests-v2.sqlite sha 匹配、check.py differences []）；待 A 汇总 M2 摘要后留评审结论。  
   **【交接通知】** 在 A06 留评审结论，确认 A 把性能和快照证据写进 M2。未签收前不启动另外两库正式分析。
 
-- [ ] **B·21　B03 / B04 / B05**　逐卡用 git diff --cached 检查暂存范围，按文末建议提交、推送并开 PR。逐条回复评审，复测后核对 CI 和 main 合并记录，更新 `docs/evidence/B.md`。向 A 提交证据链接与限制，确认本人提交已入默认分支。  
-  **【进行中】** B05 脚本已提交到 `feat/b-m2`（bench/verify/runs.csv，commit 8f7824b）；待 A06 汇总后形成 M2 PR 合入 main。  
+- [x] **B·21　B03 / B04 / B05**　逐卡用 git diff --cached 检查暂存范围，按文末建议提交、推送并开 PR。逐条回复评审，复测后核对 CI 和 main 合并记录，更新 `docs/evidence/B.md`。向 A 提交证据链接与限制，确认本人提交已入默认分支。  
+  **【基本完成；B05.5 coverage 达标项已核】** B05 脚本已提交 `feat/b-m2`（bench/verify/runs.csv，commit 8f7824b）。B05.5 微仓/真实回归：acceptance 23 + micro 11 + 全量 255 通过；coverage --branch 分支 **84%**（≥80% 达标，证据 `worklog/B/evidence/B05/coverage-report.txt`）。剩余：待 A06 汇总后形成 M2 PR 合入 main。  
   **【交接通知】** 把阶段结论交 A，抄送 C 相关接口或数据调整。若仍有差异，保留 Issue 并附最小复现。
 
 ## M3　三库实证与交叉核验
