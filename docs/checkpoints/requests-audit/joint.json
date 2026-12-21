@@ -1,0 +1,34 @@
+{
+  "run_id": "0b5f1b0569d70d5edb4dc611bf4d0ab862f81c810e1abf61bc8cea2859bff159",
+  "tested_commit": "207d5036497586ad90fab8002df33180f375f473",
+  "tests": {
+    "requests": [
+      12,
+      0,
+      0,
+      0
+    ],
+    "micro": [
+      11,
+      0,
+      0,
+      0
+    ],
+    "all": [
+      260,
+      0,
+      0,
+      0
+    ]
+  },
+  "functions": 5,
+  "edges": 6,
+  "identical_tables": 7,
+  "paired_manifests": 18,
+  "differences": [],
+  "sha256_lf": {
+    "perf/runs-paired.csv": "2f6329e6c53ddc0915a6aacc52586fee83979cb4d0e4d8f650ce9aabe34b33b1",
+    "perf/paired-check.json": "58361aa4311063ade683e853700408b889cea91cbb9a3664eed8065bb37e0071",
+    "cochange/audit.csv": "908ab91206e6a1595fcc608421c4fd1221a6b15503b47d8f19da40a606231a42"
+  }
+}
