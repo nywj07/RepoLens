@@ -60,3 +60,15 @@ class StudyComparison(TestCase):
         errors = " ".join(validate_bundle(bundle))
         for key in ("run_id", "trial", "config_digest", "parser_key"):
             self.assertIn(key, errors)
+
+
+class PublishedStudy(TestCase):
+    def test_published_three_repository_bundle(self):
+        import json
+        from experiments.validation.audit_m3 import audit
+
+        base = Path(__file__).resolve().parents[2] / "docs/checkpoints"
+        expected = json.loads((base/"A07/audit.json").read_bytes())
+        for record in expected.values():
+            del record["trace"]
+        self.assertEqual(audit(base), expected)
