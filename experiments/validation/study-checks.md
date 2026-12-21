@@ -28,3 +28,11 @@
 恢复时逐库对照 [固定引用](../../docs/checkpoints/M3-refs.json) 和 B06.3 独立预检，记录第一父链前置基线、窗口末次提交、结束边界覆盖、累计最大提交时间、历史完整性、源码及测试目录迁移。候选目录为 flask/ 或 src/flask/、click/ 或 src/click/，测试目录为 tests/。再与 C05.2 的显式例外、共享辅助文件和歧义样例核对。差异未解决前保留 pending，禁止用候选摘要作为实测依据。
 
 2026-12-21 按文件名在 tests 下运行 unittest discover，test_m3_inputs.py 5 项、test_study.py 6 项、test_mapping.py 17 项、test_comparison.py 8 项全部通过。
+
+### A07.2 独立交付的接收检查
+
+运行 `python -m experiments.validation.m3_inputs --evidence tmp/handoff.json`。这是 A 侧的中间格式，B 可沿用自己的交付文件。按实际证据转换，缺失字段留缺，不得用模拟值补全。
+
+JSON 顶层以 flask、click 为键。每库记录包含 status（无冲突时 pass）、ref（登记的完整 SHA）、source_roots 与 test_roots 数组、start_utc 与 end_utc（UTC 秒）、baseline_sha、tip、history。可附 candidate_digest 校验按已确认根目录生成的配置。history 按第一父链由旧到新排列，至少包含前置基线至 ref，每项提供 sha、parent（第一父 SHA）、time（提交者 UTC 秒）。记录格式见 tests/acceptance/test_m3_handoff.py。
+
+按累计最大时间复算左闭右开窗口。区间外首尾覆盖、链连续性、哈希、配置或根目录冲突时返回 1 并列出差异。缺少交付字段时返回 2 并列出缺项。两库一致时输出三库候选快照及摘要，仍返回 2。接收检查只验证所给记录的内部一致性，真实 Git 来源、迁移生效范围和 C 的例外及冲突证据仍须复核。
