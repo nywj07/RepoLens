@@ -51,3 +51,7 @@ python -m unittest discover -s tests/acceptance -p "test_m3*.py" -v
 命令向标准输出写 JSON，issues 为冲突，missing 为缺项。核对 C 的 ref、基线、变更数、tip、首个越过结束边界的提交及各区间生效根。区间缺失时仅预览，冲突时不生成快照。材料齐全时首次创建候选文件，后续重新计算并核对原文件，差异时保留原件。退出 2 仍须核对独立证据来源才能正式签收。模拟测试只使用合成链内部记录，无真实扩库结果。
 
 本轮专项 16/16，全量 286/286，零失败、错误、跳过。B06.3 待输入。
+
+### A07.2 正式签收
+
+2026-12-21 通过。B 的 [独立预检](https://github.com/nywj07/RepoLens/blob/17cb463c80179f8d3d76701f695a059c9409519f/docs/checkpoints/B06.3-preflight.md)与 C05.2 一致。完整克隆 pallets/flask、pallets/click 到 repos 下，获取 B 提交后运行 `python -m experiments.validation.replay_m3`。两次重建 [三库冻结记录](../../docs/checkpoints/A07-freeze.json) 摘要相同，专项 16/16。Flask 第一父链 2283 个提交，窗口 204 次变更，校正一次。Click 1394 个提交，窗口 214 次变更，无时间校正。每库四棵树的源码、测试与总数均相符。B 的区间结论与 C 一致，迁移均在窗口之前。已核对 B、C 来源及 M2 pass。逐库配置使用 configs/study-flask.toml 与 configs/study-click.toml，保留已发布 Requests 的配置和运行标识。
