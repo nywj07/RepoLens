@@ -1,0 +1,44 @@
+{
+  "adjusted": 0,
+  "baseline_sha": "5e75fe7f9c1b820d71f482599cd6996523332d06",
+  "chain_digest": "6c5114e803dd7190ac03262f8a8d68b636c248d2ac2271189ee5f1223fd41e9c",
+  "change_count": 214,
+  "config_digest": "3ef81103a994d8d9310132bc37ef51207d59ec889034129e28acd4c52d89b90d",
+  "cst_key": "libcst-1.9.0:docs-types-v1",
+  "end_utc": 1767225600,
+  "limit": null,
+  "object_format": "sha1",
+  "parser_key": "py3.12:ast-index-v3:exec:type_comments=0:cc-v1:fp-v1:max=2097152",
+  "ref_sha": "656c391b60c93f2cb052967f7e9c66a8d678900d",
+  "repo_id": "click",
+  "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+  "samples": {
+    "1f0e6a2ecd3dd95c22290836981a38922c192596": {
+      "source_roots": [
+        "src/click/"
+      ],
+      "test_roots": [
+        "tests/"
+      ]
+    },
+    "5e75fe7f9c1b820d71f482599cd6996523332d06": {
+      "source_roots": [
+        "src/click/"
+      ],
+      "test_roots": [
+        "tests/"
+      ]
+    },
+    "82089af2e66f5150edd1355f390f7b5e4028aeff": {
+      "source_roots": [
+        "src/click/"
+      ],
+      "test_roots": [
+        "tests/"
+      ]
+    }
+  },
+  "start_utc": 1672531200,
+  "study_id": "python-evolution-2023-2025-v2",
+  "tip": "1f0e6a2ecd3dd95c22290836981a38922c192596"
+}
