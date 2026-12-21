@@ -70,3 +70,9 @@ python -m unittest discover -s tests -v
 ### A08.2 抽样冻结
 
 固定 Python 3.12，运行 `python -m experiments.validation.draw`，与 selection.json 逐项比较。种子 20261221，两次结果一致。Requests 复用 M2 五个函数与两组上下文。Flask 和 Click 各取 2025-12 月末五个函数，分层为长、短、中等、装饰、含内层定义。两库该月无 async 候选。每库十个不同子版本，共三十组，按 Git 定义变化分层，不使用追踪输出。第一次试抽时移动和歧义候选共用提交，去重导致歧义层空缺，正式抽样优先稀缺层。修改 18、未匹配 4、改名 2、移动 2、复制 2、歧义 2。各层为抽样线索，不代表判定结果。每组仅评估选中的旧定义及其可能去向。按层选取的样本不估计全库准确率。
+
+### A08.3 函数核验
+
+先运行 `python -m experiments.validation.metrics_check`。源码、参数、有效行、决策点、嵌套、首文档与签名标注从 Git 独立提取，labels.csv 按 LF 的摘要为 334a64c25abdc1ca8d7c92a88a28dc1807498d96494f6abaff2d76090df9492d。原始片段仅在个人证据目录保存。将 Requests 发布库放到 worklog/A/evidence/A06.4/requests-v2.sqlite，另两库放到 tmp/A07-release 后运行 `python -m experiments.validation.compare_metrics`。
+
+15 条中的 14 条完全一致，四项异味判断 15/15 一致。Flask.__init_subclass__ 在 2579ce9 的 app.py 第 253 行为隐式类方法。Python 3.12 的类字典验证其绑定为 classmethod。冻结实现只在显式 classmethod 时排除 cls，因而参数多计 1，完整标注少计 1。逐月从 Git 重查两库之外的 Requests 以及 Flask、Click，受影响的只有 Flask，MethodView 占 36 个函数月、Flask 类占 2 个。见 metric-audit.json。完整注解率分子相应低估，各月分母保持不变。保留原批次，修正口径需单独版本及三库复测。本次独立核验不用于调整被测算法。
