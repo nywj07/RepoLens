@@ -1,0 +1,44 @@
+{
+  "adjusted": 1,
+  "baseline_sha": "74e5263c88e51bb442879ab863a5d03292fc0a33",
+  "chain_digest": "aa2cbd6c4bb4664d535e825903349536200bc4fba35eafda2a67d2f09afd6b06",
+  "change_count": 204,
+  "config_digest": "cfa7869d9a695902d108fe2aa3aa3d4c726c04095acc72ef04a290647ac13b15",
+  "cst_key": "libcst-1.9.0:docs-types-v1",
+  "end_utc": 1767225600,
+  "limit": null,
+  "object_format": "sha1",
+  "parser_key": "py3.12:ast-index-v3:exec:type_comments=0:cc-v1:fp-v1:max=2097152",
+  "ref_sha": "49943b5a94413a530761350f04e896f76e8d620e",
+  "repo_id": "flask",
+  "run_id": "52c2fab3e9cd38c6012e2029984aaf96433199b8440b83a2d466b4e80393238c",
+  "samples": {
+    "2579ce9f18e67ec3213c6eceb5240310ccd46af8": {
+      "source_roots": [
+        "src/flask/"
+      ],
+      "test_roots": [
+        "tests/"
+      ]
+    },
+    "438edcdf01c392619449a6bdbb18f6cf72ef7bb9": {
+      "source_roots": [
+        "src/flask/"
+      ],
+      "test_roots": [
+        "tests/"
+      ]
+    },
+    "74e5263c88e51bb442879ab863a5d03292fc0a33": {
+      "source_roots": [
+        "src/flask/"
+      ],
+      "test_roots": [
+        "tests/"
+      ]
+    }
+  },
+  "start_utc": 1672531200,
+  "study_id": "python-evolution-2023-2025-v2",
+  "tip": "2579ce9f18e67ec3213c6eceb5240310ccd46af8"
+}

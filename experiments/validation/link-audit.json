@@ -1,0 +1,625 @@
+{
+  "summary": {
+    "tp": 27,
+    "fp": 0,
+    "fn": 3,
+    "decided": 30,
+    "undecidable": 0,
+    "exact": 27,
+    "accuracy": 0.9,
+    "precision": 1.0,
+    "recall": 0.9,
+    "f1": 0.9473684210526315
+  },
+  "abstain": 2,
+  "eligible": 32,
+  "no_candidates": 2,
+  "abstention_rate": 0.0625,
+  "errors": [
+    {
+      "id": "flask:1d8b53f782570b56296d7682cbbf104b6737e805:src/flask/blueprints.py:273",
+      "missing": [
+        [
+          "src/flask/blueprints.py",
+          273,
+          "src/flask/sansio/blueprints.py",
+          273
+        ]
+      ],
+      "extra": []
+    },
+    {
+      "id": "click:edcd2dc240f7f97ca5ef5b3c1f43c34234e2fee3:src/click/core.py:1000",
+      "missing": [
+        [
+          "src/click/core.py",
+          1000,
+          "src/click/core.py",
+          1232
+        ]
+      ],
+      "extra": []
+    },
+    {
+      "id": "click:c9f7d9d8a02f0cf9b24db6210b083e687a5cf020:src/click/decorators.py:550",
+      "missing": [
+        [
+          "src/click/decorators.py",
+          550,
+          "src/click/decorators.py",
+          536
+        ]
+      ],
+      "extra": []
+    }
+  ],
+  "details": [
+    {
+      "id": "requests:d63e94f552ebf77ccf45d97e5863ac46500fa2c7",
+      "path": "requests/auth.py",
+      "line": 94,
+      "methods": [
+        [
+          "qualified_name",
+          1
+        ]
+      ],
+      "targets": [
+        [
+          "src/requests/auth.py",
+          94
+        ]
+      ],
+      "candidate_count": 4
+    },
+    {
+      "id": "requests:d63e94f552ebf77ccf45d97e5863ac46500fa2c7",
+      "path": "requests/cookies.py",
+      "line": 440,
+      "methods": [
+        [
+          "qualified_name",
+          1
+        ]
+      ],
+      "targets": [
+        [
+          "src/requests/cookies.py",
+          440
+        ]
+      ],
+      "candidate_count": 1
+    },
+    {
+      "id": "requests:d63e94f552ebf77ccf45d97e5863ac46500fa2c7",
+      "path": "requests/exceptions.py",
+      "line": 17,
+      "methods": [
+        [
+          "qualified_name",
+          1
+        ]
+      ],
+      "targets": [
+        [
+          "src/requests/exceptions.py",
+          17
+        ]
+      ],
+      "candidate_count": 2
+    },
+    {
+      "id": "requests:d63e94f552ebf77ccf45d97e5863ac46500fa2c7",
+      "path": "requests/sessions.py",
+      "line": 159,
+      "methods": [
+        [
+          "qualified_name",
+          1
+        ]
+      ],
+      "targets": [
+        [
+          "src/requests/sessions.py",
+          159
+        ]
+      ],
+      "candidate_count": 1
+    },
+    {
+      "id": "requests:d63e94f552ebf77ccf45d97e5863ac46500fa2c7",
+      "path": "requests/utils.py",
+      "line": 984,
+      "methods": [
+        [
+          "qualified_name",
+          1
+        ]
+      ],
+      "targets": [
+        [
+          "src/requests/utils.py",
+          984
+        ]
+      ],
+      "candidate_count": 1
+    },
+    {
+      "id": "requests:d58d8aa2f45c3575268d6d5250745ef69f9cf8b7",
+      "path": "src/requests/sessions.py",
+      "line": 500,
+      "methods": [
+        [
+          "qualified_name",
+          1
+        ]
+      ],
+      "targets": [
+        [
+          "src/requests/sessions.py",
+          500
+        ]
+      ],
+      "candidate_count": 1
+    },
+    {
+      "id": "requests:c98e4d133ef29c46a9b68cd783087218a8075e05:src/requests/adapters.py:377",
+      "path": "src/requests/adapters.py",
+      "line": 377,
+      "methods": [
+        [
+          "struct_hash",
+          1
+        ]
+      ],
+      "targets": [
+        [
+          "src/requests/adapters.py",
+          378
+        ]
+      ],
+      "candidate_count": 1
+    },
+    {
+      "id": "requests:0c030f78d24f29a459dbf39b28b4cc765e2153d7:src/requests/models.py:790",
+      "path": "src/requests/models.py",
+      "line": 790,
+      "methods": [
+        [
+          "qualified_name",
+          1
+        ]
+      ],
+      "targets": [
+        [
+          "src/requests/models.py",
+          790
+        ]
+      ],
+      "candidate_count": 1
+    },
+    {
+      "id": "requests:145b5399486b56e00250204f033441f3fdf2f3c9:src/requests/adapters.py:378",
+      "path": "src/requests/adapters.py",
+      "line": 378,
+      "methods": [
+        [
+          "qualified_name",
+          1
+        ]
+      ],
+      "targets": [
+        [
+          "src/requests/adapters.py",
+          432
+        ]
+      ],
+      "candidate_count": 1
+    },
+    {
+      "id": "requests:eeafb6ab3a54ab01cbf864d452ea30f5fdb67ce8:src/requests/adapters.py:75",
+      "path": "src/requests/adapters.py",
+      "line": 75,
+      "methods": [
+        [
+          "qualified_name",
+          1
+        ]
+      ],
+      "targets": [
+        [
+          "src/requests/adapters.py",
+          75
+        ]
+      ],
+      "candidate_count": 1
+    },
+    {
+      "id": "requests:90fee0876aea97c639b3bf698d83a12876d2f160:src/requests/adapters.py:90",
+      "path": "src/requests/adapters.py",
+      "line": 90,
+      "methods": [
+        [
+          "qualified_name",
+          1
+        ]
+      ],
+      "targets": [
+        [
+          "src/requests/adapters.py",
+          76
+        ]
+      ],
+      "candidate_count": 1
+    },
+    {
+      "id": "requests:9a40d1277807f0a4f26c9a37eea8ec90faa8aadc:src/requests/adapters.py:75",
+      "path": "src/requests/adapters.py",
+      "line": 75,
+      "methods": [
+        [
+          "qualified_name",
+          1
+        ]
+      ],
+      "targets": [
+        [
+          "src/requests/adapters.py",
+          81
+        ]
+      ],
+      "candidate_count": 1
+    },
+    {
+      "id": "requests:5b4b64c3467fd7a3c03f91ee641aaa348b6bed3b:src/requests/utils.py:207",
+      "path": "src/requests/utils.py",
+      "line": 207,
+      "methods": [
+        [
+          "qualified_name",
+          1
+        ]
+      ],
+      "targets": [
+        [
+          "src/requests/utils.py",
+          207
+        ]
+      ],
+      "candidate_count": 1
+    },
+    {
+      "id": "requests:26bea1e498d6e234fbc9ce8e07c0389bac73810b:requests/adapters.py:436",
+      "path": "requests/adapters.py",
+      "line": 436,
+      "methods": [
+        [
+          "qualified_name",
+          1
+        ]
+      ],
+      "targets": [
+        [
+          "requests/adapters.py",
+          435
+        ]
+      ],
+      "candidate_count": 1
+    },
+    {
+      "id": "flask:1d8b53f782570b56296d7682cbbf104b6737e805:src/flask/blueprints.py:273",
+      "path": "src/flask/blueprints.py",
+      "line": 273,
+      "methods": [
+        [
+          "deleted",
+          0
+        ]
+      ],
+      "targets": [],
+      "candidate_count": 1
+    },
+    {
+      "id": "flask:adf363679da2d9a5ddc564bb2da563c7ca083916:src/flask/sansio/blueprints.py:500",
+      "path": "src/flask/sansio/blueprints.py",
+      "line": 500,
+      "methods": [],
+      "targets": [
+        [
+          "src/flask/sansio/blueprints.py",
+          500
+        ]
+      ],
+      "candidate_count": 19
+    },
+    {
+      "id": "flask:0e0e8ddcdc2bd572cdecd371bc0f309ac62ee9c4:src/flask/globals.py:23",
+      "path": "src/flask/globals.py",
+      "line": 23,
+      "methods": [
+        [
+          "deleted",
+          0
+        ]
+      ],
+      "targets": [],
+      "candidate_count": 0
+    },
+    {
+      "id": "flask:99ce7ed0e40686ec2583f90bd1cca37a207b4ea7:src/flask/sansio/scaffold.py:709",
+      "path": "src/flask/sansio/scaffold.py",
+      "line": 709,
+      "methods": [
+        [
+          "deleted",
+          0
+        ]
+      ],
+      "targets": [],
+      "candidate_count": 0
+    },
+    {
+      "id": "flask:1ee22e1736ffd12c2222cd6215ed04ec1592adaa:src/flask/json/__init__.py:217",
+      "path": "src/flask/json/__init__.py",
+      "line": 217,
+      "methods": [
+        [
+          "qualified_name",
+          1
+        ]
+      ],
+      "targets": [
+        [
+          "src/flask/json/__init__.py",
+          108
+        ]
+      ],
+      "candidate_count": 1
+    },
+    {
+      "id": "flask:330123258e8c3dc391cbe55ab1ed94891ca83af3:src/flask/helpers.py:400",
+      "path": "src/flask/helpers.py",
+      "line": 400,
+      "methods": [
+        [
+          "qualified_name",
+          1
+        ]
+      ],
+      "targets": [
+        [
+          "src/flask/helpers.py",
+          407
+        ]
+      ],
+      "candidate_count": 1
+    },
+    {
+      "id": "flask:a4ea5df5d565128118b6ceaaf372233eef23e238:src/flask/ctx.py:247",
+      "path": "src/flask/ctx.py",
+      "line": 247,
+      "methods": [
+        [
+          "qualified_name",
+          1
+        ]
+      ],
+      "targets": [
+        [
+          "src/flask/ctx.py",
+          249
+        ]
+      ],
+      "candidate_count": 1
+    },
+    {
+      "id": "flask:a8956feba1e40105e7bc78fa62ce36c58d1c91e1:src/flask/blueprints.py:104",
+      "path": "src/flask/blueprints.py",
+      "line": 104,
+      "methods": [
+        [
+          "qualified_name",
+          1
+        ]
+      ],
+      "targets": [
+        [
+          "src/flask/blueprints.py",
+          104
+        ]
+      ],
+      "candidate_count": 1
+    },
+    {
+      "id": "flask:3237fff4b86227a84913d3885b600738bb9479a0:src/flask/cli.py:292",
+      "path": "src/flask/cli.py",
+      "line": 292,
+      "methods": [
+        [
+          "qualified_name",
+          1
+        ]
+      ],
+      "targets": [
+        [
+          "src/flask/cli.py",
+          292
+        ]
+      ],
+      "candidate_count": 1
+    },
+    {
+      "id": "flask:4df377cfbfc1d15e962a61c18920b22aebc9aa41:src/flask/sessions.py:71",
+      "path": "src/flask/sessions.py",
+      "line": 71,
+      "methods": [
+        [
+          "qualified_name",
+          1
+        ]
+      ],
+      "targets": [
+        [
+          "src/flask/sessions.py",
+          75
+        ]
+      ],
+      "candidate_count": 1
+    },
+    {
+      "id": "click:edcd2dc240f7f97ca5ef5b3c1f43c34234e2fee3:src/click/core.py:1000",
+      "path": "src/click/core.py",
+      "line": 1000,
+      "methods": [
+        [
+          "ambiguous",
+          0
+        ]
+      ],
+      "targets": [],
+      "candidate_count": 24
+    },
+    {
+      "id": "click:988c683963b14ced1b32a8cda9f9b466c32d9df1:src/click/parser.py:125",
+      "path": "src/click/parser.py",
+      "line": 125,
+      "methods": [
+        [
+          "struct_hash",
+          1
+        ]
+      ],
+      "targets": [
+        [
+          "src/click/shell_completion.py",
+          436
+        ]
+      ],
+      "candidate_count": 1
+    },
+    {
+      "id": "click:c9f7d9d8a02f0cf9b24db6210b083e687a5cf020:src/click/decorators.py:550",
+      "path": "src/click/decorators.py",
+      "line": 550,
+      "methods": [
+        [
+          "deleted",
+          0
+        ]
+      ],
+      "targets": [],
+      "candidate_count": 1
+    },
+    {
+      "id": "click:0d69b6ce8b25fe31ea580c608adb8e45df3805bb:src/click/core.py:2168",
+      "path": "src/click/core.py",
+      "line": 2168,
+      "methods": [],
+      "targets": [
+        [
+          "src/click/core.py",
+          2168
+        ]
+      ],
+      "candidate_count": 26
+    },
+    {
+      "id": "click:81a482fbfdd5a553cf4704f822ade04c3b102fbc:src/click/core.py:2911",
+      "path": "src/click/core.py",
+      "line": 2911,
+      "methods": [
+        [
+          "ambiguous",
+          0
+        ]
+      ],
+      "targets": [],
+      "candidate_count": 29
+    },
+    {
+      "id": "click:d791537317947448a3960662d00acf160eff2602:src/click/decorators.py:540",
+      "path": "src/click/decorators.py",
+      "line": 540,
+      "methods": [
+        [
+          "deleted",
+          0
+        ]
+      ],
+      "targets": [],
+      "candidate_count": 1
+    },
+    {
+      "id": "click:4ece17a107d7b2e8bc3bd14356c2b53038fe41cf:src/click/exceptions.py:160",
+      "path": "src/click/exceptions.py",
+      "line": 160,
+      "methods": [
+        [
+          "qualified_name",
+          1
+        ]
+      ],
+      "targets": [
+        [
+          "src/click/exceptions.py",
+          160
+        ]
+      ],
+      "candidate_count": 1
+    },
+    {
+      "id": "click:56db54650fd083cc35bc4891ffbda6e5e08e2762:src/click/_compat.py:333",
+      "path": "src/click/_compat.py",
+      "line": 333,
+      "methods": [
+        [
+          "qualified_name",
+          1
+        ]
+      ],
+      "targets": [
+        [
+          "src/click/_compat.py",
+          337
+        ]
+      ],
+      "candidate_count": 1
+    },
+    {
+      "id": "click:d9af5cfa009c927a96d10ed38a3e37979876a12e:src/click/utils.py:46",
+      "path": "src/click/utils.py",
+      "line": 46,
+      "methods": [
+        [
+          "qualified_name",
+          1
+        ]
+      ],
+      "targets": [
+        [
+          "src/click/utils.py",
+          46
+        ]
+      ],
+      "candidate_count": 1
+    },
+    {
+      "id": "click:cba52fa76135af2edf46c154203b47106f898eb3:src/click/utils.py:177",
+      "path": "src/click/utils.py",
+      "line": 177,
+      "methods": [
+        [
+          "qualified_name",
+          1
+        ]
+      ],
+      "targets": [
+        [
+          "src/click/utils.py",
+          180
+        ]
+      ],
+      "candidate_count": 1
+    }
+  ]
+}
