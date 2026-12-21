@@ -309,5 +309,22 @@
   post-merge: 本地 main 同步 a4e671b；Python 3.12.4；pip check OK；unittest 251 OK, exit 0
   CI: main tests success（run 50489564505/job 155788995708）
   evidence: worklog/C/evidence/2026-12-19-pr17-merge.txt
-  backup: 本轮同步中（推完后核对 SHA）
+  backup: 已同步 backup_C = 2aaa4e26a58a18ef1a8db9af4fb9ecc1186e6e53（远端一致）
   next: 等 A07 双库结果；等 feat/a-m2 87fe318、b-m2 剩余提交合入
+
+[2026-12-21] A/B 更新（M2 pass）+ C05.2 核对交付
+  branch: feat/c-m3  sha: 23ac01b（基于 main 243e1b8）
+  main: 243e1b8（A06.6/A06.7/A07.1 + B PR #13；b-m2/a-m2 已无未合入提交）
+  test(main): Ran 270, OK, exit 0
+  refs: flask 49943b5a…、click 656c391b…（与本地 repos/ 克隆 HEAD 一致）
+  window: Flask baseline 74e5263c tip 2579ce9f 204 changes；
+          Click baseline 5e75fe7f tip 1f0e6a2e 214 changes
+  layout: 窗口内 flask/=0 click/=0，仅 src/flask/、src/click/ 与 tests/
+  mapping: Flask 9/1/30→31；Click 7/1/13→22；ambiguous 0；无显式覆盖
+  changed: docs/checkpoints/C05.2-mapping.md（新增）
+  test(branch): mapping 17/17
+  commit: 23ac01b docs(c05): 补充 Flask/Click 映射核对与交付依据
+  PR: #18 https://github.com/nywj07/RepoLens/pull/18；CI success（run 50782310341/job 156711524700）
+  status: open / mergeable clean / 未合并（需用户明确授权）
+  evidence: worklog/C/evidence/C05.2/reconcile.txt
+  next: 等授权合并 PR #18；A07.2 待 B06.3 预检历史

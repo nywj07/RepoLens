@@ -1,0 +1,47 @@
+C05.2 映射交付核对（2026-12-21，对应 M2 pass 与 M3 登记引用）
+
+main 更新:
+  main: a4e671b -> 243e1b8 "Merge A06.6, A06.7 and A07.1"
+  A06.6/A06.7: Requests 联合验收与 M2 判定 pass；M2.md/M2.json 已合入
+  A07.1: test(study) 三库可比性检查（af87578）；a-m3 分支 d1ce826 准备 A07.2（pending）
+  B 的 PR #13（B05 计时/快照，dcc139c 等）已合入 main
+  main 全量: Ran 270 tests, OK, exit 0
+
+M3 登记引用（docs/checkpoints/M3-refs.json）:
+  pallets/flask = 49943b5a94413a530761350f04e896f76e8d620e
+  pallets/click = 656c391b60c93f2cb052967f7e9c66a8d678900d
+  本地 repos/flask、repos/click 克隆 HEAD 与上述 ref 一致
+
+按第一父链累计最大提交时间、UTC [2023-01-01, 2026-01-01) 核对:
+  Flask: baseline 74e5263c88e51bb442879ab863a5d03292fc0a33，204 次窗口变更，
+         tip 2579ce9f18e67ec3213c6eceb5240310ccd46af8，boundary eb58d862...
+  Click: baseline 5e75fe7f9c1b820d71f482599cd6996523332d06，214 次窗口变更，
+         tip 1f0e6a2ecd3dd95c22290836981a38922c192596，boundary dacca25f...
+  树布局（baseline/mid/tip/ref）:
+    Flask: flask/=0（全部树）；src/flask/ 22→24；tests/ 40→41
+    Click: click/=0（全部树）；src/click/ 16→17；tests/ 21→30（ref 树 tests=59，窗口外）
+  迁移都在窗口之前: Flask ca278a8（2019-06-01）；Click 079f91a（2020-03-06）
+
+映射解析（公共 study 配置、空覆盖表、source_roots+test_roots、shared globs）:
+  Flask baseline: confirmed 9 / skipped 1(conftest) / other 30 / ambiguous 0
+  Flask tip:      confirmed 9 / skipped 1 / other 31 / ambiguous 0
+  Click baseline: confirmed 7 / skipped 1 / other 13 / ambiguous 0
+  Click tip:      confirmed 7 / skipped 1 / other 22 / ambiguous 0
+  无辅助文件误命中；无歧义；无需显式覆盖
+
+交付文档:
+  docs/checkpoints/C05.2-mapping.md（新增，含登记 ref、baseline/tip/boundary、
+  树核对、映射结果与复现命令）
+  commit 23ac01b docs(c05): 补充 Flask/Click 映射核对与交付依据
+  PR #18 https://github.com/nywj07/RepoLens/pull/18
+  CI: tests completed success（run 50782310341 / job 156711524700，completed 2026-12-21T10:41:01Z；
+      另 push run 50782220380 / job 156711206110 success）
+  状态: open / mergeable clean / 未合并（需用户明确授权后再合并）
+
+测试:
+  tests/unit/statistics/test_mapping.py: Ran 17 tests, OK
+  main 243e1b8 全量: Ran 270 tests, OK
+
+待办:
+  A07.2 仍需 B06.3 独立预检历史与 A 的候选摘要对照（feat/a-m3 d1ce826 pending）
+  A07 双库正式结果尚未产出；C05.3 的 20 条核验与 C05.4/C05.5 三库对照继续等待
