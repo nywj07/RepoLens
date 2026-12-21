@@ -1,0 +1,1166 @@
+{
+  "rates": {
+    "all": [
+      [
+        54,
+        72,
+        0.75
+      ],
+      [
+        1,
+        18,
+        0.05555555555555555
+      ]
+    ],
+    "2023-01": [
+      [
+        0,
+        1,
+        0.0
+      ],
+      [
+        1,
+        1,
+        1.0
+      ]
+    ],
+    "2023-02": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2023-03": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2023-04": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2023-05": [
+      [
+        1,
+        1,
+        1.0
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2023-06": [
+      [
+        1,
+        2,
+        0.5
+      ],
+      [
+        0,
+        1,
+        0.0
+      ]
+    ],
+    "2023-07": [
+      [
+        1,
+        1,
+        1.0
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2023-08": [
+      [
+        4,
+        7,
+        0.5714285714285714
+      ],
+      [
+        0,
+        3,
+        0.0
+      ]
+    ],
+    "2023-09": [
+      [
+        1,
+        1,
+        1.0
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2023-10": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2023-11": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2023-12": [
+      [
+        1,
+        3,
+        0.3333333333333333
+      ],
+      [
+        0,
+        2,
+        0.0
+      ]
+    ],
+    "2024-01": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2024-02": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2024-03": [
+      [
+        1,
+        1,
+        1.0
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2024-04": [
+      [
+        0,
+        1,
+        0.0
+      ],
+      [
+        0,
+        1,
+        0.0
+      ]
+    ],
+    "2024-05": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2024-06": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2024-07": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2024-08": [
+      [
+        1,
+        1,
+        1.0
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2024-09": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2024-10": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2024-11": [
+      [
+        17,
+        18,
+        0.9444444444444444
+      ],
+      [
+        0,
+        1,
+        0.0
+      ]
+    ],
+    "2024-12": [
+      [
+        2,
+        4,
+        0.5
+      ],
+      [
+        0,
+        2,
+        0.0
+      ]
+    ],
+    "2025-01": [
+      [
+        1,
+        1,
+        1.0
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2025-02": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2025-03": [
+      [
+        1,
+        1,
+        1.0
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2025-04": [
+      [
+        1,
+        2,
+        0.5
+      ],
+      [
+        0,
+        1,
+        0.0
+      ]
+    ],
+    "2025-05": [
+      [
+        6,
+        7,
+        0.8571428571428571
+      ],
+      [
+        0,
+        1,
+        0.0
+      ]
+    ],
+    "2025-06": [
+      [
+        0,
+        1,
+        0.0
+      ],
+      [
+        0,
+        1,
+        0.0
+      ]
+    ],
+    "2025-07": [
+      [
+        5,
+        6,
+        0.8333333333333334
+      ],
+      [
+        0,
+        1,
+        0.0
+      ]
+    ],
+    "2025-08": [
+      [
+        3,
+        3,
+        1.0
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2025-09": [
+      [
+        3,
+        4,
+        0.75
+      ],
+      [
+        0,
+        1,
+        0.0
+      ]
+    ],
+    "2025-10": [
+      [
+        2,
+        4,
+        0.5
+      ],
+      [
+        0,
+        2,
+        0.0
+      ]
+    ],
+    "2025-11": [
+      [
+        2,
+        2,
+        1.0
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ],
+    "2025-12": [
+      [
+        0,
+        0,
+        null
+      ],
+      [
+        0,
+        0,
+        null
+      ]
+    ]
+  },
+  "quarters": [
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2023Q1",
+      "stratum": "all",
+      "n": 472,
+      "rho": 0.015961216291202333,
+      "reason": null,
+      "exclusions": {
+        "ambiguous": 34
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2023Q1",
+      "stratum": "1-10",
+      "n": 332,
+      "rho": 0.00870426512489427,
+      "reason": null,
+      "exclusions": {
+        "ambiguous": 26
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2023Q1",
+      "stratum": "11-30",
+      "n": 117,
+      "rho": -0.04485823270754832,
+      "reason": null,
+      "exclusions": {
+        "ambiguous": 7
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2023Q1",
+      "stratum": "31-60",
+      "n": 17,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {
+        "ambiguous": 1
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2023Q1",
+      "stratum": "61+",
+      "n": 6,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2023Q2",
+      "stratum": "all",
+      "n": 478,
+      "rho": 0.07856160745715156,
+      "reason": null,
+      "exclusions": {
+        "ambiguous": 33
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2023Q2",
+      "stratum": "1-10",
+      "n": 336,
+      "rho": 0.013463695140812006,
+      "reason": null,
+      "exclusions": {
+        "ambiguous": 27
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2023Q2",
+      "stratum": "11-30",
+      "n": 119,
+      "rho": -0.08780398756199582,
+      "reason": null,
+      "exclusions": {
+        "ambiguous": 5
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2023Q2",
+      "stratum": "31-60",
+      "n": 17,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {
+        "ambiguous": 1
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2023Q2",
+      "stratum": "61+",
+      "n": 6,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2023Q3",
+      "stratum": "all",
+      "n": 443,
+      "rho": 0.2939366895526783,
+      "reason": null,
+      "exclusions": {
+        "deleted": 26,
+        "ambiguous": 42,
+        "added": 22
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2023Q3",
+      "stratum": "1-10",
+      "n": 317,
+      "rho": 0.14170471169909,
+      "reason": null,
+      "exclusions": {
+        "deleted": 12,
+        "ambiguous": 34
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2023Q3",
+      "stratum": "11-30",
+      "n": 104,
+      "rho": 0.04073616359285733,
+      "reason": null,
+      "exclusions": {
+        "deleted": 13,
+        "ambiguous": 7
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2023Q3",
+      "stratum": "31-60",
+      "n": 16,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {
+        "deleted": 1,
+        "ambiguous": 1
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2023Q3",
+      "stratum": "61+",
+      "n": 6,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2023Q4",
+      "stratum": "all",
+      "n": 468,
+      "rho": 0.027168629390539836,
+      "reason": null,
+      "exclusions": {
+        "ambiguous": 40
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2023Q4",
+      "stratum": "1-10",
+      "n": 325,
+      "rho": 0.07233147848598205,
+      "reason": null,
+      "exclusions": {
+        "ambiguous": 32
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2023Q4",
+      "stratum": "11-30",
+      "n": 118,
+      "rho": -0.07389720476337258,
+      "reason": null,
+      "exclusions": {
+        "ambiguous": 7
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2023Q4",
+      "stratum": "31-60",
+      "n": 18,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {
+        "ambiguous": 1
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2023Q4",
+      "stratum": "61+",
+      "n": 7,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2024Q1",
+      "stratum": "all",
+      "n": 467,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {
+        "ambiguous": 41
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2024Q1",
+      "stratum": "1-10",
+      "n": 324,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {
+        "ambiguous": 33
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2024Q1",
+      "stratum": "11-30",
+      "n": 118,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {
+        "ambiguous": 7
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2024Q1",
+      "stratum": "31-60",
+      "n": 18,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {
+        "ambiguous": 1
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2024Q1",
+      "stratum": "61+",
+      "n": 7,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2024Q2",
+      "stratum": "all",
+      "n": 484,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {
+        "ambiguous": 24
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2024Q2",
+      "stratum": "1-10",
+      "n": 338,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {
+        "ambiguous": 19
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2024Q2",
+      "stratum": "11-30",
+      "n": 121,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {
+        "ambiguous": 4
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2024Q2",
+      "stratum": "31-60",
+      "n": 18,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {
+        "ambiguous": 1
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2024Q2",
+      "stratum": "61+",
+      "n": 7,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2024Q3",
+      "stratum": "all",
+      "n": 484,
+      "rho": 0.13293462177059912,
+      "reason": null,
+      "exclusions": {
+        "ambiguous": 24
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2024Q3",
+      "stratum": "1-10",
+      "n": 338,
+      "rho": null,
+      "reason": "constant",
+      "exclusions": {
+        "ambiguous": 19
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2024Q3",
+      "stratum": "11-30",
+      "n": 121,
+      "rho": -0.07381940485768554,
+      "reason": null,
+      "exclusions": {
+        "ambiguous": 4
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2024Q3",
+      "stratum": "31-60",
+      "n": 18,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {
+        "ambiguous": 1
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2024Q3",
+      "stratum": "61+",
+      "n": 7,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2024Q4",
+      "stratum": "all",
+      "n": 463,
+      "rho": 0.21557172784013787,
+      "reason": null,
+      "exclusions": {
+        "deleted": 2,
+        "ambiguous": 43,
+        "added": 12
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2024Q4",
+      "stratum": "1-10",
+      "n": 324,
+      "rho": 0.04761088859185339,
+      "reason": null,
+      "exclusions": {
+        "deleted": 1,
+        "ambiguous": 32
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2024Q4",
+      "stratum": "11-30",
+      "n": 115,
+      "rho": 0.0422852288919529,
+      "reason": null,
+      "exclusions": {
+        "ambiguous": 9,
+        "deleted": 1
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2024Q4",
+      "stratum": "31-60",
+      "n": 17,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {
+        "ambiguous": 2
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2024Q4",
+      "stratum": "61+",
+      "n": 7,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2025Q1",
+      "stratum": "all",
+      "n": 488,
+      "rho": -0.010540487610041565,
+      "reason": null,
+      "exclusions": {
+        "deleted": 3,
+        "ambiguous": 34,
+        "added": 3
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2025Q1",
+      "stratum": "1-10",
+      "n": 338,
+      "rho": -0.06963342371432635,
+      "reason": null,
+      "exclusions": {
+        "deleted": 2,
+        "ambiguous": 28
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2025Q1",
+      "stratum": "11-30",
+      "n": 123,
+      "rho": 0.1486012230808496,
+      "reason": null,
+      "exclusions": {
+        "ambiguous": 5,
+        "deleted": 1
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2025Q1",
+      "stratum": "31-60",
+      "n": 20,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {
+        "ambiguous": 1
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2025Q1",
+      "stratum": "61+",
+      "n": 7,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2025Q2",
+      "stratum": "all",
+      "n": 494,
+      "rho": 0.20322126643455038,
+      "reason": null,
+      "exclusions": {
+        "ambiguous": 31,
+        "added": 1
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2025Q2",
+      "stratum": "1-10",
+      "n": 346,
+      "rho": 0.06846825662685684,
+      "reason": null,
+      "exclusions": {
+        "ambiguous": 24
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2025Q2",
+      "stratum": "11-30",
+      "n": 120,
+      "rho": -0.003626289438281236,
+      "reason": null,
+      "exclusions": {
+        "ambiguous": 6
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2025Q2",
+      "stratum": "31-60",
+      "n": 21,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {
+        "ambiguous": 1
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2025Q2",
+      "stratum": "61+",
+      "n": 7,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2025Q3",
+      "stratum": "all",
+      "n": 494,
+      "rho": 0.28504580448200556,
+      "reason": null,
+      "exclusions": {
+        "ambiguous": 31,
+        "deleted": 1,
+        "added": 5
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2025Q3",
+      "stratum": "1-10",
+      "n": 346,
+      "rho": 0.20951611388976846,
+      "reason": null,
+      "exclusions": {
+        "ambiguous": 24,
+        "deleted": 1
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2025Q3",
+      "stratum": "11-30",
+      "n": 120,
+      "rho": 0.17959094280537533,
+      "reason": null,
+      "exclusions": {
+        "ambiguous": 6
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2025Q3",
+      "stratum": "31-60",
+      "n": 21,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {
+        "ambiguous": 1
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2025Q3",
+      "stratum": "61+",
+      "n": 7,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2025Q4",
+      "stratum": "all",
+      "n": 491,
+      "rho": 0.18680140100034603,
+      "reason": null,
+      "exclusions": {
+        "ambiguous": 35,
+        "deleted": 1,
+        "added": 1
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2025Q4",
+      "stratum": "1-10",
+      "n": 344,
+      "rho": 0.13758358670890275,
+      "reason": null,
+      "exclusions": {
+        "ambiguous": 24,
+        "deleted": 1
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2025Q4",
+      "stratum": "11-30",
+      "n": 119,
+      "rho": 0.10267524310044901,
+      "reason": null,
+      "exclusions": {
+        "ambiguous": 9
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2025Q4",
+      "stratum": "31-60",
+      "n": 21,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {
+        "ambiguous": 2
+      }
+    },
+    {
+      "run_id": "5f0454463ddc1cb7c6cafcb17fb765b8d0d72cbd90ccacedaea83a26f3753e00",
+      "repo_id": "click",
+      "quarter": "2025Q4",
+      "stratum": "61+",
+      "n": 7,
+      "rho": null,
+      "reason": "n_lt_30",
+      "exclusions": {}
+    }
+  ]
+}
