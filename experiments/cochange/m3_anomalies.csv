@@ -1,0 +1,4 @@
+repo_id,month,prev_month,prev_sloc,sloc,delta_sloc,prev_functions,functions,delta_functions,prev_cc_median,cc_median,prev_cc_p90,cc_p90,parse_rate,commits,merges,diagnostics,total_source_churn,top_commit_sha,top_commit_churn,top_commit_share
+requests,2024-03,2024-02,2893,2948,55,236,238,2,2.0,2.0,7.0,7.0,1.0,3,3,0,78,a58d7f2ffb4d00b46dca2d70a3932a0b37e22fac,58,0.7436
+flask,2023-02,2023-01,4400,3970,-430,391,361,-30,1.0,2.0,5.0,5.0,1.0,13,12,94,1064,1ee22e1736ffd12c2222cd6215ed04ec1592adaa,853,0.8017
+click,2024-11,2024-10,5773,5989,216,508,522,14,2.0,2.0,7.0,7.0,1.0,19,1,612,749,0e0c00324a5af35f8995c7ff88df67b0f5594a58,159,0.2123
