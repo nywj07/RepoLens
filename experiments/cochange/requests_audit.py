@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""C04.5 independent audit for the frozen Requests v2 study.
+"""Independent audit for frozen study bundles (C04.5 Requests, C05.3 Flask/Click).
 
-Reads only Git objects from a full psf/requests clone and the frozen baseline
+Reads only Git objects from a full upstream clone and the frozen baseline
 directory. It deliberately does not import the classification, mapping or
 statistics code under test. Samples are chosen from independently derived
 S/T flags, then compared with the program's cochange.csv.
@@ -185,12 +185,15 @@ def change_flags(changes: list[FileChange]) -> dict[str, object]:
     }
 
 
-def load_rules(baseline: Path) -> Rules:
+def load_rules(baseline: Path, repo_id: str) -> Rules:
     config = tomllib.loads((baseline / "config.resolved.toml").read_text(encoding="utf-8"))
-    repo, = (item for item in config["repositories"] if item["id"] == "requests")
+    repo, = (item for item in config["repositories"] if item["id"] == repo_id)
     options = config["cochange"]
     if options.get("module_map"):
         raise ValueError("explicit module_map is not supported by this standalone audit")
+    effective = config.get("effective_map", {}).get(repo_id, {})
+    if effective.get("source") or effective.get("test"):
+        raise ValueError("explicit effective_map is not supported by this standalone audit")
     source_roots = tuple(
         root if root.endswith("/") else root + "/" for root in repo["source_roots"]
     )
@@ -424,18 +427,20 @@ def _value(value: object) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Independent audit of frozen Requests v2")
+    parser = argparse.ArgumentParser(description="Independent audit of frozen study bundles")
     parser.add_argument("--repo", default="repos/requests")
     parser.add_argument("--baseline", required=True)
-    parser.add_argument("--out", default="experiments/cochange/audit.csv")
+    parser.add_argument("--out", default="experiments/cochange/audit-m3.csv")
     parser.add_argument("--seed", type=int, default=20261217)
     parser.add_argument("--n", type=int, default=10)
+    parser.add_argument("--merge", action="store_true",
+                        help="keep rows of other repositories in --out and replace this repo_id")
     args = parser.parse_args(argv)
 
     repo = Path(args.repo)
     baseline = Path(args.baseline)
-    rules = load_rules(baseline)
     chain, freeze, program_rows = read_baseline(baseline)
+    rules = load_rules(baseline, freeze["repo_id"])
     verify_chain(repo, chain, freeze)
 
     parents: dict[str, list[str]] = {}
@@ -551,11 +556,28 @@ def main(argv: list[str] | None = None) -> int:
 
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    rows_to_write = list(out_rows)
+    if args.merge and out_path.exists():
+        with out_path.open(encoding="utf-8", newline="") as stream:
+            existing = list(csv.DictReader(stream))
+        existing = [
+            row for row in existing
+            if row.get("repo_id") != str(freeze["repo_id"])
+        ]
+        rows_to_write = existing + rows_to_write
+    repo_order = {"requests": 0, "flask": 1, "click": 2}
+    rows_to_write.sort(
+        key=lambda row: (
+            repo_order.get(str(row.get("repo_id")), 99),
+            int(row["seq"]),
+        )
+    )
     with out_path.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=list(AUDIT_COLUMNS))
         writer.writeheader()
-        writer.writerows(out_rows)
+        writer.writerows(rows_to_write)
 
+    print(f"repo: {freeze['repo_id']}")
     print(f"chain: {len(chain)} commits (baseline + {len(chain) - 1} changes), verified against git")
     print(f"sample: seed={args.seed}, n={len(out_rows)}, strata={dict(sample_meta['counts'])}, source_candidates={sample_meta['source_candidates']}")
     print(f"independent rates: sync={independent_sync_num}/{independent_sync_den}, lag3={independent_lag3_num}/{independent_lag3_den}")
