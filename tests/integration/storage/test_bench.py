@@ -84,5 +84,42 @@ class BenchTest(unittest.TestCase):
         self.assertEqual(scan_tree(str(self.repo), tip)["source_files"], 2)
 
 
+
+    def test_equal_counts_cannot_hide_replaced_file(self):
+        tree = {("file", "new.py"): 1, ("function", "a.py", "f", 1): 2}
+        saved = {("file", "old.py"): 1, ("function", "a.py", "f", 1): 3}
+        diff = mod_ver.differences(tree, saved)
+        self.assertEqual(diff["only_tree"], [("file", "new.py")])
+        self.assertEqual(diff["only_db"], [("file", "old.py")])
+        self.assertEqual(len(diff["same_key_diff"]), 1)
+        self.assertFalse(any(mod_ver.differences(tree, tree).values()))
+
+    def test_uncached_function_features(self):
+        details = {}
+        scan = scan_tree(self.repo, self.hashes["C4"], roots=["src/"], details=details)
+        self.assertEqual(scan["aligned"], 1)
+        key = ("function", "src/pkg/calc.py", "subtotal", 1)
+        self.assertEqual(details[key][2], 3)
+        self.assertTrue(details[key][-1][0])
+
+    def test_serialized_cache_keeps_lexical_metadata(self):
+        from dataclasses import asdict
+        from experiments.perf.worker import restore
+        from repolens.analysis.parser import parse_blob
+        from repolens.contracts import BlobInput
+        for source in (b"class A:\n @staticmethod\n def f(x): return x", b"def :"):
+            result = parse_blob(BlobInput("sha1", "1"*40, source))
+            self.assertEqual(restore(json.loads(json.dumps(asdict(result)))), result)
+
+    def test_csv_comparison_ignores_only_run_id(self):
+        from experiments.perf.bench import normalized
+        def read(run, value):
+            path = Path(self._tmp.name)/"sample.csv"
+            path.write_text(f"run_id,value\n{run},{value}\n", encoding="utf8")
+            return normalized(path)
+        self.assertEqual(read("cold", 1), read("warm", 1))
+        self.assertNotEqual(read("cold", 1), read("warm", 2))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
