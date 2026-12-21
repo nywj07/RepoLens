@@ -76,3 +76,11 @@ python -m unittest discover -s tests -v
 先运行 `python -m experiments.validation.metrics_check`。源码、参数、有效行、决策点、嵌套、首文档与签名标注从 Git 独立提取，labels.csv 按 LF 的摘要为 334a64c25abdc1ca8d7c92a88a28dc1807498d96494f6abaff2d76090df9492d。原始片段仅在个人证据目录保存。将 Requests 发布库放到 worklog/A/evidence/A06.4/requests-v2.sqlite，另两库放到 tmp/A07-release 后运行 `python -m experiments.validation.compare_metrics`。
 
 15 条中的 14 条完全一致，四项异味判断 15/15 一致。Flask.__init_subclass__ 在 2579ce9 的 app.py 第 253 行为隐式类方法。Python 3.12 的类字典验证其绑定为 classmethod。冻结实现只在显式 classmethod 时排除 cls，因而参数多计 1，完整标注少计 1。逐月从 Git 重查两库之外的 Requests 以及 Flask、Click，受影响的只有 Flask，MethodView 占 36 个函数月、Flask 类占 2 个。见 metric-audit.json。完整注解率分子相应低估，各月分母保持不变。保留原批次，修正口径需单独版本及三库复测。本次独立核验不用于调整被测算法。
+
+### A08.4 关联核验
+
+先运行 `python -m experiments.validation.reference_links`。完整文件和补丁路径留在 worklog/A/evidence/A08.4，去源码记录为 reference-links.json。检查第一父 SHA、完整文件定义、位置、签名、去文档语句结构和同名调用点。优先保留原位置，否则采用唯一同体同签名的新位置或具有调用线索的唯一同名迁移。其余候选不连边，证据冲突不评分。自动规则与被测匹配有共通特征，调用点按末段检索，不代表人工真值。
+
+冻结后运行 `python -m experiments.validation.link_audit`，从父子版本有效区间比较预测边，含未变化的存续实例。30 组中 27 组全对，无法判定 0，TP 27、FP 0、FN 3，精确率 1、召回率 0.9、F1 0.9474。按独立候选池中有候选且程序明确 ambiguous 并未连边统计放弃率 2/32，无候选 2。34 个旧定义均无一对多延续，两处复制的原定义均存续。
+
+漏配保留在 link-audit.json。Flask 1d8b53f 拆分 Blueprint，register 迁至 sansio。Click edcd2dc 调整基类，BaseCommand.main 转为 Command.main。c9f7d9d 将 HelpOption.show_help 移入装饰器。三者分别被判删除、歧义、删除。提交主题与源定义变化吻合，未调整算法。
