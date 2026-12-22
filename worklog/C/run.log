@@ -395,3 +395,10 @@
           pending 仅剩 B06 四份全扫；B feat/b-m2 新增 b3910a1（B06-snapshots.md）未合入
   note: docs/paper 仍未发布
   next: 等 B 合入 B06 证据、A08 汇总签收与 M4 论文入口
+
+[2026-12-22] 检查 B06 证据合入与 A08.7
+  main: 3469ed5 -> 5a91e94（Merge origin/main latest into feat/b-m2；含 b3910a1 B06.4-6 证据）
+  test(main): Ran 306, OK, exit 0
+  a-m3: eb01500 A08.7 判定 M3 工程验收通过（C05 30/30、图表齐全、307/307 开发分支），未合入 main
+  note: docs/paper 仍未发布
+  next: 等 A 合并 A08.7 并发布 docs/paper 入口与 STYLE
