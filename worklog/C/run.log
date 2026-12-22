@@ -377,5 +377,13 @@
   post-merge: 本地 main 同步 ba6c6b1；Python 3.12.4；pip check OK；unittest 301 OK, exit 0
   CI: main tests success（run 50969468006/job 157351046521）
   evidence: worklog/C/evidence/2026-12-22-pr19-merge.txt
-  backup: 本轮同步中（推完后核对 SHA）
+  backup: 已同步 backup_C = 03e6c5fe2cf20bc65ce4d36e375964119d071504（远端一致）
   next: 等 A 合并 A08.6 / A08 签收；M4 论文等 A 发布 docs/paper 入口与 STYLE
+
+[2026-12-22] 检查 A08.6 合入
+  main: ba6c6b1 -> 095aad7（Merge A08.6 evidence inventory and preflight tests）
+  test(main): Ran 304, OK, exit 0
+  note: A08.6 inventory.py 仍只读 audit.csv（M2 10 条）且 pending 写死 C05 20 条+图表；
+        A08.6.md 仍记 C 10/30，未纳入 audit-m3.csv 与 figures/（C 已在 main 41dd050）
+        docs/paper 仍未发布；需 A 更新 inventory / 发布论文入口
+  next: 等 A 更新 A08.6 清单、A08 签收与 M4 论文入口

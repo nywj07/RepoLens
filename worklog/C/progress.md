@@ -4,8 +4,9 @@
 
 ## 当前状态
 
-- **C01–C05 已合并至 main**（PR #4、#12、#14、#17、#18、#19）；当前 `main` = `ba6c6b1`，本地在 `main` 且已同步
-- A07.2–A07.5、A08.1–A08.5 已合入 main（Flask/Click 双库与 `a07-v2-52c2fab3-5f045446` 已发布）；A 的 `feat/a-m3` 有 `0cd474c`（A08.6）未合入
+- **C01–C05 已合并至 main**（PR #4、#12、#14、#17、#18、#19）；当前 `main` = `095aad7`（A08.6 已合入），本地在 `main` 且已同步
+- A07.2–A07.5、A08.1–A08.6 已合入 main（Flask/Click 双库与 `a07-v2-52c2fab3-5f045446` 已发布）
+- A08.6 `inventory.py` / `A08.6.md` 仍按 C 版本 `23ac01b` 记录“C 10/30、缺 20 条和图表”，未读取 `audit-m3.csv` 与 `figures/`；需 A 更新 inventory（C 产物已在 main `41dd050`）
 - **C05.2–C05.6 已完成并合入 main**（PR #18，合并提交 `41dd050`）
 - **C·25 已完成并合入 main**（PR #19，合并提交 `ba6c6b1`）：A08 三十组评价独立复算一致
 - 下一步：等 A 合并 A08.6 / A08 签收；M4 论文分章等 A 发布 `docs/paper/` 入口与 STYLE 后写
@@ -48,6 +49,7 @@
 - 2026-12-22 用户授权后合并 PR #18（merge commit）：main `ebbd52a` → `41dd050`；PR CI 与 main CI 均 success；合并后 main 全量 299/299 通过
 - 2026-12-22 C·25：独立复算 A08.4 三十组关联评价（不导入 A score.py/link_audit.py），27/30 完全一致、TP27/FP0/FN3、P/R/F1=1/0.9/0.9474、放弃率 2/32=0.0625，7 项 checks 全 true；新增 `a08_recheck.py`、`a08-recheck.json`、`docs/checkpoints/C25-recheck.md`、2 个测试；提交 `834f00f`、`b749f12`，PR #19
 - 2026-12-22 用户授权后合并 PR #19（merge commit）：main `41dd050` → `ba6c6b1`；PR CI 与 main CI 均 success；合并后 main 全量 301/301 通过
+- 2026-12-22 A 合入 A08.6（`095aad7`）：main 全量 304/304 通过；复查 `experiments/validation/inventory.py` 读的是 M2 的 `audit.csv` 且 pending 写死 C05 20 条+图表，`A08.6.md` 仍记 C 10/30，需 A 更新以纳入 `audit-m3.csv`/`figures/`；`docs/paper/` 仍未发布
 
 ## 当前可用接口
 
@@ -61,7 +63,8 @@
 ## 未决项（全部需要上游输入）
 
 - **A06.4/A06.5 已合入 main**：Requests v2 基准包在 `docs/checkpoints/requests-v2/`；**M2 已判定 pass**；B05 计时/双快照已合入
-- **A07.2–A07.5、A08.1–A08.5 已合入 main**：Flask/Click 双库与 `a07-v2-52c2fab3-5f045446` 已发布；`A07/comparison.csv` 存在；A 的 `feat/a-m3` 仍有 `0cd474c`（A08.6）未合入
+- **A07.2–A07.5、A08.1–A08.6 已合入 main**：Flask/Click 双库与 `a07-v2-52c2fab3-5f045446` 已发布；`A07/comparison.csv` 存在；main = `095aad7`
+- **A08.6 inventory 待 A 更新**：`experiments/validation/inventory.py` 只读 M2 的 `audit.csv` 且 pending 写死“C05 20 条+图表”，`A08.6.md` 仍记 C 10/30；C 的 30 条在 `audit-m3.csv`、图表在 `experiments/cochange/figures/`（已在 main `41dd050`）
 - `tests/acceptance/test_micro_repo.py` 在 main 上 **11/11 全过（无跳过）**（B 的 M1 已合入 main）
 - B 的 `feat/b-m2` 已全部合入 main；`storage/study.py` 仍无 `completed`/`export` 端口
 - `configs/study-flask.toml`、`configs/study-click.toml` 已存在；`configs/study.toml` 仍只有 requests
@@ -104,4 +107,4 @@
 
 - 目录：`D:\.aaa_Lesson_Homework\大三上\开源软件基础\RepoLens-backup_C`
 - 分支：`backup_C`
-- 状态：本轮 PR #19 合并记录待同步；推完后核对远端 SHA
+- 状态：已同步，远端 `backup_C` = `03e6c5f`（本地新增本行后，下一次备份会追上）
