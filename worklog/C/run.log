@@ -369,3 +369,13 @@
   status: open / mergeable clean / 未合并（需用户明确授权）
   evidence: worklog/C/evidence/C25/recheck.txt
   next: 等授权合并 PR #19；M4 论文等 A 发布 docs/paper 入口与 STYLE
+
+[2026-12-22] 用户授权合并 PR #19 至 main
+  branch: main  sha: ba6c6b1
+  precheck: PR #19 mergeable clean；main 41dd050 未变；PR CI tests success
+  merge: merge commit；merged=True；main SHA ba6c6b14eaa1209ec6362f0aa75fc119dba0c890
+  post-merge: 本地 main 同步 ba6c6b1；Python 3.12.4；pip check OK；unittest 301 OK, exit 0
+  CI: main tests success（run 50969468006/job 157351046521）
+  evidence: worklog/C/evidence/2026-12-22-pr19-merge.txt
+  backup: 本轮同步中（推完后核对 SHA）
+  next: 等 A 合并 A08.6 / A08 签收；M4 论文等 A 发布 docs/paper 入口与 STYLE

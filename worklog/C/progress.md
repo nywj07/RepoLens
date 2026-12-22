@@ -4,11 +4,11 @@
 
 ## 当前状态
 
-- **C01–C05 已合并至 main**（PR #4、#12、#14、#17、#18）；当前 `main` = `41dd050`，本地在 `main` 且已同步
+- **C01–C05 已合并至 main**（PR #4、#12、#14、#17、#18、#19）；当前 `main` = `ba6c6b1`，本地在 `main` 且已同步
 - A07.2–A07.5、A08.1–A08.5 已合入 main（Flask/Click 双库与 `a07-v2-52c2fab3-5f045446` 已发布）；A 的 `feat/a-m3` 有 `0cd474c`（A08.6）未合入
 - **C05.2–C05.6 已完成并合入 main**（PR #18，合并提交 `41dd050`）
-- **C·25 已完成**：A08 三十组评价独立复算（27/30、P/R/F1=1/0.9/0.9474、放弃率 2/32），PR #19 CI success、待授权合并
-- 下一步：合并 PR #19；等 A 合并 A08.6 / A08 签收；M4 论文分章等 A 发布 `docs/paper/` 入口与 STYLE 后写
+- **C·25 已完成并合入 main**（PR #19，合并提交 `ba6c6b1`）：A08 三十组评价独立复算一致
+- 下一步：等 A 合并 A08.6 / A08 签收；M4 论文分章等 A 发布 `docs/paper/` 入口与 STYLE 后写
 
 ## 已完成
 
@@ -47,6 +47,7 @@
 - 2026-12-22 修复：M2 验收把 `experiments/cochange/audit.csv` 作为 10 条 Requests 冻结档案，30 条改存 `audit-m3.csv`，`audit.csv` 恢复原样；`test_m2.py` 5/5 恢复通过；全量 **299/299 通过**；C 模块定向分支覆盖率 89–100%（cochange 92/mapping 89/monthly 100/comparison 94/tables 93/figures 92）
 - 2026-12-22 用户授权后合并 PR #18（merge commit）：main `ebbd52a` → `41dd050`；PR CI 与 main CI 均 success；合并后 main 全量 299/299 通过
 - 2026-12-22 C·25：独立复算 A08.4 三十组关联评价（不导入 A score.py/link_audit.py），27/30 完全一致、TP27/FP0/FN3、P/R/F1=1/0.9/0.9474、放弃率 2/32=0.0625，7 项 checks 全 true；新增 `a08_recheck.py`、`a08-recheck.json`、`docs/checkpoints/C25-recheck.md`、2 个测试；提交 `834f00f`、`b749f12`，PR #19
+- 2026-12-22 用户授权后合并 PR #19（merge commit）：main `41dd050` → `ba6c6b1`；PR CI 与 main CI 均 success；合并后 main 全量 301/301 通过
 
 ## 当前可用接口
 
@@ -65,7 +66,7 @@
 - B 的 `feat/b-m2` 已全部合入 main；`storage/study.py` 仍无 `completed`/`export` 端口
 - `configs/study-flask.toml`、`configs/study-click.toml` 已存在；`configs/study.toml` 仍只有 requests
 - `experiments/cochange/requests.csv` 仍是导出器合成样例；`audit.csv` 保持 M2 冻结的 10 条 Requests；`audit-m3.csv` 为 C05.3 30 条
-- **PR #19 待授权合并**：`feat/c-m3` @ `b749f12`（C·25 A08 复算），CI success、mergeable clean
+- **PR #19 已合并**：`feat/c-m3` @ `b749f12`，合并提交 `ba6c6b1`（C·25 A08 复算）
 - M4 论文分章（§2.3/§5.6–5.7/§6.3/§7.2/7.4/7.5/附录 B）待 A 发布 `docs/paper/` 入口与 STYLE 后推进
 - **PR #18 已合并**：`feat/c-m3` @ `e8df713`，合并提交 `41dd050`（C05.2–C05.6）
 
@@ -92,7 +93,10 @@
   - PR CI：tests success（run 50842736051 / job 156918892870）；main CI：tests success（run 50850922590 / job 156947426228）
   - 合并后 main 全量 299/299 通过
   - 证据：`worklog/C/evidence/2026-12-22-pr18-merge.txt`、`worklog/C/evidence/C05.3-5/m3-results.txt`
-- **新交付 PR #19**：https://github.com/nywj07/RepoLens/pull/19 （feat/c-m3，`b749f12`）C·25 A08 三十组评价独立复算，CI success（run 50968753297 / job 157348694701）、mergeable clean、**尚未合并**（等待用户授权或 A 评审）
+- **PR #19 已合并入 main**：https://github.com/nywj07/RepoLens/pull/19 （feat/c-m3，`b749f12`），合并提交 `ba6c6b14eaa1209ec6362f0aa75fc119dba0c890`
+  - PR CI：tests success（run 50968753297 / job 157348694701）；main CI：tests success（run 50969468006 / job 157351046521）
+  - 合并后 main 全量 301/301 通过
+  - 证据：`worklog/C/evidence/C25/recheck.txt`、`worklog/C/evidence/2026-12-22-pr19-merge.txt`
   - 证据：`worklog/C/evidence/C25/recheck.txt`、`docs/checkpoints/C25-recheck.md`
   - 证据：`worklog/C/evidence/C05.2/reconcile.txt`、`worklog/C/evidence/C05.3-5/m3-results.txt`
 
@@ -100,4 +104,4 @@
 
 - 目录：`D:\.aaa_Lesson_Homework\大三上\开源软件基础\RepoLens-backup_C`
 - 分支：`backup_C`
-- 状态：已同步，远端 `backup_C` = `1c5a1d3`（本地新增本行后，下一次备份会追上）
+- 状态：本轮 PR #19 合并记录待同步；推完后核对远端 SHA
