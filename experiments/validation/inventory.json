@@ -119,7 +119,11 @@
   },
   "received_scans": [
     "15585909c3dd3014e4083961c8a404709450151c",
-    "70298332899f25826e35e42f8d83425124f755a5"
+    "70298332899f25826e35e42f8d83425124f755a5",
+    "ef85270d9ada6d9b25beabb4602047fc91eef2f9",
+    "2579ce9f18e67ec3213c6eceb5240310ccd46af8",
+    "7586834cab38c5592d9d6de3ee0ebe75d4353bfb",
+    "1f0e6a2ecd3dd95c22290836981a38922c192596"
   ],
   "received_commits": [
     "87d63de8739263bbe17034fba2285c79780da7e8",
@@ -180,9 +184,7 @@
       "m3_anomalies.csv"
     ]
   },
-  "pending": [
-    "B06: Flask and Click early and late full scans (4)"
-  ],
+  "pending": [],
   "limitations": [
     "Flask implicit class receivers",
     "Three missed edges vs automatic labels"
