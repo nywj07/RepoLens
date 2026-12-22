@@ -387,3 +387,11 @@
         A08.6.md 仍记 C 10/30，未纳入 audit-m3.csv 与 figures/（C 已在 main 41dd050）
         docs/paper 仍未发布；需 A 更新 inventory / 发布论文入口
   next: 等 A 更新 A08.6 清单、A08 签收与 M4 论文入口
+
+[2026-12-22] 检查 A08.6 清单修复与 B06 证据
+  main: 095aad7 -> 3469ed5（fix(validation): reconcile C05 M3 samples and figures in A08.6 inventory）
+  test(main): Ran 306, OK, exit 0
+  result: inventory 改读 audit-m3.csv 与 figures/，A08.6 记 C 30/30 全部 match；
+          pending 仅剩 B06 四份全扫；B feat/b-m2 新增 b3910a1（B06-snapshots.md）未合入
+  note: docs/paper 仍未发布
+  next: 等 B 合入 B06 证据、A08 汇总签收与 M4 论文入口
