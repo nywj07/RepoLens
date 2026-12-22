@@ -354,5 +354,18 @@
   post-merge: 本地 main 同步 41dd050；Python 3.12.4；pip check OK；unittest 299 OK, exit 0
   CI: main tests success（run 50850922590/job 156947426228）
   evidence: worklog/C/evidence/2026-12-22-pr18-merge.txt
-  backup: 本轮同步中（推完后核对 SHA）
+  backup: 已同步 backup_C = 1c5a1d36d74ef5219cad4c0244fb49ffacae8ed4（远端一致）
   next: 等 A 合并 A08.6 并完成 A08 汇总签收
+
+[2026-12-22] C·25 A08 三十组函数上下文评价独立复算
+  branch: feat/c-m3  sha: b749f12（基于 main 41dd050）
+  cmd: python experiments/cochange/a08_recheck.py；unittest tests.unit.statistics.test_c25_recheck
+  exit: 0
+  result: 27/30 完全一致；TP27/FP0/FN3；P=1.0 R=0.9 F1=0.947368…；放弃 2/32=0.0625；no_candidates 2
+  checks: 7 项全 true，all_match=true（与 A08.4 报告完全一致）
+  commits: 834f00f feat(audit): 独立复算 A08 三十组函数上下文评价
+           b749f12 docs(rq3): 补充 C25 复算说明与测试
+  PR: #19 https://github.com/nywj07/RepoLens/pull/19；CI success（run 50968753297/job 157348694701）
+  status: open / mergeable clean / 未合并（需用户明确授权）
+  evidence: worklog/C/evidence/C25/recheck.txt
+  next: 等授权合并 PR #19；M4 论文等 A 发布 docs/paper 入口与 STYLE

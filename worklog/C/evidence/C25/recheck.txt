@@ -1,0 +1,42 @@
+C·25 A08 三十组函数上下文评价独立复算（2026-12-22）
+
+输入（main 41dd050）:
+  experiments/validation/reference-links.json  30 组独立标签，LF 规范化 SHA-256
+    f9841c9a28575afe5b187519e7c810050cca543050e4e5659decdb9cb8cd74e6 与冻结值一致
+  experiments/validation/link-audit.json       34 个决策的 anchor/targets/methods/candidate_count + 报告 summary
+  experiments/validation/selection.json        30 组抽样清单
+脚本:
+  experiments/cochange/a08_recheck.py（独立实现计分/放弃率，不导入 A 的 score.py / link_audit.py）
+输出:
+  experiments/cochange/a08-recheck.json
+
+复算结果:
+  组数 30，decided 30，undecidable 0，exact 27，accuracy 0.9
+  TP 27 / FP 0 / FN 3；precision 1.0；recall 0.9；F1 0.9473684210526315
+  abstain 2 / eligible 32 = 0.0625；no_candidates 2
+  3 组 FN:
+    flask:1d8b53f…:src/flask/blueprints.py:273 -> src/flask/sansio/blueprints.py:273
+    click:edcd2dc…:src/click/core.py:1000 -> src/click/core.py:1232
+    click:c9f7d9d…:src/click/decorators.py:550 -> src/click/decorators.py:536
+  checks: summary/abstain/eligible/no_candidates/abstention_rate/errors/group_count 全部 true
+  all_match = true（与 A08.4 报告完全一致）
+
+变更:
+  experiments/cochange/a08_recheck.py、a08-recheck.json
+  docs/checkpoints/C25-recheck.md、docs/checkpoints/C05-m3.md（补 C·25 引用）
+  tests/unit/statistics/test_c25_recheck.py（2 用例通过）
+
+提交/PR:
+  834f00f feat(audit): 独立复算 A08 三十组函数上下文评价
+  b749f12 docs(rq3): 补充 C25 复算说明与测试
+  branch: feat/c-m3
+  PR #19: https://github.com/nywj07/RepoLens/pull/19（CI success，open/mergeable clean，未合并）
+
+限制:
+  本机未持有三份 SQLite 原库，预测边取自 A 冻结的逐决策 targets；本复核独立重算指标与误差
+  清单，不重跑数据库查询，不调整算法，不用于全库准确率估计。
+
+PR/CI（b749f12）:
+  CI: tests completed success（run 50968753297 / job 157348694701，2026-12-22T04:06:34Z；
+      另 push run 50968636952 / job 157348311112 success）
+  状态: open / mergeable clean / 未合并（等待用户授权或 A 评审）
