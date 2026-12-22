@@ -47,6 +47,44 @@ def c05(folder, index):
     return samples, dict(counts=counts, files=received), pending
 
 
+def b06(base=BASE):
+    from experiments.perf.verify import compare_snapshot
+
+    table = base/"B06-snapshots.md"
+    if not table.exists():
+        return [], ["B06: missing table"]
+    records, pending, seen = [], [], set()
+    for line in table.read_text(encoding="utf8").splitlines():
+        cells = [s.strip() for s in line.strip("|").split("|")]
+        if len(cells) != 8 or cells[0].lower() not in REPOS:
+            continue
+        name, month, ref, *metrics, status = cells
+        repo = name.lower()
+        key = (repo, month)
+        require(key not in seen and month in ("2023-01", "2025-12"), "B06 month")
+        seen.add(key)
+        folder = base/"requests-v2" if repo == "requests" else base/"A07"/repo
+        freeze = load(folder/"freeze.json")
+        with (folder/"monthly_metrics.csv").open(encoding="utf8") as f:
+            row, = [r for r in csv.DictReader(f) if r["month"] == month]
+        seq = int(row["seq"])
+        sha = (folder/"first-parent.txt").read_text().splitlines()[seq]
+        require(ref.strip(chr(96)) == sha and status == "pass", "B06 SHA/status")
+        roots = ["requests/", "src/requests/"] if repo == "requests" else [f"src/{repo}/"]
+        scan, _, diffs = compare_snapshot(str(base.parents[1]/"repos"/repo), database(repo),
+                                          sha, roots, seq, month)
+        require(not any(diffs.values()) and not scan["parse_failures"]
+                and all(scan[k] == freeze[k] for k in ("repo_id", "run_id", "config_digest"))
+                and [str(scan[k]) for k in ("source_files", "parsed_files", "sloc", "functions")]
+                == metrics, f"B06 {repo} {month}")
+        records.append(sha)
+    for repo in REPOS:
+        for month in ("2023-01", "2025-12"):
+            if (repo, month) not in seen:
+                pending.append(f"B06: missing {repo} {month}")
+    return records, pending
+
+
 def inventory():
     require(m2(BASE.parents[1])["status"] == "pass", "M2")
     index = load(BASE/"A07/index.json")
@@ -60,16 +98,15 @@ def inventory():
     require(json.loads(json.dumps(links)) == load(HERE/"link-audit.json"), "link report")
     quarters = {repo: rebuild(repo) for repo in REPOS}
     require(quarters == load(HERE/"quarter-audit.json"), "quarter report")
-    perf = HERE.parent/"perf"
-    scans = [load(perf/f"snapshot-{month}.json") for month in ("2023-01", "2025-12")]
+    scans, missing = b06()
     samples, delivery, pending = c05(HERE.parent/"cochange", index)
     return dict(functions=dict(checked=functions["total"], matched=functions["matched"],
                                discrepancies=functions["differences"]),
                 links=links["summary"], monthly=audit(),
                 valid_quarters={k:r["valid_quarters"] for k,r in quarters.items()},
-                received_scans=[s["sha"] for s in scans],
+                received_scans=scans,
                 received_commits=samples, c05=delivery,
-                pending=["B06: Flask and Click early and late full scans (4)", *pending],
+                pending=missing + pending,
                 limitations=["Flask implicit class receivers", "Three missed edges vs automatic labels"])
 
 
