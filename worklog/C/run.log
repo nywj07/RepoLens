@@ -402,3 +402,13 @@
   a-m3: eb01500 A08.7 判定 M3 工程验收通过（C05 30/30、图表齐全、307/307 开发分支），未合入 main
   note: docs/paper 仍未发布
   next: 等 A 合并 A08.7 并发布 docs/paper 入口与 STYLE
+
+[2026-12-22] A 合入 A08.7/B07 + M4 论文 C 分稿
+  main: 5a91e94 -> b1bc3a6（Merge B07 experiment data；含 A08.7 eb01500）
+  test(main): Ran 307, OK, exit 0
+  阅读: RepoLens-课程报告写作指南-v2.md、RepoLens-LaTeX-v1/{main,layout,C}.tex
+  分稿: 只改 RepoLens-LaTeX-v1/C/：02-03、05-06、05-07、06-03、07-02、07-04、07-05、appendix.tex
+        更新 refs.bib（4 条 c- 引用），新增 sources.md，9 张图/源表（2 RQ1 新生成 + RQ4 复制）
+  检查: 无 Draft；图引用全部存在；引用与 bib 一致；环境配对正确；main 307/307
+  编译: 本机无 TeX；下载 Tectonic 0.17.0 到 tmp/tectonic；自动模式拦截运行外部二进制，待用户授权
+  next: 用户授权运行 tectonic 编译 C.tex 或自行安装 TeX 后修正排版
