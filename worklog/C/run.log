@@ -412,3 +412,13 @@
   检查: 无 Draft；图引用全部存在；引用与 bib 一致；环境配对正确；main 307/307
   编译: 本机无 TeX；下载 Tectonic 0.17.0 到 tmp/tectonic；自动模式拦截运行外部二进制，待用户授权
   next: 用户授权运行 tectonic 编译 C.tex 或自行安装 TeX 后修正排版
+
+[2026-12-22] M4 论文 C 分稿编译与定稿
+  用户信息: 罗婧礽 / 20242081471 / 软2413（写入 C/sources.md）
+  编译: tectonic.exe -X compile C.tex（用户授权后） -> C.pdf 16 页，exit 0
+  修复: refs.bib 增加 year={2026} 消除 BibTeX 警告；附录七表改为列表消除 overfull；
+        05-07 段落 sloppypar；再生成 5 张图，横轴每 6 个月抽稀
+  结果: 编译日志无 undefined/Overfull/BibTeX 警告；仅 2.3 对 A 的 7.3 交叉引用在个人预览为 ??
+        （预设标签 sec:7-3，合稿解析）；无 Draft；图/引用/环境检查通过
+  交付: RepoLens-LaTeX-v1/C/（8 tex + refs.bib + sources.md + figures 10 图/源表文件）
+  next: 将 C/ 目录交 A 合稿

@@ -7,10 +7,10 @@
 - **C01–C05 已合并至 main**（PR #4、#12、#14、#17、#18、#19）；当前 `main` = `b1bc3a6`（A08.7 与 B07 已合入），本地在 `main` 且已同步
 - A07.2–A07.5、A08.1–A08.7 已合入 main；A08.6 inventory 记录 **C 30/30 全部 match**
 - B 的 B06/B07 证据（B06-snapshots.md、B06.3-preflight.md、B07 三库快照/环境/计时等）已进 main
-- **M4 论文分稿已写完（C/ 目录）**：`RepoLens-LaTeX-v1/C/` 的 02-03、05-06、05-07、06-03、07-02、07-04、07-05、appendix、refs.bib、sources.md 与 9 张图/源表；静态检查通过，Tectonic 编译被自动模式拦截待授权
+- **M4 论文 C 分稿已完成并编译**：`RepoLens-LaTeX-v1/C/` 的 8 个 tex、refs.bib、sources.md（作者信息已填）与 10 个图/源表文件；`C.pdf` 16 页，编译日志干净（无 overfull/未定义引用/BibTeX 警告）
 - **C05.2–C05.6 已完成并合入 main**（PR #18，合并提交 `41dd050`）
 - **C·25 已完成并合入 main**（PR #19，合并提交 `ba6c6b1`）：A08 三十组评价独立复算一致
-- 下一步：C 分稿已写完；待授权运行 Tectonic 编译 `C.tex`（或安装 TeX Live/MiKTeX）并修正排版后交付 `C/` 目录，合稿交 A
+- 下一步：C 分稿完成并已用 `C.tex` 编译出 16 页 `C.pdf`；将 `RepoLens-LaTeX-v1/C/` 交 A 合稿
 
 ## 已完成
 
@@ -54,7 +54,8 @@
 - 2026-12-22 A 修复 A08.6 inventory（`3469ed5`）：读取 `audit-m3.csv` 与 `figures/`，A08.6 记 **C 含源提交 30/30 全部 match**、五组图与三张汇总表已收到；pending 仅剩 B06 四份全扫；main 全量 **306/306 通过**；B `feat/b-m2` 新增 `b3910a1`（B06-snapshots.md）未合入
 - 2026-12-22 B 的 B06.3/B06.4–6 证据进 main（`5a91e94`）：B06 六份快照 6/6；main 全量 306/306；A08.7（`eb01500`）判定 M3 工程验收通过，待合入 main；`docs/paper/` 仍未发布
 - 2026-12-22 A 合入 A08.7 与 B07 实验数据（main `b1bc3a6`）：main 全量 **307/307 通过**；本地同步
-- 2026-12-22 M4 论文 C 分稿：按《RepoLens 课程报告写作指南 v2》与 `RepoLens-LaTeX-v1` 模板完成 C/ 下全部 8 个 tex、refs.bib、sources.md、9 张图/源表；生成 RQ1 两张图并复制 RQ4 图；无 \Draft、引用/图/环境检查通过；编译待运行 Tectonic（自动模式拦截外部二进制）
+- 2026-12-22 M4 论文 C 分稿：按《RepoLens 课程报告写作指南 v2》与 `RepoLens-LaTeX-v1` 模板完成 C/ 下全部 8 个 tex、refs.bib、sources.md、10 个图/源表文件；生成 RQ1 两张图并复制 RQ4 图；无 \Draft、引用/图/环境检查通过
+- 2026-12-22 用户授权 Tectonic 编译与提供作者信息（罗婧礽/20242081471/软2413）：`C.pdf` 16 页；修复 BibTeX year、附录 overfull、图横轴刻度；重编译日志干净，仅 2.3 对 A 7.3 的交叉引用在个人预览显示 ??（预设标签，合稿解析）
 
 ## 当前可用接口
 
@@ -112,4 +113,4 @@
 
 - 目录：`D:\.aaa_Lesson_Homework\大三上\开源软件基础\RepoLens-backup_C`
 - 分支：`backup_C`
-- 状态：已同步，远端 `backup_C` = `2d4cbb3`（本地新增本行后，下一次备份会追上）
+- 状态：本轮 M4 分稿编译记录待同步；推完后核对远端 SHA
