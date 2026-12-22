@@ -346,3 +346,13 @@
   PR: #18 已更新描述；CI success（run 50842736051/job 156918892870）；mergeable clean；未合并
   evidence: worklog/C/evidence/C05.3-5/m3-results.txt
   next: 等 PR #18 CI；等授权合并
+
+[2026-12-22] 用户授权合并 PR #18 至 main
+  branch: main  sha: 41dd050
+  precheck: PR #18 mergeable clean；main ebbd52a 未变；PR CI tests success
+  merge: merge commit；merged=True；main SHA 41dd0507bd6063cc3420ccb55a7fca8968ba1139
+  post-merge: 本地 main 同步 41dd050；Python 3.12.4；pip check OK；unittest 299 OK, exit 0
+  CI: main tests success（run 50850922590/job 156947426228）
+  evidence: worklog/C/evidence/2026-12-22-pr18-merge.txt
+  backup: 本轮同步中（推完后核对 SHA）
+  next: 等 A 合并 A08.6 并完成 A08 汇总签收
