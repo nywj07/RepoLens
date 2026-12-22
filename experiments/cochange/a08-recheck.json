@@ -1,0 +1,282 @@
+{
+  "summary": {
+    "tp": 27,
+    "fp": 0,
+    "fn": 3,
+    "decided": 30,
+    "undecidable": 0,
+    "exact": 27,
+    "accuracy": 0.9,
+    "precision": 1.0,
+    "recall": 0.9,
+    "f1": 0.9473684210526315
+  },
+  "abstain": 2,
+  "eligible": 32,
+  "no_candidates": 2,
+  "abstention_rate": 0.0625,
+  "groups": [
+    {
+      "id": "requests:d63e94f552ebf77ccf45d97e5863ac46500fa2c7",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "requests:d58d8aa2f45c3575268d6d5250745ef69f9cf8b7",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "requests:c98e4d133ef29c46a9b68cd783087218a8075e05:src/requests/adapters.py:377",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "requests:0c030f78d24f29a459dbf39b28b4cc765e2153d7:src/requests/models.py:790",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "requests:145b5399486b56e00250204f033441f3fdf2f3c9:src/requests/adapters.py:378",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "requests:eeafb6ab3a54ab01cbf864d452ea30f5fdb67ce8:src/requests/adapters.py:75",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "requests:90fee0876aea97c639b3bf698d83a12876d2f160:src/requests/adapters.py:90",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "requests:9a40d1277807f0a4f26c9a37eea8ec90faa8aadc:src/requests/adapters.py:75",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "requests:5b4b64c3467fd7a3c03f91ee641aaa348b6bed3b:src/requests/utils.py:207",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "requests:26bea1e498d6e234fbc9ce8e07c0389bac73810b:requests/adapters.py:436",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "flask:1d8b53f782570b56296d7682cbbf104b6737e805:src/flask/blueprints.py:273",
+      "undecidable": false,
+      "exact": false,
+      "missing": [
+        [
+          "src/flask/blueprints.py",
+          273,
+          "src/flask/sansio/blueprints.py",
+          273
+        ]
+      ],
+      "extra": []
+    },
+    {
+      "id": "flask:adf363679da2d9a5ddc564bb2da563c7ca083916:src/flask/sansio/blueprints.py:500",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "flask:0e0e8ddcdc2bd572cdecd371bc0f309ac62ee9c4:src/flask/globals.py:23",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "flask:99ce7ed0e40686ec2583f90bd1cca37a207b4ea7:src/flask/sansio/scaffold.py:709",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "flask:1ee22e1736ffd12c2222cd6215ed04ec1592adaa:src/flask/json/__init__.py:217",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "flask:330123258e8c3dc391cbe55ab1ed94891ca83af3:src/flask/helpers.py:400",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "flask:a4ea5df5d565128118b6ceaaf372233eef23e238:src/flask/ctx.py:247",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "flask:a8956feba1e40105e7bc78fa62ce36c58d1c91e1:src/flask/blueprints.py:104",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "flask:3237fff4b86227a84913d3885b600738bb9479a0:src/flask/cli.py:292",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "flask:4df377cfbfc1d15e962a61c18920b22aebc9aa41:src/flask/sessions.py:71",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "click:edcd2dc240f7f97ca5ef5b3c1f43c34234e2fee3:src/click/core.py:1000",
+      "undecidable": false,
+      "exact": false,
+      "missing": [
+        [
+          "src/click/core.py",
+          1000,
+          "src/click/core.py",
+          1232
+        ]
+      ],
+      "extra": []
+    },
+    {
+      "id": "click:988c683963b14ced1b32a8cda9f9b466c32d9df1:src/click/parser.py:125",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "click:c9f7d9d8a02f0cf9b24db6210b083e687a5cf020:src/click/decorators.py:550",
+      "undecidable": false,
+      "exact": false,
+      "missing": [
+        [
+          "src/click/decorators.py",
+          550,
+          "src/click/decorators.py",
+          536
+        ]
+      ],
+      "extra": []
+    },
+    {
+      "id": "click:0d69b6ce8b25fe31ea580c608adb8e45df3805bb:src/click/core.py:2168",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "click:81a482fbfdd5a553cf4704f822ade04c3b102fbc:src/click/core.py:2911",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "click:d791537317947448a3960662d00acf160eff2602:src/click/decorators.py:540",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "click:4ece17a107d7b2e8bc3bd14356c2b53038fe41cf:src/click/exceptions.py:160",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "click:56db54650fd083cc35bc4891ffbda6e5e08e2762:src/click/_compat.py:333",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "click:d9af5cfa009c927a96d10ed38a3e37979876a12e:src/click/utils.py:46",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "click:cba52fa76135af2edf46c154203b47106f898eb3:src/click/utils.py:177",
+      "undecidable": false,
+      "exact": true,
+      "missing": [],
+      "extra": []
+    }
+  ],
+  "reference_sha256": "f9841c9a28575afe5b187519e7c810050cca543050e4e5659decdb9cb8cd74e6",
+  "group_count": 30,
+  "selection_group_count": 30,
+  "reported": {
+    "summary": {
+      "tp": 27,
+      "fp": 0,
+      "fn": 3,
+      "decided": 30,
+      "undecidable": 0,
+      "exact": 27,
+      "accuracy": 0.9,
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1": 0.9473684210526315
+    },
+    "abstain": 2,
+    "eligible": 32,
+    "no_candidates": 2,
+    "abstention_rate": 0.0625
+  },
+  "checks": {
+    "summary_matches": true,
+    "abstain_matches": true,
+    "eligible_matches": true,
+    "no_candidates_matches": true,
+    "abstention_rate_matches": true,
+    "errors_match": true,
+    "group_count_matches": true
+  },
+  "all_match": true
+}

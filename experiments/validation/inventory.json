@@ -1,0 +1,190 @@
+{
+  "functions": {
+    "checked": 15,
+    "matched": 14,
+    "discrepancies": [
+      {
+        "id": "flask:2579ce9f18e67ec3213c6eceb5240310ccd46af8:src/flask/app.py:253",
+        "changes": {
+          "params": {
+            "expected": 1,
+            "observed": 2
+          },
+          "fully": {
+            "expected": 1,
+            "observed": 0
+          }
+        }
+      }
+    ]
+  },
+  "links": {
+    "tp": 27,
+    "fp": 0,
+    "fn": 3,
+    "decided": 30,
+    "undecidable": 0,
+    "exact": 27,
+    "accuracy": 0.9,
+    "precision": 1.0,
+    "recall": 0.9,
+    "f1": 0.9473684210526315
+  },
+  "monthly": {
+    "requests": {
+      "valid": 36,
+      "quarterly_n": [
+        235,
+        235,
+        235,
+        235,
+        235,
+        238,
+        240,
+        240,
+        240,
+        240,
+        240,
+        240
+      ],
+      "lag": {
+        "not_applicable": 102,
+        "miss": 31,
+        "hit": 2
+      },
+      "excluded": {
+        "added": 5
+      }
+    },
+    "flask": {
+      "valid": 36,
+      "quarterly_n": [
+        353,
+        345,
+        325,
+        348,
+        342,
+        346,
+        359,
+        342,
+        365,
+        354,
+        339,
+        380
+      ],
+      "lag": {
+        "not_applicable": 155,
+        "miss": 47,
+        "hit": 1,
+        "censored": 1
+      },
+      "excluded": {
+        "deleted": 46,
+        "ambiguous": 144,
+        "added": 34
+      }
+    },
+    "click": {
+      "valid": 36,
+      "quarterly_n": [
+        472,
+        478,
+        443,
+        468,
+        467,
+        484,
+        484,
+        463,
+        488,
+        494,
+        494,
+        491
+      ],
+      "lag": {
+        "not_applicable": 196,
+        "hit": 1,
+        "miss": 17
+      },
+      "excluded": {
+        "ambiguous": 412,
+        "deleted": 33,
+        "added": 44
+      }
+    }
+  },
+  "valid_quarters": {
+    "requests": 8,
+    "flask": 12,
+    "click": 10
+  },
+  "received_scans": [
+    "15585909c3dd3014e4083961c8a404709450151c",
+    "70298332899f25826e35e42f8d83425124f755a5"
+  ],
+  "received_commits": [
+    "87d63de8739263bbe17034fba2285c79780da7e8",
+    "74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5",
+    "d63e94f552ebf77ccf45d97e5863ac46500fa2c7",
+    "382fc2c0c6c0ef0874bc65bc1175f97c073e5086",
+    "eea3bbf9ac635f465ee6c9903dc57c677952dafd",
+    "eeafb6ab3a54ab01cbf864d452ea30f5fdb67ce8",
+    "0c030f78d24f29a459dbf39b28b4cc765e2153d7",
+    "d6ebc4a2f1f68b7e355fb7e4dd5ffc0845547f9f",
+    "145b5399486b56e00250204f033441f3fdf2f3c9",
+    "b25c87d7cb8d6a18a37fa12442b5f883f9e41741",
+    "604de4b1dc0729233704a08c32612c6f1221cccb",
+    "7ed89d3f9d2207c9a607f5dcdce106c0278e1332",
+    "b4345cb4eb692c58d00579543228946ee5ad7510",
+    "935ee742b49cfcda876eaf366d53bf150bcafd44",
+    "65271c105f7c247ecffc9a7121815276e092bd10",
+    "d718ecf6d3dfc4656d262154c59672437c1ea075",
+    "a8956feba1e40105e7bc78fa62ce36c58d1c91e1",
+    "d5b7a05ab2a053c617149cfd4f7e3379bfd279e5",
+    "11c45eeba3b5bcf06b84f4e864862f1019a3faa3",
+    "96a01e420b741c59af59301f15612fde39bfb39d",
+    "cba52fa76135af2edf46c154203b47106f898eb3",
+    "988c683963b14ced1b32a8cda9f9b466c32d9df1",
+    "d8763b93021c416549b5f8b4b5497234619410db",
+    "fde47b4b4f978f179b9dff34583cb2b99021f482",
+    "4ffa1ef3b6d23208f65ac54f688f02856aa0d660",
+    "45f89cd5d39db37b9aa1a014da000f12da532ddc",
+    "b7cf06970e40a3144eb963ff34ed7c38934afb40",
+    "7b72bfb8cd3a0cec38197f6786ed583b5b3737e7",
+    "e27b307462b725722f620c69dd1d5509c032d18a",
+    "ebcd548d50662bc8fa4f8b9ec7fe13cb8310bfaa"
+  ],
+  "c05": {
+    "counts": {
+      "requests": 10,
+      "flask": 10,
+      "click": 10
+    },
+    "files": [
+      "figures/rq4_sync_rate.csv",
+      "figures/rq4_sync_rate.png",
+      "figures/rq4_sync_rate.svg",
+      "figures/rq4_lag3_rate.csv",
+      "figures/rq4_lag3_rate.png",
+      "figures/rq4_lag3_rate.svg",
+      "figures/rq4_cc_gt_8_rate.csv",
+      "figures/rq4_cc_gt_8_rate.png",
+      "figures/rq4_cc_gt_8_rate.svg",
+      "figures/rq4_cc_gt_10_rate.csv",
+      "figures/rq4_cc_gt_10_rate.png",
+      "figures/rq4_cc_gt_10_rate.svg",
+      "figures/rq4_cc_gt_12_rate.csv",
+      "figures/rq4_cc_gt_12_rate.png",
+      "figures/rq4_cc_gt_12_rate.svg",
+      "m3_comparison.csv",
+      "m3_sensitivity.csv",
+      "m3_anomalies.csv"
+    ]
+  },
+  "pending": [
+    "B06: Flask and Click early and late full scans (4)"
+  ],
+  "limitations": [
+    "Flask implicit class receivers",
+    "Three missed edges vs automatic labels"
+  ]
+}
