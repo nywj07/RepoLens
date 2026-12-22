@@ -131,11 +131,57 @@
     "0c030f78d24f29a459dbf39b28b4cc765e2153d7",
     "d6ebc4a2f1f68b7e355fb7e4dd5ffc0845547f9f",
     "145b5399486b56e00250204f033441f3fdf2f3c9",
-    "b25c87d7cb8d6a18a37fa12442b5f883f9e41741"
+    "b25c87d7cb8d6a18a37fa12442b5f883f9e41741",
+    "604de4b1dc0729233704a08c32612c6f1221cccb",
+    "7ed89d3f9d2207c9a607f5dcdce106c0278e1332",
+    "b4345cb4eb692c58d00579543228946ee5ad7510",
+    "935ee742b49cfcda876eaf366d53bf150bcafd44",
+    "65271c105f7c247ecffc9a7121815276e092bd10",
+    "d718ecf6d3dfc4656d262154c59672437c1ea075",
+    "a8956feba1e40105e7bc78fa62ce36c58d1c91e1",
+    "d5b7a05ab2a053c617149cfd4f7e3379bfd279e5",
+    "11c45eeba3b5bcf06b84f4e864862f1019a3faa3",
+    "96a01e420b741c59af59301f15612fde39bfb39d",
+    "cba52fa76135af2edf46c154203b47106f898eb3",
+    "988c683963b14ced1b32a8cda9f9b466c32d9df1",
+    "d8763b93021c416549b5f8b4b5497234619410db",
+    "fde47b4b4f978f179b9dff34583cb2b99021f482",
+    "4ffa1ef3b6d23208f65ac54f688f02856aa0d660",
+    "45f89cd5d39db37b9aa1a014da000f12da532ddc",
+    "b7cf06970e40a3144eb963ff34ed7c38934afb40",
+    "7b72bfb8cd3a0cec38197f6786ed583b5b3737e7",
+    "e27b307462b725722f620c69dd1d5509c032d18a",
+    "ebcd548d50662bc8fa4f8b9ec7fe13cb8310bfaa"
   ],
+  "c05": {
+    "counts": {
+      "requests": 10,
+      "flask": 10,
+      "click": 10
+    },
+    "files": [
+      "figures/rq4_sync_rate.csv",
+      "figures/rq4_sync_rate.png",
+      "figures/rq4_sync_rate.svg",
+      "figures/rq4_lag3_rate.csv",
+      "figures/rq4_lag3_rate.png",
+      "figures/rq4_lag3_rate.svg",
+      "figures/rq4_cc_gt_8_rate.csv",
+      "figures/rq4_cc_gt_8_rate.png",
+      "figures/rq4_cc_gt_8_rate.svg",
+      "figures/rq4_cc_gt_10_rate.csv",
+      "figures/rq4_cc_gt_10_rate.png",
+      "figures/rq4_cc_gt_10_rate.svg",
+      "figures/rq4_cc_gt_12_rate.csv",
+      "figures/rq4_cc_gt_12_rate.png",
+      "figures/rq4_cc_gt_12_rate.svg",
+      "m3_comparison.csv",
+      "m3_sensitivity.csv",
+      "m3_anomalies.csv"
+    ]
+  },
   "pending": [
-    "B06: Flask and Click early and late full scans (4)",
-    "C05: Flask and Click independent source-change audits (20) and figures"
+    "B06: Flask and Click early and late full scans (4)"
   ],
   "limitations": [
     "Flask implicit class receivers",
