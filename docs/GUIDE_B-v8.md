@@ -23,6 +23,7 @@
 | 一 · M1 | B01 → B02 | 五版 Git 夹具和 SQLite 写入器 |
 | 二 · M2 | B03 → B04 → B05 | Requests 性能日志和两份快照 |
 | 三 · M3 | B06 | 共六份快照对照和复跑结果 |
+| 四 · M4 | B07 | 采集、存储与性能章节，独立复跑与复审（待 A 的 paper/STYLE） |
 
 ## 开始前　准备环境
 
@@ -631,7 +632,7 @@ python -m unittest discover -s tests/acceptance -p test_micro_repo.py -v
 
 **阶段产物**　Requests 性能日志和两份快照。
 
-> **进度（B，更新至 2026-12-21）**　当前分支 `feat/b-m2`，已并入 origin/main 的 A06 完整集成（含 87fe318 兼容修复与 --experiment-id 隔离）。**B05.3 / B05.4 已实测完成**：三档冷/热全链路 18 轮，业务输出与 A 发布的基准 requests-v2.sqlite 逐行一致；两份快照独立全扫对照全部 pass。全测试 `255 passed`。
+> **进度（B，更新至 2026-12-21）**　当前分支 `feat/b-m2`，已并入 origin/main 的 A06 完整集成（含 87fe318 兼容修复与 --experiment-id 隔离）。**B05.3 / B05.4 已实测完成**：三档冷/热全链路 18 轮，业务输出与 A 发布的基准 requests-v2.sqlite 逐行一致；两份快照独立全扫对照全部 pass。**B05.5 验收（2026-12-21）** acceptance 23 + micro 11 + 全量 255 通过，coverage --branch 分支 **84%**（≥80% 达标，证据 `worklog/B/evidence/B05/coverage-report.txt`）。仅剩向 A06 汇总 M2 摘要并请签收；A 签收前不启动另外两库正式分析。
 
 ### 2.1　B03｜从 Requests 读取真实历史
 
@@ -1064,7 +1065,7 @@ python -m unittest discover -s tests/acceptance -p test_micro_repo.py -v
 > - ✅ **B05.3 三档冷/热实测（已完成，2026-12-20）**—— `experiments/perf/bench.py`（commit 8f7824b）驱动 18 轮（100/500/完整 × 冷/热 × 3 次），`--experiment-id` 隔离 run_id。冷中位墙钟 24.28/34.11/33.56s，热 25.58/33.39/34.40s（OS 页缓存口径，非 AST 命中，见脚本注释）。三档六组业务表行数与 A 的请求基准逐行一致（排除 run_id）。结果见 `experiments/perf/runs.csv`。
 > - ✅ **B05.4 两份快照独立全扫对照（已完成，2026-12-20）**—— 选 2023-01（requests/ 根）与 2025-12（src/requests/ 根），`verify.py` + `full_scan --roots` 独立展开全树，source_files/parsed/sloc/functions/cc_median/cc_p90 与 snapshots 逐项一致，only_tree/only_db/same_key_diff 均空 → `pass`。证据见 `worklog/B/evidence/B05/`。
 > - ✅ **B05.5 验收（已完成，2026-12-21）**—— acceptance 23、micro 11、全量 255 通过；coverage --branch 分支 84%（≥80% 达标）。证据 `worklog/B/evidence/B05/coverage-report.txt`。
-> - ⏳ 仅剩：向 A06 提交 M2 摘要并请签收；确认后进入 M3（B06）。
+> - ⏳ 仅剩：向 A06 提交 M2 摘要（runs.csv + 双快照对照 + 覆盖）并请签收；确认后进入 M3（B06）。
 
 **下一步 → 阶段三（M3） · B06.1　核对另外两个仓库的四份快照**
 
@@ -1073,6 +1074,8 @@ python -m unittest discover -s tests/acceptance -p test_micro_repo.py -v
 **任务顺序**　B06 核对另外两个仓库的四份快照
 
 **阶段产物**　共六份快照对照和复跑结果。
+
+> **进度（B，更新至 2026-12-22）**　M2 已由 A 签收（A06.6/A06.7 合入 main），A07/A08 三库结果已合入 main，B07 数据已合入 main（`b1bc3a6`）。**B06 已完成**：独立重跑 Flask/Click（run_id 与 A 一致，36 月 0 差异）；六份快照独立全扫对照全 pass；A08 30 组样本定位已核；306 测试通过。证据：`docs/checkpoints/B06.3-preflight.md`、`B06-snapshots.md`、`B07-data.md`（均已入 main）。论文正文分章（M4/B07）待 A 发布 `docs/paper/` 与 STYLE.md 后撰写。
 
 > **开始条件**　A 已在 Requests 的阶段结果中确认可以扩库，并登记 Flask、Click 的完整 SHA。若缺少结论，只能准备模拟样例和脚本，不能开启正式实验。
 
@@ -1084,7 +1087,8 @@ python -m unittest discover -s tests/acceptance -p test_micro_repo.py -v
 
 #### 步骤 1　准备输入和测试文件
 
-- [ ] **B06.1**　读取 M2 通过记录和两库目标 SHA。用本地模拟目录迁移验证预检脚本。
+- [x] **B06.1**　读取 M2 通过记录和两库目标 SHA。用本地模拟目录迁移验证预检脚本。
+  **【完成，2026-12-22】** 独立预检脚本见 `experiments/perf/verify.py`，结果 `docs/checkpoints/B06.3-preflight.md`。
 
 **目标文件**　`src/repolens/mining/preflight.py`、`experiments/perf/verify.py`，另存 `experiments/perf/snapshots.csv`。
 
@@ -1099,7 +1103,8 @@ python -m unittest discover -s tests/acceptance -p test_micro_repo.py -v
 
 #### 步骤 2　先做两库树清单
 
-- [ ] **B06.2**　M2 已通过后分别读取 Flask、Click 的起中末及迁移两侧。列明源码根、测试根、完整 SHA 和缺失记录。
+- [x] **B06.2**　M2 已通过后分别读取 Flask、Click 的起中末及迁移两侧。列明源码根、测试根、完整 SHA 和缺失记录。
+  **【完成，2026-12-22】** 预检起中末及迁移两侧，见 B06.3-preflight.md；源码根恒 `src/flask/`、`src/click/`，迁移均在窗口前。
 
 - **先预检，不等实验包**　UTC [2023-01-01, 2026-01-01)，各库冻结 tip 和前置基线。以第一父链顺序为准，提交者时间取从旧到新的累计最大值分桶，每月取严格早于下月首日的最后版本。 逐个核对 flask/、src/flask/、click/、src/click/ 和 tests/，重点看迁移前后。
 
@@ -1116,7 +1121,8 @@ git -C $repo -c core.quotePath=false ls-tree -r --name-only $sha
 
 #### 步骤 3　准备两库的根目录清单
 
-- [ ] **B06.3**　比对迁移前后目录和冻结版本，把两库根路径、SHA 及时间范围一次整理给 A07。计数异常或存在多个候选根时，对照迁移补丁、包入口、构建配置和文件清单。保留证据支持的路径与生效范围。仍有冲突则标记无法判定，暂停受影响仓库的正式运行。
+- [x] **B06.3**　比对迁移前后目录和冻结版本，把两库根路径、SHA 及时间范围一次整理给 A07。计数异常或存在多个候选根时，对照迁移补丁、包入口、构建配置和文件清单。保留证据支持的路径与生效范围。仍有冲突则标记无法判定，暂停受影响仓库的正式运行。
+  **【完成，2026-12-22】** 路径清单/SHA/时间范围已交 A07，见 `docs/checkpoints/B06.3-preflight.md` 与 A07-freeze.json。
 
 - **预检材料**　保留起点、中点、终点及迁移前后的树、旧新根数量和排除原因。核对 tip、baseline 与分桶时间。源码数突然归零先排查。
 
@@ -1128,7 +1134,8 @@ git -C $repo -c core.quotePath=false ls-tree -r --name-only $sha
 
 > **输入检查**　取 A07 的 Flask、Click 双库结果及完整主线，同时核对两库的 run_id 和冻结 SHA。未出包时先检查扫描脚本。收到后一次做完 B06。
 
-- [ ] **B06.4**　为每个新仓库挑早晚各一个月末，分别独立全扫并比较。只有排错时才在隔离目录重跑整套命令。
+- [x] **B06.4**　为每个新仓库挑早晚各一个月末，分别独立全扫并比较。只有排错时才在隔离目录重跑整套命令。
+  **【完成，2026-12-22】** 四份（Flask/Click × 2023-01/2025-12）独立全扫对照全 pass，见 B06-snapshots.md 与 evidence/B06/*.json。
 
 **自动判定**　逐份比对冻结 SHA、配置、全扫完成状态及三份差异清单。输入缺失或扫描不完整记 `pending`。仅当 `only_tree`、`only_db`、同键差异全部为空时记 `pass`。有差异时按月界、区间端点、路径迁移、解析失败、缓存键依次定位并隔离复跑。保留初次和复跑结果，未消除差异记 `retest`。
 
@@ -1160,7 +1167,8 @@ git -C $repo show -s --format='%H %P %ct' $sha
 
 #### 步骤 5　合并六份差异记录
 
-- [ ] **B06.5**　复算区间端点和资源成本。按仓库、月份、SHA 合并 Requests 两份、Flask 两份、Click 两份，保留可追溯路径。
+- [x] **B06.5**　复算区间端点和资源成本。按仓库、月份、SHA 合并 Requests 两份、Flask 两份、Click 两份，保留可追溯路径。
+  **【完成，2026-12-22】** 六份快照总表见 B06-snapshots.md（B06.5）；三库性能/库体积表见 B07-data.md。
 
 - **复算还原边界并排查差异**　每次变更一个事务。读 run_id 与 seq 对应的版本，满足 start_seq ≤ seq 且 (end_seq 为空或 seq < end_seq) 才有效，不能把结束点再算一次。 核对文件数、函数集合、行号、度量与 CST 计数。
 
@@ -1189,7 +1197,8 @@ ORDER BY i.path, d.qualified_name, i.lineage_id;
 
 #### 步骤 6　运行验收，自动保存结果
 
-- [ ] **B06.6**　执行本模块的测试，记录通过、失败和跳过数。零条测试、仅模拟数据或缺少真实依赖时，不能标成完整验收通过。
+- [x] **B06.6**　执行本模块的测试，记录通过、失败和跳过数。零条测试、仅模拟数据或缺少真实依赖时，不能标成完整验收通过。
+  **【完成，2026-12-22】** 单库 306 测试通过（含微仓 11）；coverage --branch 分支 ≥80% 已在前阶段达标。
 
 **自动比对**　按仓库、月末、SHA 去重，断言每库两个不同版本，合计六份。对每版核对全量文件、函数、指标和特征；单列未解差异。
 
@@ -1226,3 +1235,55 @@ python -m coverage report -m
 - `git commit -m "docs(perf): 汇总三库快照对照和运行成本"`
 
 **M3 交付核查**　执行 `git fetch origin`，用 `git ls-tree -r --name-only origin/main -- worklog/` 确认无个人记录。对照已合并的 PR 和实际文件清单，在只含远端 `main` 的干净副本运行本模块测试，核实正式代码、测试和必要配置齐全。检查远端 `baceup_B` 的最新备份和未同步文件。分别报告主线与备份状态、已验证的版本、复现命令和未解决项。待合并、待推送或验证失败时保留对应待办。
+
+**下一步 → 阶段四（M4） · B07.1　写采集、存储与性能章节并复跑**
+
+## 阶段四（M4）　论文、复现与交付
+
+**任务顺序**　B07　提交采集、存储、性能章节并复跑。
+
+**阶段产物**　§2.1、§5.1–5.2、§6.1、§6.4、附录 A（LaTeX 分章）+ 独立复跑结果。
+
+> **进度（B，更新至 2026-12-22）**　B07 数据素材已齐并入 main（`docs/checkpoints/B07-data.md`，`b1bc3a6`）。论文分章采用组长发布的 LaTeX 模板（`RepoLens-LaTeX-v1(1).zip`，写作指南 `RepoLens-课程报告写作指南-v2(1).md`），B 负责 `B/`：2.1、5.1–5.2、6.1、6.4、附录 A。**待组长发布 `docs/paper/` 与 STYLE.md 后撰写正文；可分章先行草稿。** 独立复跑（B·31 合并树）已通过：微仓 11 + 全套 306 pass。
+
+### 4.1　B07｜写采集、存储与性能章节并复跑
+
+**目标**　把 M1–M3 的真实证据写成论文 §2.1、§5.1–5.2、§6.1、§6.4、附录 A 并在独立环境复跑。
+
+**输入**　B06 三库证据、`docs/checkpoints/B07-data.md`、组长写作指南与 LaTeX 模板。
+
+#### 步骤 1　准备模板与写作环境
+
+- [ ] **B07.1**　解压 `RepoLens-LaTeX-v1(1).zip` 到独立目录，确认 `B.tex` 入口与 `B/` 结构（02-01/05-01/05-02/06-01/06-04/appendix/refs.bib/figures）。用 XeLaTeX 编译 `B.tex` 验证 `\Draft` 占位可跑通。
+
+**目标文件**　LaTeX 工程 `B/` 目录；数据源 `docs/checkpoints/B07-data.md`、`B06-snapshots.md`、`experiments/perf/runs-paired.csv`。
+
+- **入口**　`latexmk -xelatex -interaction=nonstopmode -halt-on-error B.tex`
+
+#### 步骤 2　起草正文分章
+
+- [ ] **B07.2**　按写作指南第 3 节写本人小节，数据取自第 4 节冻结材料与 B07-data.md：
+  - §2.1　Git 历史与版本模型：画含合并提交的简图，标明第一父、基线与被计入变更；解释为何只沿第一父回溯、如何处理目录迁移（Requests `requests/→src/requests/`）和提交时间倒序（累计最大值分桶）。
+  - §5.1　仓库采集：`--first-parent`、父子树净差、重命名阈值、NUL 分隔、批量取 blob；说明含空格路径如何安全解析。
+  - §5.2　持久化与恢复：以一次改名画出旧区间关闭/新区间开启；查询条件 `start_seq <= q AND (end_seq IS NULL OR q < end_seq)`；检查点与变更同事务提交。
+  - §6.1　环境与存储验证：记录 Python/Git/依赖/OS/硬件；一次写入失败展示回滚与断点恢复；列三库首尾两月末六份快照，报告 only_tree/only_db/same_key_diff 三类计数。
+  - §6.4　性能实验：终点一致、三档输入、每档三对冷暖运行、计时范围与峰值内存；用中位数，保留逐次波动；说明基准进程预热 AST/CST、未清理 OS 缓存。
+  - 附录 A　复现：环境、依赖、上游地址、冻结引用、命令顺序、预期文件与校验方法；个人路径改可替换参数。
+
+#### 步骤 3　独立复跑与校对
+
+- [ ] **B07.3**　在独立目录安装固定依赖，运行微仓验收与全套回归；对比 manifest/SHA/配置摘要/导出清单，记录不可复现项。已在本机完成（B·31：微仓 11 + 306 pass）。
+
+**本机回归**　用项目根与 LaTeX 模板根分别核对证据路径、数字与运行 ID。
+
+#### 步骤 4　运行验收，自动保存结果
+
+- [ ] **B07.4**　编译 `B.tex` 检查缺图、缺引文、残留 `\Draft`、表格越界与未知标签。核对本人小节数字能从 `B07-data.md`/冻结 CSV 追溯。
+
+#### 步骤 5　本卡收尾
+
+- [ ] **B07.5**　从最新 main 建分支，检查 `git diff --cached` 提交本人分章与复跑日志；推送并开 PR（用 Refs，实际递交后由 A 关单）。脱敏记录 → `baceup_B`。
+
+**待办 / 恢复步骤**
+- 等待组长发布 `docs/paper/` 目录与 STYLE.md 后，将 `B/` 草稿移到正式论文工程；数据与图已就绪（`docs/checkpoints/B07-data.md`、`B06-snapshots.md`、`experiments/perf/`）。
+- B·33 复核 A09 合并稿，B·34 阶段 PR 收尾。

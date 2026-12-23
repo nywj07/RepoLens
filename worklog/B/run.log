@@ -18,3 +18,13 @@
 - 2026-12-21 | B05 | 提交 bench/verify/runs.csv/test_bench 增强 (commit 8f7824b)，全测试 255 pass | 0 | done | experiments/perf/*, tests/integration/storage/test_bench.py | feat/b-m2 | 待推送+备份
 
 - 2026-12-21 | B05.5 | 验收：acceptance 23 + micro 11 + 全量 255 通过；coverage --branch 分支 84%(140/1112) | 0 | ≥80% 达标 | coverage report | worklog/B/evidence/B05/coverage-report.txt | B05.5 勾选为完成
+
+- 2026-12-22 | feat/b-m2 | merge origin/main (A07/A08 三库结果) | 0 | done | src/, configs/study-flask/click.toml | feat/b-m2 | M3 就绪
+- 2026-12-22 | B06.3 | 独立预检 flask/click 起中末+迁移两侧 | 0 | 迁移均在窗口前, 源码根恒 src/flask|click | docs/checkpoints/B06.3-preflight.md | 已推 17cb463
+- 2026-12-22 | B06.4 | 独立重跑 flask/click + verify.py 四快照全扫 | 0 | run_id 与 A07 一致, 36月mon 0 diff, 四份全 pass | tmp/b06/{flask,click}-run | evidence/B06/*.json
+- 2026-12-22 | B06.5 | 六份快照总表(Req2+Flask2+Click2) | 0 | pass | docs/checkpoints/B06-snapshots.md | 已推 b3910a1
+- 2026-12-22 | B.26 | 核对 A08 30组 reference 定位 | 0 | 全 resolve, 1处为 requests src/ 迁移 d63e94f(已归一化) | experiments/validation/reference-links.json | 无争议
+- 2026-12-22 | B.27/B.19 | 论文素材: 快照差异/机器/时长/缓存/恢复 | 0 | done | docs/checkpoints/B07-data.md | 已推 30a400c
+- 2026-12-22 | B.31 | 复现: 微仓11 + 全套306 | 0 | 306 passed | suites | M4 正文待 A paper/STYLE
+- 2026-12-22 | feat/b-m2 | merge origin/main (B07 data b1bc3a6 + A08.7 eb01500 已合入 main) | 0 | done | docs/checkpoints/B07-data.md, experiments/validation/* | feat/b-m2 | GUIDE/ROADMAP 更新至 M3 完成、M4 就绪
+- 2026-12-22 | docs | 更新 GUIDE_B-v8 / ROADMAP_B-v2 至 M3 完成 + 新增 M4 论文分章章节; 收到 LaTeX 模板与写作指南 | 0 | done | docs/GUIDE_B-v8.md, docs/ROADMAP_B-v2.md | worklog/B/progress.md | 提交推送 + 备份

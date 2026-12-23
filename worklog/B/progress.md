@@ -4,9 +4,9 @@
 > 本记录仅用于个人进度、日志与证据，按 GUIDE_B「每卡交付操作」脱敏后备份到 `baceup_B`。
 
 ## 当前编号
-- 正在：M2（B03–B05）B03/B04/B05.3/B05.4/B05.5 全部完成；仅剩向 A06 汇总并请签收 → M3
-- 分支：`feat/b-m2`（已并入 origin/main 的 A06 集成 + 87fe318；已推送 origin）
-- 测试：`.venv312` `python -m unittest discover -s tests` → 255 passed；coverage --branch 分支 84%（2026-12-21）
+- 正在：M4（B07）**数据已备、模板已收到，正文待 A 的 paper/STYLE 落地**
+- 分支：`feat/b-m2`（已融合最新 origin/main 的 A07/A08 + B07 数据；已推送 origin）
+- 测试：`.venv312` `python -m unittest discover -s tests` → **306 passed**（2026-12-22，含微仓 11）
 
 ---
 
@@ -27,10 +27,15 @@
 - [x] **B05.5 验收（已完成，2026-12-21）** —— acceptance 23 + micro 11 + 全量 255 通过；coverage --branch 分支 84%（≥80% 达标）；证据 `worklog/B/evidence/B05/coverage-report.txt`
 
 ## 待办 / 恢复步骤
-- 向 A06 汇总 M2 摘要（性能 runs.csv + 双快照对照 + 覆盖）；A 签收后进入 M3（B06）。
-- 推送 `feat/b-m2`（已推送 origin/feat/b-m2 至 8f7824b）。
-- 备份同步：GUIDE_B/ROADMAP_B/progress/run.log/evidence 待同步到 `backup_B`。
+- M2 已由 A 签收（A06.6/A06.7 合入 main）。M3 三库结果（A07/A08）已合入 origin/main。
+- **B06（M3 主卡）已完成**：独立重跑 Flask/Click 生成 analysis.sqlite（run_id 与 A 一致，36 月 0 差异）；
+  B06.3 预检 `docs/checkpoints/B06.3-preflight.md`、B06.4–6 六份快照总表 `docs/checkpoints/B06-snapshots.md` 已入 main。
+- **B·26 已核**：A08 30 组样本全 resolve 到冻结 SHA/路径，1 处为 Requests src/ 迁移（d63e94f，已归一化）。
+- **B·27/B·19 已备**：`docs/checkpoints/B07-data.md`（三库快照差异、机器/版本、时长、缓存、恢复、附录 A）已随 `b1bc3a6` 入 main。
+- **B·31 已跑**：微仓 11 + 全套 306 pass（2026-12-22 合并树）。
+- **论文模板已收到**：`docs/RepoLens-LaTeX-v1(1).zip` + `docs/RepoLens-课程报告写作指南-v2(1).md`。B 负责 `B/`：2.1、5.1–5.2、6.1、6.4、附录 A。
+- 接续：B07 正文分章待 A 发布 `docs/paper/` 与 STYLE.md 后撰写（可分章先行草稿）；随后 B·33 复核 A09、备份同步。
 
 ## 备份状态
-- 备份目录：`RepoLens-backup_B`（standalone，远端 `backup_B` @ 79f12a9 已同步 B05 进度）
-- 待同步：B05.5 coverage 证据、GUIDE/ROADMAP progress 最新状态
+- 备份目录：`RepoLens-backup_B`（standalone，远端 `backup_B`）
+- 待同步：B06/B07 证据、GUIDE/ROADMAP/progress/run.log 最新状态（个人，不进主线）
